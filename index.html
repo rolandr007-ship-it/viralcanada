@@ -1,1 +1,1427 @@
+```html
+<!DOCTYPE html>
+<html lang="en-CA" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>VIRAL CANADA — What Canada Is Talking About — Today. | ViralCanada.ca</title>
+  <meta name="description" content="What Canada Is Talking About — Today. Independent Canadian digital broadsheet featuring B.C. & national dispatches, Hype vs. Reality verification stamps, Wallet Impact alerts, and daily Canadian intelligence." />
 
+  <!-- Classic Broadsheet Typography: Playfair Display, Newsreader, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       VIRAL CANADA (VIRALCANADA.CA) — PURE-WHITE BROADSHEET DESIGN SYSTEM
+       Paper: #FFFFFF | Ink: #111111 | Canadian Editorial Crimson: #B91C1C
+       ========================================================================= */
+    :root {
+      --bg-paper: #FFFFFF;
+      --bg-warm: #FAFAF9;
+      --bg-ad: #FAFAFA;
+      --ink-primary: #111111;
+      --ink-secondary: #374151;
+      --accent-crimson: #B91C1C;
+      --rule-hairline: #E5E5E5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-paper);
+      color: var(--ink-primary);
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+      font-size: 18px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: rgba(185, 28, 28, 0.14);
+    }
+
+    ::selection {
+      background-color: #111111;
+      color: #FFFFFF;
+    }
+
+    .font-masthead {
+      font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    }
+    .font-serif-news {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    }
+    .font-sans-ui {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .font-mono-meta {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+    .safe-modal-bottom { padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)); }
+
+    /* Broadsheet Double Horizontal Rules */
+    .masthead-double-rule {
+      border-top: 3px solid #111111;
+      border-bottom: 1px solid #111111;
+      height: 6px;
+    }
+    .bottom-double-rule {
+      border-top: 1px solid #111111;
+      border-bottom: 3px solid #111111;
+      height: 6px;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    .pulse-dot {
+      animation: pulseDot 1.8s ease-in-out infinite;
+    }
+
+    /* Horizontal Touch Scroll for Navigation & Region Pills */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+    }
+    .snap-pill { scroll-snap-align: start; }
+
+    /* Fluid Broadsheet Typography */
+    .masthead-fluid-title {
+      font-size: clamp(2.2rem, 8.2vw, 4.1rem);
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+    }
+    .hero-fluid-headline {
+      font-size: clamp(2.1rem, 5.4vw, 2.7rem);
+      line-height: 1.15;
+    }
+
+    /* Container & Asymmetrical Broadsheet Grid */
+    .container-broadsheet {
+      width: 100%;
+      max-width: 1280px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .broadsheet-main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.25rem;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .broadsheet-main-grid {
+        grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+        gap: 0;
+      }
+      .broadsheet-left-col {
+        padding-right: 2rem;
+        border-right: 1px solid #E5E5E5;
+      }
+      .broadsheet-right-col {
+        padding-left: 2rem;
+      }
+    }
+
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    @media (min-width: 768px) {
+      .two-col-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2rem;
+      }
+      .two-col-right {
+        padding-left: 2rem;
+        border-left: 1px solid #E5E5E5;
+      }
+    }
+
+    .three-col-desk {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .three-col-desk {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0;
+      }
+      .three-col-item + .three-col-item {
+        padding-left: 1.5rem;
+        border-left: 1px solid #E5E5E5;
+      }
+      .three-col-item:not(:last-child) {
+        padding-right: 1.5rem;
+      }
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .mobile-only-btn {
+      display: inline-flex;
+    }
+    .desktop-only-links {
+      display: none;
+    }
+    @media (min-width: 920px) {
+      .mobile-only-btn {
+        display: none !important;
+      }
+      .desktop-only-links {
+        display: flex !important;
+      }
+    }
+
+    @media (max-width: 767px) {
+      input[type="text"],
+      input[type="email"],
+      input[type="url"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    .hidden { display: none !important; }
+    .cursor-pointer { cursor: pointer; }
+
+    /* Strict Single-Row Horizontal 728x90 / 320x50 Leaderboard Ad Unit */
+    .ad-leaderboard {
+      width: 100%;
+      border: 1px solid #E5E5E5;
+      background-color: #FAFAFA;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 74px;
+      overflow: hidden;
+    }
+    .ad-leaderboard-left {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .ad-leaderboard-badge {
+      padding: 3px 8px;
+      border: 1px solid #E5E5E5;
+      background-color: #FFFFFF;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #4B5563;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ad-leaderboard-copy {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+    }
+    .ad-leaderboard-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #111111;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ad-leaderboard-sub {
+      margin: 2px 0 0;
+      font-size: 14.5px;
+      line-height: 1.3;
+      color: #4B5563;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ad-leaderboard-actions {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .ad-leaderboard-cta {
+      min-height: 40px;
+      padding: 7px 14px;
+      background-color: #111111;
+      color: #FFFFFF;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .ad-leaderboard-adfree {
+      background: none;
+      border: none;
+      padding: 4px;
+      font-size: 13.5px;
+      color: #4B5563;
+      text-decoration: underline;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    @media (max-width: 639px) {
+      .ad-leaderboard {
+        padding: 8px 10px;
+        gap: 8px;
+        min-height: 54px;
+      }
+      .ad-leaderboard-badge,
+      .ad-leaderboard-sub,
+      .ad-leaderboard-adfree {
+        display: none;
+      }
+      .ad-leaderboard-title {
+        font-size: 14.5px;
+      }
+      .ad-leaderboard-cta {
+        min-height: 36px;
+        padding: 6px 11px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. TOP CANADIAN EDITION, EN/FR & TICKER BAR ==================== -->
+  <div class="safe-top" style="border-bottom: 1px solid #E5E5E5; background-color: #FAFAF9;">
+    <div class="container-broadsheet" style="padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+      <div class="font-sans-ui" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #111111;">
+        <span style="display: inline-flex; align-items: center; gap: 6px; color: #B91C1C; font-weight: 800;">
+          <span class="pulse-dot" style="width: 8px; height: 8px; border-radius: 9999px; background-color: #B91C1C; display: inline-block;"></span>
+          <span id="editionBarLabel">CANADIAN EDITION • VIRALCANADA.CA</span>
+        </span>
+        <span style="color: #D1D5DB;">|</span>
+        <span id="editionDateLabel" style="color: #111111;">Tuesday, December 15, 2026</span>
+        <span class="font-mono-meta desktop-only-links" style="color: #4B5563; font-size: 12px; font-weight: 600;">
+          • S&amp;P/TSX +0.42% • CAD/USD $0.714 • BTC $98,420 • WTI $69.85
+        </span>
+      </div>
+
+      <div class="font-sans-ui" style="display: flex; align-items: center; gap: 10px; font-size: 13.5px;">
+        <!-- Instant EN / FR Bilingual Toggle -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          onclick="toggleEditionLanguage()"
+          title="Switch between English and French edition"
+          class="font-mono-meta cursor-pointer"
+          style="min-height: 34px; padding: 4px 11px; border: 1px solid #111111; background-color: #FFFFFF; color: #111111; font-size: 12.5px; font-weight: 700;"
+        >
+          EN ✓ / FR
+        </button>
+
+        <div class="desktop-only-links" style="align-items: center; gap: 12px;">
+          <button type="button" onclick="openComplianceModal('about')" class="cursor-pointer" style="background: none; border: none; padding: 0; font-weight: 600; font-size: 13.5px; color: #4B5563; text-decoration: underline;">About</button>
+          <span style="color: #D1D5DB;">|</span>
+          <button type="button" onclick="openModal('mediaKitModal')" class="cursor-pointer" style="background: none; border: none; padding: 0; font-weight: 600; font-size: 13.5px; color: #4B5563; text-decoration: underline;">Advertise</button>
+          <span style="color: #D1D5DB;">|</span>
+          <button type="button" onclick="openSavedDrawer()" class="cursor-pointer" style="background: none; border: none; padding: 0; font-weight: 700; font-size: 13.5px; color: #111111; display: inline-flex; align-items: center; gap: 5px;">
+            <span>Saved</span>
+            <span id="savedCountBadge" class="font-mono-meta" style="padding: 1px 6px; font-size: 11.5px; background-color: #111111; color: #FFFFFF;">0</span>
+          </button>
+          <button id="mastheadSubscribeBtn" type="button" onclick="openModal('subscriptionModal')" class="cursor-pointer" style="padding: 6px 13px; background-color: #B91C1C; color: #FFFFFF; border: none; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;">
+            Subscribe — $1/wk
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. DOUBLE-RULE BROADSHEET MASTHEAD ==================== -->
+  <header style="background-color: #FFFFFF;">
+    <div class="container-broadsheet" style="padding: 14px 14px 10px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+        <!-- Mobile Navigation Drawer Trigger -->
+        <button
+          type="button"
+          onclick="openMobileDrawer()"
+          aria-label="Open Newspaper Menu"
+          class="mobile-only-btn font-sans-ui cursor-pointer"
+          style="min-width: 46px; min-height: 46px; align-items: center; justify-content: center; border: 1px solid #111111; background-color: #FFFFFF; color: #111111; font-size: 20px; font-weight: 800;"
+        >
+          ☰
+        </button>
+
+        <div style="flex: 1; text-align: center;">
+          <a href="#top" onclick="resetAllFilters(event)" style="text-decoration: none; color: inherit; display: inline-block;">
+            <h1 class="font-masthead masthead-fluid-title" style="margin: 0; font-weight: 900; color: #111111;">
+              VIRAL CANADA
+            </h1>
+            <p id="mastheadSlogan" class="font-serif-news" style="margin: 5px 0 0; font-style: italic; font-size: clamp(17px, 3.4vw, 22px); font-weight: 600; color: #B91C1C;">
+              What Canada Is Talking About — Today.
+            </p>
+            <p id="mastheadSubtagline" class="font-sans-ui" style="margin: 4px 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #4B5563;">
+              The Hottest Viral News, Verified Reality Checks &amp; Market Intelligence Across Canada
+            </p>
+          </a>
+        </div>
+
+        <!-- Mobile Quick Subscribe CTA -->
+        <button
+          type="button"
+          onclick="openModal('subscriptionModal')"
+          class="mobile-only-btn font-sans-ui cursor-pointer"
+          style="min-height: 46px; padding: 0 13px; align-items: center; justify-content: center; background-color: #B91C1C; color: #FFFFFF; border: none; font-size: 13px; font-weight: 700;"
+        >
+          $1/wk
+        </button>
+      </div>
+
+      <div class="masthead-double-rule" style="margin-top: 12px;"></div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. STICKY CATEGORY NAV & CANADIAN PROVINCE / REGION SWITCHER ==================== -->
+  <div id="top" class="safe-top" style="position: sticky; top: 0; z-index: 30; background-color: rgba(255,255,255,0.98); border-bottom: 1px solid #111111;">
+    <!-- Row 1: Category Desk Tabs & Search -->
+    <div class="container-broadsheet" style="padding: 8px 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid #E5E5E5;">
+      <nav aria-label="Newspaper Sections" class="no-scrollbar" style="display: flex; align-items: center; gap: 6px; overflow-x: auto; flex: 1 1 auto; min-width: 0; padding: 2px 0;">
+        <div id="sectionTabs" style="display: flex; align-items: center; gap: 6px;"></div>
+      </nav>
+
+      <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+        <input
+          id="searchInput"
+          type="text"
+          oninput="handleSearchInput(this.value)"
+          placeholder="Search Canada, B.C., markets..."
+          class="font-sans-ui"
+          style="min-width: 205px; min-height: 40px; padding: 6px 12px; font-size: 14.5px; background-color: #FAFAF9; border: 1px solid #E5E5E5; color: #111111;"
+        />
+        <button
+          type="button"
+          onclick="openSavedDrawer()"
+          title="Saved Briefs"
+          class="font-mono-meta cursor-pointer"
+          style="min-height: 40px; padding: 6px 12px; border: 1px solid #E5E5E5; background-color: #FAFAF9; color: #111111; font-size: 13.5px; font-weight: 700;"
+        >
+          ★ <span id="mobileSavedCountBadge">0</span>
+        </button>
+        <button
+          type="button"
+          onclick="reloadCuratedJson(true)"
+          title="Sync ./news.json"
+          class="font-mono-meta cursor-pointer"
+          style="min-height: 40px; padding: 6px 12px; border: 1px solid #111111; background-color: #FFFFFF; color: #111111; font-size: 13.5px; font-weight: 700;"
+        >
+          ↻ Sync
+        </button>
+      </div>
+    </div>
+
+    <!-- Row 2: My Province / Region Filter Bar -->
+    <div class="container-broadsheet" style="padding: 7px 14px; background-color: #FAFAF9; display: flex; align-items: center; gap: 8px;">
+      <span id="provinceBarLabel" class="font-mono-meta" style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #B91C1C; white-space: nowrap; flex-shrink: 0;">
+        MY REGION:
+      </span>
+      <div id="regionTabs" class="no-scrollbar" style="display: flex; align-items: center; gap: 6px; overflow-x: auto; flex: 1 1 auto; min-width: 0;"></div>
+    </div>
+  </div>
+
+  <!-- Ad-Free Subscriber Ribbon -->
+  <div id="adFreeStatusRibbon" class="hidden" style="border-bottom: 1px solid #E5E5E5; background-color: #FAFAF9;">
+    <div class="container-broadsheet font-sans-ui" style="padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; font-size: 14.5px;">
+      <span style="font-weight: 600; color: #111111;">✓ <strong style="color: #B91C1C;">ViralCanada+ Ad-Free Edition</strong></span>
+      <button type="button" onclick="openModal('subscriptionModal')" class="cursor-pointer" style="background: none; border: none; color: #4B5563; text-decoration: underline; font-size: 14px;">Manage Plan</button>
+    </div>
+  </div>
+
+  <!-- ==================== 4. MAIN BROADSHEET CONTENT (LEAD STORY IMMEDIATELY ABOVE THE FOLD) ==================== -->
+  <main class="container-broadsheet" style="padding: 22px 14px 44px;">
+
+    <!-- Active ./news.json Notification Banner -->
+    <div id="newsJsonActiveBanner" class="hidden" style="margin-bottom: 18px; padding: 12px 14px; border: 1px solid #111111; background-color: #FAFAF9; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+      <div class="font-sans-ui" style="display: flex; align-items: center; gap: 8px; font-size: 14.5px;">
+        <span style="padding: 2px 7px; background-color: #111111; color: #FFFFFF; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">NEWS.JSON LIVE</span>
+        <span id="newsJsonActiveLabel" style="font-weight: 600; color: #111111;">Loaded daily curated edition from ./news.json.</span>
+      </div>
+      <button type="button" onclick="restoreBuiltInFallback()" class="font-sans-ui cursor-pointer" style="background: none; border: none; font-size: 14px; font-weight: 700; text-decoration: underline; color: #B91C1C;">
+        Restore Built-In Edition
+      </button>
+    </div>
+
+    <div class="broadsheet-main-grid">
+
+      <!-- LEFT / CENTER MAIN BROADSHEET COLUMN (8 COLS) -->
+      <div class="broadsheet-left-col">
+
+        <!-- A. LEAD FRONT-PAGE BREAKING STORY (IMMEDIATELY BELOW STICKY NAV & REGION BAR) -->
+        <section id="heroStoryContainer" style="padding-bottom: 26px; border-bottom: 2px solid #111111;">
+          <!-- Rendered immediately on load -->
+        </section>
+
+        <!-- B. STRICT HORIZONTAL 728x90 (DESKTOP) / 320x50 (MOBILE) LEADERBOARD AD UNIT -->
+        <div id="leaderboardAdWrapper" style="margin-top: 22px;">
+          <div class="ad-leaderboard" role="region" aria-label="Advertisement">
+            <div class="ad-leaderboard-left">
+              <span class="font-mono-meta ad-leaderboard-badge">AD • 728×90</span>
+              <div class="ad-leaderboard-copy">
+                <p class="font-masthead ad-leaderboard-title">
+                  Canadian Market &amp; AI Terminal — Real-Time TSX, SEDAR+ &amp; Macro Alerts
+                </p>
+                <p class="font-serif-news ad-leaderboard-sub">
+                  Built for Canadian investors, founders, and policy analysts. Try 14 days free.
+                </p>
+              </div>
+            </div>
+            <div class="ad-leaderboard-actions">
+              <button
+                type="button"
+                onclick="trackAffiliateClick('leaderboard-sponsor', 'https://example.com/canadian-terminal')"
+                class="font-sans-ui cursor-pointer ad-leaderboard-cta"
+              >
+                Explore Terminal →
+              </button>
+              <button
+                type="button"
+                onclick="openModal('subscriptionModal')"
+                class="font-sans-ui cursor-pointer ad-leaderboard-adfree"
+              >
+                Go Ad-Free
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. TOP DISPATCHES HEADER & SORT -->
+        <div class="font-sans-ui" style="margin-top: 22px; padding: 14px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid #E5E5E5;">
+          <h2 id="gridSectionHeading" style="margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #111111;">
+            TOP VIRAL &amp; NATIONAL DISPATCHES
+          </h2>
+          <div style="display: flex; align-items: center; gap: 8px; font-size: 14.5px;">
+            <span id="sortLabelText" style="color: #4B5563;">Sort:</span>
+            <select
+              id="sortSelect"
+              onchange="renderSecondaryGrid()"
+              style="min-height: 36px; font-size: 14.5px; font-weight: 700; color: #111111; background-color: transparent; border: none; border-bottom: 1px solid #111111; padding: 2px 6px;"
+            >
+              <option value="viral">Viral Velocity</option>
+              <option value="upvotes">Most Upvoted</option>
+              <option value="chronological">Edition Order</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- D. TOP DISPATCHES 2-COLUMN BROADSHEET GRID -->
+        <section id="secondaryGridContainer" class="two-col-grid" style="margin-top: 22px;">
+          <!-- Rendered immediately on load -->
+        </section>
+
+        <!-- E. DEEP-DIVE INVESTIGATIVE & NATIONAL REPORTS -->
+        <section id="deepDiveFeatureRow" style="margin-top: 30px; padding-top: 24px; border-top: 2px solid #111111;">
+          <!-- Rendered immediately on load -->
+        </section>
+
+        <!-- F. FIVE CATEGORY SECTION DESKS -->
+        <section id="sectionDesksContainer" style="margin-top: 32px; display: flex; flex-direction: column; gap: 32px;">
+          <!-- Rendered immediately on load -->
+        </section>
+
+        <!-- EMPTY SEARCH / REGION STATE -->
+        <div id="emptySearchBox" class="hidden" style="margin-top: 24px; padding: 44px 20px; text-align: center; border: 1px solid #E5E5E5; background-color: #FAFAF9;">
+          <p class="font-masthead" style="margin: 0; font-size: 25px; font-weight: 800; color: #111111;">No matching Canadian dispatches found.</p>
+          <p class="font-serif-news" style="margin: 10px auto 0; max-width: 480px; font-size: 17.5px; color: #374151;">
+            Try clearing your province/region filter or returning to the complete 12-story national edition.
+          </p>
+          <button type="button" onclick="resetAllFilters()" class="font-sans-ui cursor-pointer" style="margin-top: 18px; min-height: 44px; padding: 10px 22px; background-color: #111111; color: #FFFFFF; border: none; font-size: 14px; font-weight: 700; text-transform: uppercase;">
+            Reset Front Page
+          </button>
+        </div>
+      </div>
+
+      <!-- RIGHT BROADSHEET SIDEBAR (4 COLS) -->
+      <aside class="broadsheet-right-col" style="display: flex; flex-direction: column; gap: 28px;">
+
+        <!-- 1. MOST READ TODAY (1–5 RANKED LIST) -->
+        <section style="border-bottom: 1px solid #E5E5E5; padding-bottom: 22px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 2px solid #111111;">
+            <h3 id="mostReadHeading" class="font-sans-ui" style="margin: 0; font-size: 14.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #111111;">
+              MOST READ TODAY
+            </h3>
+            <span class="font-mono-meta" style="font-size: 12px; font-weight: 700; color: #B91C1C;">TOP 5</span>
+          </div>
+          <ol id="mostReadList" style="list-style: none; margin: 0; padding: 0;">
+            <!-- Rendered immediately on load -->
+          </ol>
+        </section>
+
+        <!-- 2. DAILY CANADIAN NEWS QUIZ (4-QUESTION EDITION) -->
+        <section id="canadianQuizCard" style="border: 2px solid #111111; background-color: #FAFAF9; padding: 20px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid #111111;">
+            <span id="quizKickerLabel" class="font-sans-ui" style="font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #B91C1C;">
+              DAILY CANADIAN NEWS QUIZ
+            </span>
+            <span id="quizProgressBadge" class="font-mono-meta" style="font-size: 13px; font-weight: 700; color: #111111;">
+              Q1 / 4
+            </span>
+          </div>
+          <div id="quizBodyContainer">
+            <!-- Rendered immediately on load -->
+          </div>
+        </section>
+
+        <!-- 3. THE DAILY PULSE POLL -->
+        <section style="border: 1px solid #E5E5E5; background-color: #FFFFFF; padding: 20px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 2px solid #111111;">
+            <span class="font-sans-ui" style="font-size: 12.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #111111;">
+              THE DAILY PULSE POLL
+            </span>
+            <span class="font-mono-meta" style="font-size: 11.5px; font-weight: 700; color: #B91C1C;">LIVE READER VOTE</span>
+          </div>
+          <h4 class="font-masthead" style="margin: 0 0 14px; font-size: 18px; font-weight: 700; line-height: 1.38; color: #111111;">
+            Should Ottawa sign bilateral trade deals with Brazil and global partners if U.S. auto tariff talks stall?
+          </h4>
+          <div id="dailyPulsePollContainer" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        </section>
+
+        <!-- 4. ISOLATED EXTERNAL WIRE HEADLINES ↗ (OUTBOUND TARGET="_BLANK" LINKS ONLY) -->
+        <section aria-label="External Wire Headlines" style="border: 1px solid #111111; background-color: #FFFFFF; padding: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 10px; border-bottom: 2px solid #111111;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+              <span class="pulse-dot" style="width: 8px; height: 8px; border-radius: 9999px; background-color: #B91C1C; display: inline-block;"></span>
+              <h3 id="externalWireHeading" class="font-sans-ui" style="margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #111111;">
+                EXTERNAL WIRE HEADLINES ↗
+              </h3>
+            </div>
+            <button type="button" onclick="openModal('rssModal')" class="font-mono-meta cursor-pointer" style="background: none; border: none; padding: 0; font-size: 12.5px; font-weight: 700; color: #B91C1C; text-decoration: underline;">
+              + Feed
+            </button>
+          </div>
+          <p id="externalWireSubcopy" class="font-serif-news" style="margin: 0 0 12px; font-size: 15px; line-height: 1.48; color: #374151;">
+            Live partner wire links from CBC, BBC World, TechCrunch &amp; Yahoo Finance. Opens directly on original newsrooms.
+          </p>
+          <ul id="externalWireSidebarList" style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px;">
+            <!-- Rendered immediately on load -->
+          </ul>
+        </section>
+
+        <!-- 5. SIDEBAR DISPLAY AD (300x250) -->
+        <section id="sidebarRectAd" style="border: 1px solid #E5E5E5; background-color: #FAFAFA; padding: 16px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+            <span class="font-mono-meta" style="font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: #4B5563;">ADVERTISEMENT • 300×250</span>
+            <button type="button" onclick="openModal('mediaKitModal')" class="font-sans-ui cursor-pointer" style="background: none; border: none; font-size: 13px; color: #4B5563; text-decoration: underline;">
+              Sponsor Slot
+            </button>
+          </div>
+          <div style="border: 1px solid #E5E5E5; background-color: #FFFFFF; padding: 18px;">
+            <span class="font-sans-ui" style="font-size: 12px; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; color: #B91C1C;">
+              CANADIAN PARTNER BRIEFING
+            </span>
+            <h4 class="font-masthead" style="margin: 6px 0 0; font-size: 20.5px; font-weight: 900; line-height: 1.28; color: #111111;">
+              High-Interest CAD Treasury &amp; TFSA Automation for Canadians
+            </h4>
+            <p class="font-serif-news" style="margin: 8px 0 14px; font-size: 16px; line-height: 1.52; color: #374151;">
+              Compare CDIC-insured cash rates, commission-free TSX ETFs, and automated tax-loss harvesting.
+            </p>
+            <button
+              type="button"
+              onclick="trackAffiliateClick('sidebar-rect-ad', 'https://example.com/canadian-wealth')"
+              class="font-sans-ui cursor-pointer"
+              style="width: 100%; min-height: 44px; padding: 8px 14px; background-color: #111111; color: #FFFFFF; border: none; font-size: 13.5px; font-weight: 700; text-transform: uppercase;"
+            >
+              Compare Rates →
+            </button>
+          </div>
+        </section>
+
+        <!-- 6. ESSENTIAL CANADIAN TOOLS & DEALS (FTC-COMPLIANT AFFILIATE DESK) -->
+        <section style="border: 1px solid #E5E5E5; background-color: #FAFAF9; padding: 18px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px solid #E5E5E5;">
+            <h3 id="affiliateDeskHeading" class="font-sans-ui" style="margin: 0; font-size: 13.5px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: #111111;">
+              ESSENTIAL CANADIAN TOOLS &amp; DEALS
+            </h3>
+            <span class="font-mono-meta" style="font-size: 11px; text-transform: uppercase; color: #4B5563;">FTC DISCLOSURE</span>
+          </div>
+          <p class="font-serif-news" style="margin: 0 0 12px; font-style: italic; font-size: 14.5px; line-height: 1.48; color: #4B5563;">
+            Affiliate Disclosure: Editorially vetted Canadian financial, travel, and AI tools. ViralCanada.ca may earn a partner commission at no extra cost to you.
+          </p>
+          <div id="affiliateDeskList">
+            <!-- Rendered immediately on load -->
+          </div>
+        </section>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- ==================== 5. BROADSHEET FOOTER ==================== -->
+  <footer class="safe-bottom" style="margin-top: 36px; background-color: #FFFFFF;">
+    <div class="container-broadsheet" style="padding: 0 14px;">
+      <div class="bottom-double-rule"></div>
+      <div style="padding: 28px 0; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 20px;">
+        <div>
+          <span class="font-masthead" style="font-size: 27px; font-weight: 900; color: #111111;">VIRAL CANADA</span>
+          <p id="footerSlogan" class="font-serif-news" style="margin: 4px 0 0; font-style: italic; font-size: 17px; color: #B91C1C;">
+            What Canada Is Talking About — Today.
+          </p>
+          <p class="font-serif-news" style="margin: 8px 0 0; max-width: 560px; font-size: 16.5px; color: #374151;">
+            Independent Canadian digital broadsheet delivering original daily news briefings, Hype vs. Reality checks, and Wallet Impact intelligence across Canada at ViralCanada.ca.
+          </p>
+        </div>
+
+        <div class="font-sans-ui" style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 14px; font-weight: 700;">
+          <button type="button" onclick="openComplianceModal('about')" class="cursor-pointer" style="background: none; border: none; color: #111111; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; font-size: 14px;">About &amp; Editorial Policy</button>
+          <button type="button" onclick="openComplianceModal('privacy')" class="cursor-pointer" style="background: none; border: none; color: #111111; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; font-size: 14px;">Privacy Policy</button>
+          <button type="button" onclick="openComplianceModal('terms')" class="cursor-pointer" style="background: none; border: none; color: #111111; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; font-size: 14px;">Terms of Service</button>
+          <button type="button" onclick="openComplianceModal('contact')" class="cursor-pointer" style="background: none; border: none; color: #111111; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; font-size: 14px;">Contact Us</button>
+          <button type="button" onclick="openModal('subscriptionModal')" class="cursor-pointer" style="background: none; border: none; color: #B91C1C; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; font-size: 14px;">ViralCanada+</button>
+          <button type="button" onclick="openModal('mediaKitModal')" class="cursor-pointer" style="background: none; border: none; color: #111111; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; font-size: 14px;">Media Kit</button>
+          <button type="button" onclick="openPublisherConsole()" class="cursor-pointer" style="background: none; border: none; color: #4B5563; text-decoration: underline; text-underline-offset: 4px; font-weight: 700; font-size: 14px;">Publisher Console</button>
+        </div>
+      </div>
+      <div class="font-sans-ui" style="padding: 16px 0; border-top: 1px solid #E5E5E5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; color: #4B5563;">
+        <p style="margin: 0;">© 2026 Viral Canada Media (ViralCanada.ca • Surrey &amp; Vancouver, B.C., Canada). All rights reserved. PIPEDA, FTC &amp; Google AdSense Compliant.</p>
+        <p class="font-mono-meta" style="margin: 0; font-size: 12.5px;">EDITOR@VIRALCANADA.CA • CURATED BILINGUAL EDITION</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. MOBILE NAVIGATION DRAWER ==================== -->
+  <div id="mobileDrawerBackdrop" class="hidden" onclick="closeMobileDrawer()" style="position: fixed; inset: 0; z-index: 50; background-color: rgba(0,0,0,0.55);">
+    <aside onclick="event.stopPropagation()" class="safe-top safe-bottom" style="position: fixed; top: 0; left: 0; height: 100%; width: 100%; max-width: 330px; background-color: #FFFFFF; border-right: 2px solid #111111; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #111111;">
+          <div>
+            <span class="font-masthead" style="font-size: 21px; font-weight: 900; color: #111111;">VIRAL CANADA</span>
+            <p class="font-serif-news" style="margin: 2px 0 0; font-style: italic; font-size: 13px; color: #B91C1C;">What Canada Is Talking About — Today.</p>
+          </div>
+          <button type="button" onclick="closeMobileDrawer()" class="font-sans-ui cursor-pointer" style="min-width: 42px; min-height: 42px; border: 1px solid #111111; background-color: #FFFFFF; font-weight: 700; font-size: 16px;">✕</button>
+        </div>
+
+        <p class="font-sans-ui" style="margin: 14px 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #B91C1C;">SECTIONS</p>
+        <div id="mobileDrawerSections" style="display: flex; flex-direction: column; gap: 6px;"></div>
+
+        <p class="font-sans-ui" style="margin: 18px 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #4B5563;">READER &amp; PUBLISHER TOOLS</p>
+        <div class="font-sans-ui" style="display: flex; flex-direction: column; gap: 6px;">
+          <button type="button" onclick="toggleEditionLanguage(); closeMobileDrawer()" class="cursor-pointer" style="min-height: 44px; text-align: left; padding: 9px 12px; border: 1px solid #111111; background-color: #FFFFFF; font-weight: 700; font-size: 14px;">🌐 Switch Edition: EN / FR</button>
+          <button type="button" onclick="closeMobileDrawer(); openSavedDrawer()" class="cursor-pointer" style="min-height: 44px; text-align: left; padding: 9px 12px; border: 1px solid #E5E5E5; background-color: #FAFAF9; font-weight: 700; font-size: 14px;">★ Saved Briefs</button>
+          <button type="button" onclick="closeMobileDrawer(); openModal('subscriptionModal')" class="cursor-pointer" style="min-height: 44px; text-align: left; padding: 9px 12px; border: none; background-color: #B91C1C; color: #FFFFFF; font-weight: 700; font-size: 14px;">ViralCanada+ ($1/wk Ad-Free)</button>
+          <button type="button" onclick="closeMobileDrawer(); openModal('mediaKitModal')" class="cursor-pointer" style="min-height: 44px; text-align: left; padding: 9px 12px; border: 1px solid #E5E5E5; background-color: #FFFFFF; font-weight: 700; font-size: 14px;">Advertise / Media Kit</button>
+          <button type="button" onclick="closeMobileDrawer(); openComplianceModal('about')" class="cursor-pointer" style="min-height: 44px; text-align: left; padding: 9px 12px; border: 1px solid #E5E5E5; background-color: #FFFFFF; font-weight: 700; font-size: 14px;">About &amp; Policies</button>
+          <button type="button" onclick="closeMobileDrawer(); openPublisherConsole()" class="cursor-pointer" style="min-height: 44px; text-align: left; padding: 9px 12px; border: 1px solid #111111; background-color: #FAFAF9; font-weight: 700; font-size: 14px;">Publisher Console</button>
+        </div>
+      </div>
+
+      <p class="font-mono-meta" style="margin: 16px 0 0; font-size: 11px; color: #4B5563;">VIRALCANADA.CA • CANADIAN EDITION</p>
+    </aside>
+  </div>
+
+  <!-- ==================== 7. ARTICLE READER MODAL (WITH 1-CLICK SHARE CARD PNG GENERATOR) ==================== -->
+  <div id="articleModal" class="hidden safe-modal-bottom" onclick="backdropClose(event, 'articleModal')" style="position: fixed; inset: 0; z-index: 50; background-color: rgba(0,0,0,0.62); display: flex; align-items: center; justify-content: center; padding: 12px;">
+    <div onclick="event.stopPropagation()" style="background-color: #FFFFFF; border: 2px solid #111111; width: 100%; max-width: 800px; max-height: 92dvh; overflow-y: auto; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.35);">
+      <div style="position: sticky; top: 0; z-index: 10; background-color: #FFFFFF; border-bottom: 1px solid #E5E5E5; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+        <div class="font-sans-ui" style="display: flex; align-items: center; gap: 8px; font-size: 13px;">
+          <span class="font-masthead" style="font-weight: 900; font-size: 15px; color: #111111;">VIRAL CANADA</span>
+          <span style="color: #E5E5E5;">|</span>
+          <span style="color: #4B5563;">Reader Mode</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button type="button" onclick="adjustReaderFont(-1)" class="font-serif-news cursor-pointer" style="min-width: 40px; min-height: 40px; border: 1px solid #E5E5E5; background-color: #FFFFFF; font-weight: 700; font-size: 13px;">A-</button>
+          <button type="button" onclick="adjustReaderFont(1)" class="font-serif-news cursor-pointer" style="min-width: 40px; min-height: 40px; border: 1px solid #E5E5E5; background-color: #FFFFFF; font-weight: 700; font-size: 13px;">A+</button>
+          <button type="button" onclick="closeModal('articleModal')" class="font-sans-ui cursor-pointer" style="min-height: 40px; padding: 0 14px; background-color: #111111; color: #FFFFFF; border: none; font-size: 12.5px; font-weight: 700; text-transform: uppercase;">Close ✕</button>
+        </div>
+      </div>
+      <div id="articleModalBody" style="padding: 22px;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 7B. 1-CLICK NEWSPAPER SHARE CARD PNG MODAL ==================== -->
+  <div id="shareCardModal" class="hidden safe-modal-bottom" onclick="backdropClose(event, 'shareCardModal')" style="position: fixed; inset: 0; z-index: 56; background-color: rgba(0,0,0,0.68); display: flex; align-items: center; justify-content: center; padding: 14px;">
+    <div onclick="event.stopPropagation()" style="background-color: #FFFFFF; border: 2px solid #111111; width: 100%; max-width: 540px; max-height: 92dvh; overflow-y: auto; padding: 20px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 10px; border-bottom: 2px solid #111111; gap: 10px;">
+        <div>
+          <span class="font-sans-ui" style="font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: #B91C1C;">SOCIAL STORY CARD GENERATOR (1080×1350)</span>
+          <h3 class="font-masthead" style="margin: 2px 0 0; font-size: 24px; font-weight: 900; color: #111111;">Newspaper Share Card</h3>
+        </div>
+        <button type="button" onclick="closeModal('shareCardModal')" class="cursor-pointer" style="width: 38px; height: 38px; border: 1px solid #E5E5E5; background-color: #FFFFFF; font-weight: 700;">✕</button>
+      </div>
+      <p class="font-serif-news" style="margin: 12px 0; font-size: 16px; color: #374151;">
+        Save this crisp broadsheet card to share on Instagram Stories, Facebook groups, or WhatsApp—complete with <strong>ViralCanada.ca</strong> branding.
+      </p>
+      <div style="border: 1px solid #111111; background-color: #FAFAF9; padding: 8px; text-align: center;">
+        <canvas id="shareCardCanvas" width="1080" height="1350" style="width: 100%; max-width: 320px; height: auto; display: inline-block; border: 1px solid #E5E5E5;"></canvas>
+      </div>
+      <div class="font-sans-ui" style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;">
+        <button type="button" onclick="downloadShareCardPng()" class="cursor-pointer" style="flex: 1; min-width: 165px; min-height: 44px; padding: 9px 14px; background-color: #B91C1C; color: #FFFFFF; border: none; font-size: 13px; font-weight: 700; text-transform: uppercase;">
+          Download PNG Card ↓
+        </button>
+        <button type="button" onclick="nativeShareCardPng()" class="cursor-pointer" style="flex: 1; min-width: 165px; min-height: 44px; padding: 9px 14px; background-color: #111111; color: #FFFFFF; border: none; font-size: 13px; font-weight: 700; text-transform: uppercase;">
+          Share Image ↗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 8. SAVED READING LIST DRAWER ==================== -->
+  <div id="savedDrawerBackdrop" class="hidden" onclick="closeSavedDrawer()" style="position: fixed; inset: 0; z-index: 50; background-color: rgba(0,0,0,0.5);">
+    <aside onclick="event.stopPropagation()" class="safe-top safe-bottom" style="position: fixed; top: 0; right: 0; height: 100%; width: 100%; max-width: 440px; background-color: #FFFFFF; border-left: 2px solid #111111; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto;">
+      <div>
+        <div style="padding: 18px 20px; border-bottom: 2px solid #111111; display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <p class="font-sans-ui" style="margin: 0; font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #B91C1C;">VIRALCANADA.CA ARCHIVE</p>
+            <h3 class="font-masthead" style="margin: 2px 0 0; font-size: 25px; font-weight: 900; color: #111111;">Saved Briefs</h3>
+          </div>
+          <button type="button" onclick="closeSavedDrawer()" class="font-sans-ui cursor-pointer" style="min-height: 42px; padding: 0 14px; border: 1px solid #111111; background-color: #FFFFFF; font-size: 13px; font-weight: 700;">Close ✕</button>
+        </div>
+        <div id="savedDrawerList" style="padding: 18px 20px;"></div>
+      </div>
+      <div class="font-sans-ui" style="padding: 14px 20px; border-top: 1px solid #E5E5E5; background-color: #FAFAF9; font-size: 12.5px; color: #4B5563;">
+        Saved stories persist locally in your browser.
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 9. EXTERNAL WIRE RSS MODAL ==================== -->
+  <div id="rssModal" class="hidden" onclick="backdropClose(event, 'rssModal')" style="position: fixed; inset: 0; z-index: 50; background-color: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 14px;">
+    <div onclick="event.stopPropagation()" style="background-color: #FFFFFF; border: 2px solid #111111; width: 100%; max-width: 540px; padding: 24px;">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid #E5E5E5;">
+        <div>
+          <span class="font-sans-ui" style="font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #B91C1C;">EXTERNAL WIRE SIDEBAR</span>
+          <h3 class="font-masthead" style="margin: 2px 0 0; font-size: 25px; font-weight: 900; color: #111111;">Add External RSS Feed</h3>
+        </div>
+        <button type="button" onclick="closeModal('rssModal')" class="cursor-pointer" style="width: 40px; height: 40px; border: 1px solid #E5E5E5; background-color: #FFFFFF; font-weight: 700;">✕</button>
+      </div>
+      <p class="font-serif-news" style="margin: 12px 0; font-size: 16px; color: #374151;">
+        Adds external wire links strictly into the right-hand <strong>External Wire Headlines ↗</strong> sidebar, keeping ViralCanada.ca’s front-page journalism 100% original and AdSense-compliant.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+        <button type="button" onclick="applyRssPreset('https://www.cbc.ca/webfeed/rss/rss-topstories')" class="font-sans-ui cursor-pointer" style="min-height: 38px; padding: 6px 11px; border: 1px solid #E5E5E5; background-color: #FAFAF9; font-size: 12.5px; font-weight: 600;">CBC Top Stories</button>
+        <button type="button" onclick="applyRssPreset('https://feeds.bbci.co.uk/news/world/rss.xml')" class="font-sans-ui cursor-pointer" style="min-height: 38px; padding: 6px 11px; border: 1px solid #E5E5E5; background-color: #FAFAF9; font-size: 12.5px; font-weight: 600;">BBC World</button>
+        <button type="button" onclick="applyRssPreset('https://techcrunch.com/feed/')" class="font-sans-ui cursor-pointer" style="min-height: 38px; padding: 6px 11px; border: 1px solid #E5E5E5; background-color: #FAFAF9; font-size: 12.5px; font-weight: 600;">TechCrunch</button>
+        <button type="button" onclick="applyRssPreset('https://finance.yahoo.com/news/rssindex')" class="font-sans-ui cursor-pointer" style="min-height: 38px; padding: 6px 11px; border: 1px solid #E5E5E5; background-color: #FAFAF9; font-size: 12.5px; font-weight: 600;">Yahoo Finance</button>
+      </div>
+      <form onsubmit="importLiveRss(event)" style="display: flex; flex-direction: column; gap: 10px;">
+        <input id="rssUrlInput" type="url" required placeholder="https://www.cbc.ca/webfeed/rss/rss-topstories" class="font-mono-meta" style="width: 100%; min-height: 44px; padding: 8px 12px; font-size: 13.5px; background-color: #FAFAF9; border: 1px solid #111111;" />
+        <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px;">
+          <button type="button" onclick="closeModal('rssModal')" class="font-sans-ui cursor-pointer" style="min-height: 42px; padding: 0 14px; background: none; border: none; font-size: 13.5px; font-weight: 700; color: #4B5563;">Cancel</button>
+          <button id="rssLoadButton" type="submit" class="font-sans-ui cursor-pointer" style="min-height: 42px; padding: 0 18px; background-color: #111111; color: #FFFFFF; border: none; font-size: 13px; font-weight: 700; text-transform: uppercase;">Update Wire Sidebar →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 10. VIRALCANADA+ SUBSCRIPTION MODAL ==================== -->
+  <div id="subscriptionModal" class="hidden" onclick="backdropClose(event, 'subscriptionModal')" style="position: fixed; inset: 0; z-index: 50; background-color: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 14px;">
+    <div onclick="event.stopPropagation()" style="background-color: #FFFFFF; border: 2px solid #111111; width: 100%; max-width: 650px; max-height: 92dvh; overflow-y: auto; padding: 24px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #111111; gap: 12px;">
+        <div>
+          <span class="font-sans-ui" style="font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #B91C1C;">VIRALCANADA+ MEMBERSHIP</span>
+          <h3 class="font-masthead" style="margin: 4px 0 0; font-size: 27px; font-weight: 900; color: #111111;">Read ViralCanada.ca Without Ads</h3>
+        </div>
+        <button type="button" onclick="closeModal('subscriptionModal')" class="cursor-pointer" style="width: 40px; height: 40px; border: 1px solid #E5E5E5; background-color: #FFFFFF; font-weight: 700;">✕</button>
+      </div>
+
+      <div id="activeSubStatusBox" class="hidden" style="margin-top: 14px; padding: 12px 14px; border: 1px solid #111111; background-color: #FAFAF9; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 14.5px;">
+        <span>✓ Active Plan: <strong id="activePlanName">Annual Founding Reader</strong> (Ad-Free Enabled)</span>
+        <button type="button" onclick="deactivateSubscription()" class="cursor-pointer" style="background: none; border: none; color: #B91C1C; text-decoration: underline; font-size: 13.5px; font-weight: 700;">Switch to Free Edition</button>
+      </div>
+
+      <div style="margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;">
+        <div id="planCardMonthly" onclick="selectSubscriptionPlan('monthly')" class="cursor-pointer" style="border: 1px solid #E5E5E5; background-color: #FFFFFF; padding: 18px;">
+          <span class="font-mono-meta" style="font-size: 11px; font-weight: 700; color: #4B5563;">FLEXIBLE CAD</span>
+          <h4 class="font-masthead" style="margin: 4px 0; font-size: 21px; font-weight: 900;">Monthly All-Access</h4>
+          <p class="font-mono-meta" style="margin: 6px 0 0; font-size: 25px; font-weight: 700;">$1<span style="font-size: 13px; font-weight: 400; color: #4B5563;">/week intro</span></p>
+          <p class="font-serif-news" style="margin: 8px 0 0; font-size: 15.5px; color: #374151;">Zero display ads on desktop &amp; mobile plus unlimited deep-dive Canadian reports.</p>
+        </div>
+        <div id="planCardAnnual" onclick="selectSubscriptionPlan('annual')" class="cursor-pointer" style="border: 2px solid #111111; background-color: #FAFAF9; padding: 18px;">
+          <span class="font-mono-meta" style="font-size: 11px; font-weight: 700; color: #B91C1C;">MOST POPULAR • SAVE 62%</span>
+          <h4 class="font-masthead" style="margin: 4px 0; font-size: 21px; font-weight: 900;">Annual Founding Reader</h4>
+          <p class="font-mono-meta" style="margin: 6px 0 0; font-size: 25px; font-weight: 700;">$39<span style="font-size: 13px; font-weight: 400; color: #4B5563;">/year CAD</span></p>
+          <p class="font-serif-news" style="margin: 8px 0 0; font-size: 15.5px; color: #374151;">Full archive, instant Ad-Free Mode, and weekend national &amp; market intelligence briefings.</p>
+        </div>
+      </div>
+
+      <div class="font-sans-ui" style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px;">
+        <button type="button" onclick="completeSubscriptionCheckout('Stripe Card')" class="cursor-pointer" style="flex: 1; min-width: 175px; min-height: 44px; padding: 10px 14px; background-color: #111111; color: #FFFFFF; border: none; font-size: 13px; font-weight: 700; text-transform: uppercase;">Activate Ad-Free (Card)</button>
+        <button type="button" onclick="completeSubscriptionCheckout('PayPal')" class="cursor-pointer" style="flex: 1; min-width: 175px; min-height: 44px; padding: 10px 14px; border: 1px solid #111111; background-color: #FFFFFF; color: #111111; font-size: 13px; font-weight: 700; text-transform: uppercase;">Activate With PayPal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 11. MEDIA KIT & SPONSORSHIP MODAL ==================== -->
+  <div id="mediaKitModal" class="hidden" onclick="backdropClose(event, 'mediaKitModal')" style="position: fixed; inset: 0; z-index: 50; background-color: rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; padding: 14px;">
+    <div onclick="event.stopPropagation()" style="background-color: #FFFFFF; border: 2px solid #111111; width: 100%; max-width: 630px; max-height: 92dvh; overflow-y: auto; padding: 24px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #111111; gap: 12px;">
+        <div>
+          <span class="font-sans-ui" style="font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #B91C1C;">VIRALCANADA.CA MEDIA KIT</span>
+          <h3 class="font-masthead" style="margin: 4px 0 0; font-size: 27px; font-weight: 900; color: #111111;">Advertise With Viral Canada</h3>
+        </div>
+        <button type="button" onclick="closeModal('mediaKitModal')" class="cursor-pointer" style="width: 40px; height: 40px; border: 1px solid #E5E5E5; background-color: #FFFFFF; font-weight: 700;">✕</button>
+      </div>
+      <div style="margin-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;">
+        <div style="border: 1px solid #E5E5E5; background: #FAFAF9; padding: 12px;">
+          <p class="font-mono-meta" style="margin: 0; font-size: 18px; font-weight: 700; color: #111111;">89%</p>
+          <p class="font-sans-ui" style="margin: 2px 0 0; font-size: 12px; color: #4B5563;">Canadian Audience</p>
+        </div>
+        <div style="border: 1px solid #E5E5E5; background: #FAFAF9; padding: 12px;">
+          <p class="font-mono-meta" style="margin: 0; font-size: 18px; font-weight: 700; color: #B91C1C;">72%</p>
+          <p class="font-sans-ui" style="margin: 2px 0 0; font-size: 12px; color: #4B5563;">Mobile Readers</p>
+        </div>
+        <div style="border: 1px solid #E5E5E5; background: #FAFAF9; padding: 12px;">
+          <p class="font-mono-meta" style="margin: 0; font-size: 18px; font-weight: 700; color: #111111;">4.2m</p>
+          <p class="font-sans-ui" style="margin: 2px 0 0; font-size: 12px; color: #4B5563;">Avg. Read Time</p>
+        </div>
+      </div>
+      <p class="font-serif-news" style="margin: 14px 0; font-size: 16.5px; color: #374151;">
+        Reach engaged Canadian readers across B.C., Ontario, and nationwide via <strong>ViralCanada.ca</strong> front-page display banners ($450 CAD/wk), native partner dispatches ($350 CAD/post), or regional category takeovers.
+      </p>
+      <form id="sponsorBookingForm" onsubmit="submitSponsorBooking(event)" style="display: flex; flex-direction: column; gap: 10px;">
+        <input type="text" required placeholder="Company / Brand Name" style="min-height: 44px; padding: 8px 12px; background-color: #FAFAF9; border: 1px solid #E5E5E5; font-size: 15px;" />
+        <input type="email" required placeholder="Work Email Address" style="min-height: 44px; padding: 8px 12px; background-color: #FAFAF9; border: 1px solid #E5E5E5; font-size: 15px;" />
+        <button type="submit" class="font-sans-ui cursor-pointer" style="min-height: 44px; background-color: #111111; color: #FFFFFF; border: none; font-size: 13px; font-weight: 700; text-transform: uppercase;">Request Sponsorship Deck →</button>
+      </form>
+      <div id="sponsorBookingSuccess" class="hidden" style="margin-top: 12px; padding: 12px; border: 1px solid #111111; background-color: #FAFAF9; font-size: 15px;">
+        Sponsorship inquiry logged. Our partnerships desk (<strong>sponsors@viralcanada.ca</strong>) responds within 2 business hours.
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 12. PUBLISHER CONSOLE DRAWER (CTRL+SHIFT+M) ==================== -->
+  <div id="publisherConsoleBackdrop" class="hidden" onclick="closePublisherConsole()" style="position: fixed; inset: 0; z-index: 50; background-color: rgba(0,0,0,0.5);">
+    <aside onclick="event.stopPropagation()" class="safe-top safe-bottom" style="position: fixed; top: 0; right: 0; height: 100%; width: 100%; max-width: 530px; background-color: #FFFFFF; border-left: 2px solid #111111; padding: 20px; overflow-y: auto;">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #111111;">
+        <div>
+          <span class="font-sans-ui" style="font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #B91C1C;">VIRALCANADA.CA REVENUE &amp; CMS</span>
+          <h3 class="font-masthead" style="margin: 2px 0 0; font-size: 24px; font-weight: 900; color: #111111;">Publisher Console</h3>
+        </div>
+        <button type="button" onclick="closePublisherConsole()" class="font-sans-ui cursor-pointer" style="min-height: 40px; padding: 0 12px; border: 1px solid #111111; background-color: #FFFFFF; font-size: 13px; font-weight: 700;">Close ✕</button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="font-sans-ui" style="margin-top: 14px; display: flex; gap: 6px; border-bottom: 1px solid #E5E5E5; padding-bottom: 10px;">
+        <button id="pubTabMonetizeBtn" type="button" onclick="switchPublisherTab('monetize-tab')" class="cursor-pointer" style="min-height: 38px; padding: 6px 12px; border: 1px solid #111111; background-color: #111111; color: #FFFFFF; font-size: 12px; font-weight: 700; text-transform: uppercase;">
+          Monetization &amp; Ads
+        </button>
+        <button id="pubTabJsonBtn" type="button" onclick="switchPublisherTab('json-tab')" class="cursor-pointer" style="min-height: 38px; padding: 6px 12px; border: 1px solid #E5E5E5; background-color: #FAFAF9; color: #111111; font-size: 12px; font-weight: 700; text-transform: uppercase;">
+          Daily news.json Exporter
+        </button>
+      </div>
+
+      <!-- Tab 1: Monetization -->
+      <div id="publisherMonetizePane">
+        <div style="margin-top: 16px; padding: 14px; border: 1px solid #111111; background-color: #FAFAF9;">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+            <span class="font-sans-ui" style="font-size: 12px; font-weight: 800; text-transform: uppercase;">REVENUE / RPM ESTIMATOR</span>
+            <span class="font-mono-meta" style="font-size: 13px; font-weight: 700; color: #B91C1C;">$18.50 CAD RPM</span>
+          </div>
+          <label class="font-sans-ui" style="display: block; font-size: 13.5px; color: #4B5563;">
+            Daily Pageviews: <strong id="calcPageviewsLabel" style="color: #111111;">25,000</strong>
+          </label>
+          <input id="calcPageviewsSlider" type="range" min="1000" max="250000" step="1000" value="25000" oninput="recalculateRevenue()" style="width: 100%; margin: 8px 0;" />
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;">
+            <div style="background: #FFFFFF; border: 1px solid #E5E5E5; padding: 8px;">
+              <p id="estDailyRev" class="font-mono-meta" style="margin: 0; font-size: 14.5px; font-weight: 700;">$463</p>
+              <p class="font-sans-ui" style="margin: 2px 0 0; font-size: 11.5px; color: #4B5563;">Daily</p>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid #E5E5E5; padding: 8px;">
+              <p id="estMonthlyRev" class="font-mono-meta" style="margin: 0; font-size: 14.5px; font-weight: 700;">$13,875</p>
+              <p class="font-sans-ui" style="margin: 2px 0 0; font-size: 11.5px; color: #4B5563;">Monthly</p>
+            </div>
+            <div style="background: #FFFFFF; border: 1px solid #E5E5E5; padding: 8px;">
+              <p id="estAnnualRev" class="font-mono-meta" style="margin: 0; font-size: 14.5px; font-weight: 700; color: #B91C1C;">$168.8K</p>
+              <p class="font-sans-ui" style="margin: 2px 0 0; font-size: 11.5px; color: #4B5563;">Annual</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; padding: 12px; border: 1px solid #E5E5E5; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+          <div>
+            <p class="font-sans-ui" style="margin: 0; font-size: 13.5px; font-weight: 700;">Metered Paywall on Deep-Dive Reports</p>
+            <p class="font-serif-news" style="margin: 2px 0 0; font-size: 14px; color: #4B5563;">Prompt non-subscribers on premium reports.</p>
+          </div>
+          <input id="paywallMeterToggle" type="checkbox" onchange="togglePaywallMeter(this.checked)" style="width: 22px; height: 22px; accent-color: #B91C1C;" />
+        </div>
+
+        <form onsubmit="savePublisherConfig(event)" class="font-sans-ui" style="margin-top: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px;">
+          <label>Google AdSense Publisher ID
+            <input id="cfgAdsenseId" type="text" placeholder="ca-pub-XXXXXXXXXXXXXXXX" class="font-mono-meta" style="width: 100%; min-height: 42px; padding: 6px 10px; margin-top: 4px; background: #FAFAF9; border: 1px solid #E5E5E5;" />
+          </label>
+          <label>Stripe Payment Link URL
+            <input id="cfgStripeUrl" type="url" placeholder="https://buy.stripe.com/..." class="font-mono-meta" style="width: 100%; min-height: 42px; padding: 6px 10px; margin-top: 4px; background: #FAFAF9; border: 1px solid #E5E5E5;" />
+          </label>
+          <label>PayPal / Tip Jar Link URL
+            <input id="cfgPaypalUrl" type="url" placeholder="https://paypal.me/viralcanada" class="font-mono-meta" style="width: 100%; min-height: 42px; padding: 6px 10px; margin-top: 4px; background: #FAFAF9; border: 1px solid #E5E5E5;" />
+          </label>
+          <label>Primary Affiliate Redirect URL
+            <input id="cfgAffiliateUrl" type="url" placeholder="https://www.wealthsimple.com/?ref=viralcanada" class="font-mono-meta" style="width: 100%; min-height: 42px; padding: 6px 10px; margin-top: 4px; background: #FAFAF9; border: 1px solid #E5E5E5;" />
+          </label>
+          <button type="submit" class="cursor-pointer" style="min-height: 44px; background-color: #111111; color: #FFFFFF; border: none; font-weight: 700; text-transform: uppercase;">Save Settings</button>
+        </form>
+        <p id="affiliateClickTotalBadge" class="font-mono-meta" style="margin-top: 12px; font-size: 12.5px; color: #4B5563;">Affiliate Clicks: 0</p>
+      </div>
+
+      <!-- Tab 2: news.json Exporter -->
+      <div id="publisherJsonPane" class="hidden" style="margin-top: 16px;">
+        <div style="padding: 14px; border: 1px solid #111111; background-color: #FAFAF9;">
+          <span class="font-sans-ui" style="font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #B91C1C;">ZERO-BACKEND DAILY PUBLISHING</span>
+          <h4 class="font-masthead" style="margin: 4px 0 6px; font-size: 19px; font-weight: 900; color: #111111;">Host ./news.json Alongside index.html</h4>
+          <p class="font-serif-news" style="margin: 0; font-size: 15px; line-height: 1.5; color: #374151;">
+            On startup, ViralCanada.ca automatically checks <code class="font-mono-meta">./news.json</code>. Download or copy today’s curated JSON file below to update your live site in seconds.
+          </p>
+        </div>
+
+        <div class="font-sans-ui" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+          <button type="button" onclick="copyNewsJsonToClipboard()" class="cursor-pointer" style="flex: 1; min-height: 42px; padding: 8px 12px; background-color: #111111; color: #FFFFFF; border: none; font-size: 12.5px; font-weight: 700; text-transform: uppercase;">
+            Copy news.json
+          </button>
+          <button type="button" onclick="downloadNewsJsonFile()" class="cursor-pointer" style="flex: 1; min-height: 42px; padding: 8px 12px; background-color: #B91C1C; color: #FFFFFF; border: none; font-size: 12.5px; font-weight: 700; text-transform: uppercase;">
+            Download news.json ↓
+          </button>
+        </div>
+
+        <label class="font-sans-ui" style="display: block; margin-top: 12px; font-size: 12px; font-weight: 700; text-transform: uppercase; color: #4B5563;">
+          Current Curated Edition JSON Payload
+          <textarea id="newsJsonPreviewArea" readonly class="font-mono-meta" style="width: 100%; height: 240px; margin-top: 6px; padding: 10px; font-size: 12px; line-height: 1.45; background-color: #FAFAF9; border: 1px solid #111111; color: #111111; resize: vertical;"></textarea>
+        </label>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== 13. GOOGLE ADSENSE COMPLIANCE MODALS ==================== -->
+  <div id="complianceModal" class="hidden safe-modal-bottom" onclick="backdropClose(event, 'complianceModal')" style="position: fixed; inset: 0; z-index: 55; background-color: rgba(0,0,0,0.62); display: flex; align-items: center; justify-content: center; padding: 14px;">
+    <div onclick="event.stopPropagation()" style="background-color: #FFFFFF; border: 2px solid #111111; width: 100%; max-width: 730px; max-height: 92dvh; overflow-y: auto; padding: 24px;">
+      <div style="display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 12px; border-bottom: 2px solid #111111; gap: 12px;">
+        <div>
+          <span id="complianceModalKicker" class="font-sans-ui" style="font-size: 11px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #B91C1C;">EDITORIAL GOVERNANCE</span>
+          <h3 id="complianceModalTitle" class="font-masthead" style="margin: 4px 0 0; font-size: 27px; font-weight: 900; color: #111111;">About &amp; Editorial Policy</h3>
+        </div>
+        <button type="button" onclick="closeModal('complianceModal')" class="cursor-pointer" style="width: 40px; height: 40px; border: 1px solid #E5E5E5; background-color: #FFFFFF; font-weight: 700;">✕</button>
+      </div>
+
+      <div class="font-sans-ui" style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid #E5E5E5;">
+        <button type="button" onclick="openComplianceModal('about')" class="cursor-pointer" style="min-height: 36px; padding: 5px 12px; border: 1px solid #E5E5E5; background-color: #FAFAF9; font-size: 12.5px; font-weight: 700;">About &amp; Editorial Policy</button>
+        <button type="button" onclick="openComplianceModal('privacy')" class="cursor-pointer" style="min-height: 36px; padding: 5px 12px; border: 1px solid #E5E5E5; background-color: #FAFAF9; font-size: 12.5px; font-weight: 700;">Privacy Policy</button>
+        <button type="button" onclick="openComplianceModal('terms')" class="cursor-pointer" style="min-height: 36px; padding: 5px 12px; border: 1px solid #E5E5E5; background-color: #FAFAF9; font-size: 12.5px; font-weight: 700;">Terms of Service</button>
+        <button type="button" onclick="openComplianceModal('contact')" class="cursor-pointer" style="min-height: 36px; padding: 5px 12px; border: 1px solid #E5E5E5; background-color: #FAFAF9; font-size: 12.5px; font-weight: 700;">Contact Us</button>
+      </div>
+
+      <div id="complianceModalBody" class="font-serif-news" style="margin-top: 16px; font-size: 17px; line-height: 1.68; color: #111111;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 14. EDITORIAL TOAST NOTICE ==================== -->
+  <div id="toastBanner" class="safe-bottom" style="position: fixed; bottom: 16px; right: 16px; z-index: 60; transform: translateY(120px); opacity: 0; transition: all 0.25s ease; pointer-events: none;">
+    <div class="font-sans-ui" style="padding: 13px 18px; background-color: #111111; color: #FFFFFF; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+      <span style="width: 8px; height: 8px; border-radius: 9999px; background-color: #B91C1C; display: inline-block;"></span>
+      <span id="toastText">Ready.</span>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT EDITORIAL ENGINE (BACKTICK-SAFE & ZERO SYNTAX ERRORS) ==================== -->
+  <script>
+    // 1. BUILT-IN CURATED CANADIAN EDITION (TUESDAY, DECEMBER 15, 2026 — 12 VERIFIED STORIES)
+    const EDITION_STORIES = [
+      {
+        id: `lead-carney-brazil-trade-auto-tariffs`,
+        isLead: true,
+        section: `Canada & Local`,
+        region: `Ontario / GTA`,
+        kicker: `LEAD DISPATCH • OTTAWA, BRAMPTON & G20`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `PM Mark Carney advanced bilateral trade talks with Brazil's President Lula da Silva at the G20 in Florida while pressing Washington ahead of January's U.S. auto-parts tariff deadline.`,
+        walletImpact: `Auto Sector Jobs & Export Diversification`,
+        viralScore: 99,
+        readTime: `3 min read`,
+        timestamp: `18 mins ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Office of the Prime Minister / The Canadian Press`,
+        sourceUrl: `https://www.pm.gc.ca/en/news`,
+        headline: `Prime Minister Mark Carney Accelerates Solo Brazil Free Trade Deal at G20 Summit as U.S. Auto Tariff Talks Stall`,
+        headlineFr: `Le PM Mark Carney accélère un accord de libre-échange avec le Brésil au G20 alors que les pourparlers automobiles avec les États-Unis piétinent`,
+        deck: `Meeting with President Luiz Inácio Lula da Silva in Doral, Florida, Carney pushed bilateral Mercosur-Canada trade diversification while defending Brampton's Stellantis assembly complex ahead of January tariff deadlines.`,
+        deckFr: `En rencontre avec le président Lula da Silva en Floride, Mark Carney accélère la diversification commerciale tout en défendant l'usine Stellantis de Brampton.`,
+        tldr: [
+          `Prime Minister Mark Carney held bilateral talks with Brazilian President Lula da Silva at the G20 Leaders' Summit in Doral, Florida to fast-track bilateral trade.`,
+          `With U.S. auto-parts tariff deadlines looming in January, Ottawa is intensifying industrial support for Brampton's Stellantis assembly workers.`,
+          `Trade economists say bypassing stalled multilateral talks with bilateral agreements gives Canadian exporters immediate South American market access.`
+        ],
+        body: [
+          `DORAL, FLA. & OTTAWA — Prime Minister Mark Carney moved aggressively Tuesday to insulate Canadian exporters from cross-border trade friction, holding high-level talks with Brazilian President Luiz Inácio Lula da Silva at the G20 Summit to accelerate a bilateral trade accord.`,
+          `With U.S.-Canada auto-parts tariff negotiations facing a critical January deadline, senior Canadian officials confirmed Ottawa is pursuing parallel trade diversification tracks while defending federal funding commitments tied to Stellantis's Brampton, Ontario assembly plant.`,
+          `Business Council of Canada analysts noted that direct market-access agreements with Brazil and G20 partners help offset tariff uncertainty in Washington and protect high-wage manufacturing across southern Ontario.`
+        ],
+        quote: `“Canada will never rely on a single trade corridor when our workers, farmers, and manufacturers can compete across the Americas.”`,
+        upvotes: 4410
+      },
+      {
+        id: `bc-port-hardy-second-offshore-earthquake`,
+        isLead: false,
+        section: `Canada & Local`,
+        region: `B.C. / Metro Van`,
+        kicker: `B.C. COAST • EARTHQUAKES CANADA`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `Confirmed by Earthquakes Canada: a magnitude 4.3 tremor struck 200 km west of Port Hardy at 4:21 a.m. PT Tuesday following Sunday's M4.2 quake, with no tsunami threat.`,
+        walletImpact: `No Infrastructure Damage or Tsunami Risk`,
+        viralScore: 98,
+        readTime: `2 min read`,
+        timestamp: `28 mins ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Natural Resources Canada / Earthquakes Canada`,
+        sourceUrl: `https://www.earthquakescanada.nrcan.gc.ca/`,
+        headline: `Second Offshore Earthquake in Days Strikes Near Port Hardy as Metro Vancouver Feels Light Tremors`,
+        headlineFr: `Un deuxième séisme au large de Port Hardy en quelques jours ressentis jusqu'au Grand Vancouver`,
+        deck: `A magnitude 4.3 earthquake struck 200 kilometres west of Port Hardy at 4:21 a.m. PT Tuesday—just two days after a 4.2 tremor in the same offshore fault zone—with no tsunami warning issued.`,
+        deckFr: `Un séisme de magnitude 4,3 a frappé à 200 km à l'ouest de Port Hardy à 4 h 21 mardi matin, deux jours après une secousse de 4,2, sans alerte au tsunami.`,
+        tldr: [
+          `Earthquakes Canada recorded a magnitude 4.3 offshore quake 200 km west of Port Hardy, B.C. at 4:21 a.m. PT on Tuesday, December 15.`,
+          `It follows a magnitude 4.2 earthquake in the same Cascadia-adjacent offshore zone on Sunday, prompting light tremor reports across Vancouver Island and Metro Vancouver.`,
+          `Emergency Info BC confirmed there is zero tsunami threat and no damage to coastal ferries, bridges, or power lines.`
+        ],
+        body: [
+          `PORT HARDY & VANCOUVER — Residents across northern Vancouver Island and parts of Metro Vancouver woke up to seismograph alerts Tuesday morning after a second offshore earthquake in 48 hours struck off the coast of Port Hardy.`,
+          `According to Natural Resources Canada, the magnitude 4.3 tremor occurred at 4:21 a.m. PT roughly 200 kilometres west of Port Hardy at a shallow ocean depth, closely following Sunday's magnitude 4.2 event.`,
+          `Seismologists noted that clusters of moderate quakes along the Explorer and Juan de Fuca plate boundaries are common and serve as a timely reminder for B.C. households to review emergency kits.`
+        ],
+        quote: `“No tsunami is expected, and no structural damage has been reported along the B.C. coast.” — Earthquakes Canada`,
+        upvotes: 4120
+      },
+      {
+        id: `bc-granville-college-shutdown`,
+        isLead: false,
+        section: `Canada & Local`,
+        region: `B.C. / Metro Van`,
+        kicker: `METRO VANCOUVER • EDUCATION`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `B.C.'s Private Training Institutions Regulatory Unit revoked Granville College's certificate in Vancouver and Surrey; students qualify for Tuition Protection Fund refunds.`,
+        walletImpact: `Student Tuition Refund Eligibility`,
+        viralScore: 97,
+        readTime: `3 min read`,
+        timestamp: `42 mins ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `B.C. Ministry of Post-Secondary Education / CBC B.C.`,
+        sourceUrl: `https://www.cbc.ca/news/canada/british-columbia`,
+        headline: `B.C. Regulator Shuts Down Granville College Campuses in Vancouver and Surrey Over Student Aid Probe`,
+        headlineFr: `La C.-B. ferme les campus du collège Granville à Vancouver et Surrey suite à une enquête sur l'aide financière`,
+        deck: `The Private Training Institutions Regulatory Unit cancelled the career college's operating certificate immediately, activating tuition refund protections for affected students.`,
+        deckFr: `L'organisme de réglementation de la C.-B. a révoqué le certificat du collège, activant le fonds de protection des frais de scolarité.`,
+        tldr: [
+          `B.C.'s Private Training Institutions Regulatory Unit (PTIRU) revoked Granville College's certificate across downtown Vancouver and Surrey.`,
+          `The shutdown stems from an unresolved compliance probe into student financial-aid administration and reporting.`,
+          `Enrolled students can claim unearned tuition refunds or transfer credits through B.C.'s Student Tuition Protection Fund.`
+        ],
+        body: [
+          `SURREY & VANCOUVER — Hundreds of career-college students in Metro Vancouver were notified Tuesday that Granville College's campuses in downtown Vancouver and Surrey have been ordered closed by provincial regulators.`,
+          `In an enforcement bulletin, the Private Training Institutions Regulatory Unit confirmed the immediate cancellation of the institution's certificate following a dispute over student aid compliance.`,
+          `Provincial officials directed affected domestic and international students to B.C.'s Student Tuition Protection Fund, which reimburses tuition paid for uncompleted training.`
+        ],
+        quote: `“Students enrolled in approved programs are protected by the Student Tuition Protection Fund and will be assisted with refunds.” — B.C. Ministry of Post-Secondary Education`,
+        upvotes: 3890
+      },
+      {
+        id: `bc-vancouver-first-9am-dawn-time-shift`,
+        isLead: false,
+        section: `Trending & Viral`,
+        region: `B.C. / Metro Van`,
+        kicker: `METRO VANCOUVER • WINTER SOLSTICE`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `Under B.C.'s permanent daylight time alignment, mid-December sunrise in Vancouver now arrives right around 9:00 a.m. PT.`,
+        walletImpact: `Dark Morning Commute Safety Alert`,
+        viralScore: 96,
+        readTime: `3 min read`,
+        timestamp: `55 mins ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Environment Canada / Province of British Columbia`,
+        sourceUrl: `https://www2.gov.bc.ca/`,
+        headline: `Vancouver Commuters Experience First 9:00 AM Dawn Under B.C.'s Permanent Time Zone Shift`,
+        headlineFr: `Les navetteurs de Vancouver vivent leur première aube à 9 h 00 sous l'heure permanente de la C.-B.`,
+        deck: `Drivers, schoolkids, and SkyTrain riders across Metro Vancouver and the Fraser Valley navigated pitch-black 8:30 a.m. commutes Tuesday as permanent daylight time meets the December solstice.`,
+        deckFr: `Automobilistes et écoliers du Grand Vancouver affrontent des trajets matinaux dans l'obscurité jusqu'à 9 h 00 en cette mi-décembre.`,
+        tldr: [
+          `Metro Vancouver and Fraser Valley commuters experienced their first 9:00 a.m. sunrise this week under B.C.'s permanent time zone shift.`,
+          `While mornings stay dark until nearly 9:00 a.m., evening rush-hour commuters enjoy extra afternoon daylight past 5:15 p.m.`,
+          `ICBC and municipal police urge pedestrians and cyclists to wear reflective gear during dark morning school drop-offs.`
+        ],
+        body: [
+          `VANCOUVER & SURREY — Social media feeds across British Columbia lit up with photos of pitch-black 8:45 a.m. school drop-offs and glowing SkyTrain platforms Tuesday as Metro Vancouver hit its first 9:00 a.m. dawn under B.C.'s permanent time zone alignment.`,
+          `With the winter solstice just days away, staying on permanent Pacific Daylight Time shifts both sunrise and sunset an hour later—trading dark morning commutes for brighter 5:15 p.m. evenings.`,
+          `Road safety advocates reminded drivers in Surrey, Burnaby, and Vancouver to watch closely for pedestrians in crosswalks during the extended morning twilight.`
+        ],
+        quote: `“Dark at 8:50 a.m. feels surreal on the morning drive, though having daylight left at 5:15 p.m. in December is a huge mood boost.”`,
+        upvotes: 3740
+      },
+      {
+        id: `deepdive-porter-airlines-strike-warning`,
+        isLead: false,
+        isPremium: true,
+        isDeepDive: true,
+        metricCallout: `72-HOUR HOLIDAY STRIKE NOTICE`,
+        section: `Canada & Local`,
+        region: `All Canada`,
+        kicker: `DEEP-DIVE AVIATION REPORT`,
+        verifyStatus: `DEVELOPING REPORT`,
+        realityCheck: `Pilots issued a formal 72-hour strike notice; all Tuesday Dec 15 flights are operating normally while negotiators bargain round-the-clock.`,
+        walletImpact: `Travel Alert: 72-Hr Countdown`,
+        viralScore: 96,
+        readTime: `4 min read`,
+        timestamp: `1 hour ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Air Line Pilots Association / Porter Airlines`,
+        sourceUrl: `https://www.flyporter.com/`,
+        headline: `Porter Airlines Pilots Issue 72-Hour Strike Notice Ahead of Peak Holiday Travel Rush`,
+        headlineFr: `Les pilotes de Porter Airlines émettent un préavis de grève de 72 heures avant le rush des Fêtes`,
+        deck: `No flights were cancelled Tuesday, December 15, but a 72-hour countdown is now underway for holiday flyers across Toronto Pearson, Billy Bishop, Ottawa, Montreal, Halifax, and Vancouver.`,
+        deckFr: `Aucun vol n'a été annulé mardi 15 décembre, mais un compte à rebours de 72 heures est lancé pour les voyageurs des Fêtes.`,
+        tldr: [
+          `Pilots represented by ALPA at Porter Airlines issued a formal 72-hour strike notice ahead of peak December holiday travel.`,
+          `Flights continue operating on schedule Tuesday while federal mediators oversee round-the-clock contract talks.`,
+          `Passenger-rights lawyers remind flyers of mandatory rebooking and refund protections under Canada's Air Passenger Protection Regulations.`
+        ],
+        body: [
+          `TORONTO — Holiday travel plans for tens of thousands of Canadians entered a tense 72-hour countdown Tuesday after pilots at Porter Airlines issued a formal strike notice right before the peak December travel surge.`,
+          `Airline officials confirmed that all Tuesday flights across Toronto Pearson, Billy Bishop, Ottawa, Montreal, Halifax, and Vancouver are operating normally while negotiations continue through the night.`,
+          `Aviation consumer advocates advise travelers booked later this week to check flight status directly in the Porter app and keep receipts for any meal or hotel expenses in the event of schedule disruptions.`
+        ],
+        quote: `“Nobody wants holiday family reunions stranded at the gate, which is why both sides are bargaining through the night.”`,
+        upvotes: 3480
+      },
+      {
+        id: `deepdive-pbo-unspent-federal-billions`,
+        isLead: false,
+        isPremium: true,
+        isDeepDive: true,
+        metricCallout: `BILLIONS IN UNSPENT CAPITAL`,
+        section: `Markets & Economy`,
+        region: `All Canada`,
+        kicker: `DEEP-DIVE FISCAL WATCHDOG REPORT`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `The Parliamentary Budget Officer's year-end report flags multi-billion-dollar lapses in approved federal infrastructure and program spending.`,
+        walletImpact: `Federal Budget & Infrastructure Delays`,
+        viralScore: 93,
+        readTime: `4 min read`,
+        timestamp: `1 hour ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Office of the Parliamentary Budget Officer (PBO)`,
+        sourceUrl: `https://www.pbo-dpb.ca/`,
+        headline: `Parliamentary Budget Watchdog Flags Billions in Unspent Federal Infrastructure and Program Funds`,
+        headlineFr: `Le directeur parlementaire du budget signale des milliards de dollars non dépensés dans les programmes fédéraux`,
+        deck: `Ottawa's year-end fiscal monitoring report reveals major bottlenecks getting already-approved housing, transit, and clean-tech capital out the door.`,
+        deckFr: `Le rapport de fin d'année révèle d'importants retards dans le décaissement des fonds fédéraux pour le logement et les infrastructures.`,
+        tldr: [
+          `The Parliamentary Budget Officer flagged billions of dollars in voted federal funds that went unspent during the fiscal cycle.`,
+          `Municipal transit, housing accelerator transfers, and clean-energy grants accounted for the largest disbursement delays.`,
+          `Fiscal analysts say unspent allocations reduce near-term deficit pressure but slow shovel-ready construction across Canadian cities.`
+        ],
+        body: [
+          `OTTAWA — Billions of dollars approved by Parliament for Canadian infrastructure, housing, and industrial programs remained unspent at year-end due to administrative bottlenecks and provincial matching delays, according to a new Parliamentary Budget Officer (PBO) review.`,
+          `Municipal leaders across Metro Vancouver, the GTA, and Atlantic Canada warned that slow federal contribution agreements delay transit and water-main upgrades even after funds are announced.`
+        ],
+        quote: `“Announcing billions in Ottawa is only step one; getting cheques into municipal construction projects remains the real bottleneck.”`,
+        upvotes: 3120
+      },
+      {
+        id: `viral-cfia-holiday-cheese-chicken-recall`,
+        isLead: false,
+        section: `Trending & Viral`,
+        region: `All Canada`,
+        kicker: `CFIA FOOD SAFETY • GROCERY ALERT`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `Confirmed by the Canadian Food Inspection Agency: recalls cover undeclared wheat in Loblaws gluten-free chicken products and expanded specialty cheeses.`,
+        walletImpact: `Grocery Store Refund & Allergy Alert`,
+        viralScore: 95,
+        readTime: `3 min read`,
+        timestamp: `2 hours ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Canadian Food Inspection Agency (CFIA)`,
+        sourceUrl: `https://recalls-rappels.canada.ca/`,
+        headline: `CFIA Expands Nationwide Recall of Cheeses and Gluten-Free Chicken Products Ahead of Holidays`,
+        headlineFr: `L'ACIA élargit le rappel national de fromages et de produits de poulet sans gluten avant les Fêtes`,
+        deck: `Federal food safety inspectors issued urgent consumer notices over undeclared wheat allergen risks in Loblaws gluten-free chicken items alongside an expanding holiday cheese recall list.`,
+        deckFr: `L'Agence canadienne d'inspection des aliments émet des avis urgents concernant du blé non déclaré et plusieurs fromages des Fêtes.`,
+        tldr: [
+          `The Canadian Food Inspection Agency expanded its nationwide recall list to include Loblaws-distributed gluten-free chicken products containing undeclared wheat.`,
+          `Several specialty holiday cheeses sold across multiple provinces were also added to the CFIA recall portal.`,
+          `Shoppers are urged to check lot codes in their fridges and freezers and return affected packages for a full refund.`
+        ],
+        body: [
+          `OTTAWA — Canadian holiday hosts are being urged to double-check their fridges and freezers Tuesday after the Canadian Food Inspection Agency (CFIA) expanded recalls covering specialty cheeses and gluten-free chicken products.`,
+          `The CFIA warned that specific Loblaws gluten-free chicken products may contain undeclared wheat—posing a serious risk to Canadians with celiac disease or wheat allergies—while separate microbial notices affect select holiday cheeses.`
+        ],
+        quote: `“Do not consume recalled products if you have a wheat allergy or celiac sensitivity; return them to the store for a full refund.” — CFIA`,
+        upvotes: 3390
+      },
+      {
+        id: `bc-surrey-punjab-milk-foods-federal-boost`,
+        isLead: false,
+        section: `Canada & Local`,
+        region: `B.C. / Metro Van`,
+        kicker: `SURREY, B.C. • AGRI-FOOD MANUFACTURING`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `Secretary of State Randeep Sarai highlighted federal agri-food manufacturing support in Surrey for Punjab Milk Foods Inc.`,
+        walletImpact: `Surrey Food Processing & Local Jobs`,
+        viralScore: 92,
+        readTime: `3 min read`,
+        timestamp: `2 hours ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Agriculture and Agri-Food Canada / PacifiCan`,
+        sourceUrl: `https://agriculture.canada.ca/`,
+        headline: `Federal Funding Boost Announced in Surrey for Punjab Milk Foods Inc. and Local Food Manufacturing`,
+        headlineFr: `Appui fédéral annoncé à Surrey pour Punjab Milk Foods Inc. et la transformation alimentaire locale`,
+        deck: `Secretary of State Randeep Sarai joined Surrey food-processing leaders to unveil federal modernization funding supporting local dairy processing capacity and Fraser Valley farm supply chains.`,
+        deckFr: `Le secrétaire d'État Randeep Sarai dévoile un financement fédéral à Surrey pour moderniser la transformation laitière locale.`,
+        tldr: [
+          `Federal officials led by Secretary of State Randeep Sarai announced new agri-food manufacturing funding in Surrey for Punjab Milk Foods Inc.`,
+          `The investment supports automated dairy processing equipment, cold-chain capacity, and skilled production jobs in Surrey.`,
+          `Fraser Valley dairy producers gain stronger local processing demand across Western Canada.`
+        ],
+        body: [
+          `SURREY, B.C. — Surrey's fast-growing food manufacturing sector received a federal boost Tuesday as Secretary of State Randeep Sarai announced modernization funding for Surrey-based Punjab Milk Foods Inc.`,
+          `Officials noted that expanding domestic dairy and specialty food processing in Surrey strengthens regional food security, reduces cross-border supply bottlenecks, and creates skilled jobs in Metro Vancouver's largest industrial hub.`
+        ],
+        quote: `“Investing in Surrey food manufacturers keeps value-added processing jobs right here in British Columbia.”`,
+        upvotes: 2840
+      },
+      {
+        id: `world-us-border-enforcement-canadian-snowbirds`,
+        isLead: false,
+        section: `World & Politics`,
+        region: `All Canada`,
+        kicker: `CANADA–U.S. BORDER • WINTER TRAVEL`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `U.S. Customs and Border Protection updated winter land-border screening and extended-stay registration checks for Canadian snowbirds.`,
+        walletImpact: `Snowbird Crossing & Documentation Alert`,
+        viralScore: 94,
+        readTime: `3 min read`,
+        timestamp: `3 hours ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Canadian Snowbird Association / CBP`,
+        sourceUrl: `https://www.snowbirds.org/`,
+        headline: `U.S. Border Enforcement Shift Leaves Canadian Snowbirds Facing Stricter Crossing Checks`,
+        headlineFr: `Le durcissement frontalier américain entraîne des contrôles plus stricts pour les snowbirds canadiens`,
+        deck: `Canadians driving south to Florida, Arizona, and California report longer secondary inspections and stricter proof-of-residence and return-date verification at land ports of entry.`,
+        deckFr: `Les Canadiens qui se rendent en Floride et en Arizona signalent des inspections plus poussées aux postes frontaliers terrestres.`,
+        tldr: [
+          `Canadian snowbirds crossing U.S. land borders report heightened scrutiny of return dates, Canadian ties, and stay-duration records.`,
+          `Travel advisors urge winter drivers to carry printed proof of Canadian home ownership/leases, utility bills, and travel medical insurance.`,
+          `Exceeding the 182-day U.S. presence threshold can trigger tax and immigration penalties.`
+        ],
+        body: [
+          `BLAINE, WASH. & FORT ERIE, ONT. — Canadian retirees heading south for the winter are encountering tighter screening at U.S. land border crossings following updated enforcement directives from U.S. Customs and Border Protection.`,
+          `The Canadian Snowbird Association advised members driving across B.C., Ontario, and Quebec ports of entry to keep a printed folder showing proof of permanent Canadian residence, return travel plans, and health coverage.`
+        ],
+        quote: `“Having proof of your Canadian home, property tax bill, and return timeline ready at the booth saves major delays.”`,
+        upvotes: 3190
+      },
+      {
+        id: `tech-ottawa-public-ai-literacy-cyber-defense`,
+        isLead: false,
+        section: `Tech & AI`,
+        region: `All Canada`,
+        kicker: `ARTIFICIAL INTELLIGENCE • CYBER SECURITY`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `Ottawa launched free public AI literacy modules alongside PM Carney's G20 call to keep a human in the loop against AI-driven cyberattacks.`,
+        walletImpact: `Free Canadian AI Skills Training`,
+        viralScore: 92,
+        readTime: `3 min read`,
+        timestamp: `3 hours ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Innovation, Science and Economic Development Canada`,
+        sourceUrl: `https://ised-isde.canada.ca/`,
+        headline: `Ottawa Launches Nationwide Public AI Literacy Training as Carney Warns of AI-Driven Cyber Threats`,
+        headlineFr: `Ottawa lance une formation nationale sur l'IA alors que Carney met en garde contre les cybermenaces`,
+        deck: `A new federal digital-skills portal offers free artificial intelligence training for Canadian workers and small businesses just as Ottawa tightens critical-infrastructure cyber defenses.`,
+        deckFr: `Un nouveau portail fédéral offre des formations gratuites en IA aux travailleurs et PME canadiens.`,
+        tldr: [
+          `Ottawa rolled out a free nationwide public AI literacy program aimed at helping Canadian workers, seniors, and small businesses spot deepfakes and use AI safely.`,
+          `The launch follows Prime Minister Mark Carney's G20 warning that governments must keep a strict 'human in the loop' as AI-powered cyber threats escalate.`,
+          `Canadian banks, telecoms, and hydro utilities are expanding joint cyber-incident threat sharing.`
+        ],
+        body: [
+          `OTTAWA — Canadians looking to build practical artificial intelligence skills—or protect themselves from AI voice-cloning scams—now have access to a free federal AI literacy training program launched Tuesday.`,
+          `The rollout coincides with Prime Minister Mark Carney's G20 remarks underscoring that democratic nations must maintain human oversight over critical infrastructure as automated cyber threats grow more sophisticated.`
+        ],
+        quote: `“Public AI literacy is our first line of defence—both for workplace productivity and against deepfake fraud.”`,
+        upvotes: 2760
+      },
+      {
+        id: `viral-toronto-yorkville-hermes-smash-grab`,
+        isLead: false,
+        section: `Trending & Viral`,
+        region: `Ontario / GTA`,
+        kicker: `TORONTO • YORKVILLE CRIME`,
+        verifyStatus: `DEVELOPING REPORT`,
+        realityCheck: `Confirmed by Toronto Police Service: officers responded to a vehicle smash-and-grab crash at the Bloor Street West Hermès store in Yorkville.`,
+        walletImpact: `Retail Security & Insurance Costs`,
+        viralScore: 95,
+        readTime: `2 min read`,
+        timestamp: `4 hours ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Toronto Police Service / CP24`,
+        sourceUrl: `https://www.tps.ca/`,
+        headline: `Thieves Smash Vehicle Into Toronto's Yorkville Hermès Flagship in Bold Morning Raid`,
+        headlineFr: `Des voleurs défoncent la boutique Hermès de Yorkville à Toronto avec un véhicule`,
+        deck: `Toronto Police cordoned off a stretch of Bloor Street West in Yorkville after suspects rammed a vehicle through the luxury retailer's glass storefront before fleeing.`,
+        deckFr: `La police de Toronto enquête après qu'un véhicule a été projeté dans la vitrine du magasin Hermès rue Bloor Ouest.`,
+        tldr: [
+          `Toronto Police Service officers responded to a dramatic vehicle smash-and-grab at the Hermès flagship on Bloor Street West in Yorkville.`,
+          `Surveillance footage captured a vehicle reversing through reinforced storefront glass before masked suspects grabbed luxury handbags and fled.`,
+          `No serious injuries were reported, and forensic investigators are reviewing GTA traffic and security cameras.`
+        ],
+        body: [
+          `TORONTO — Commuters walking through Toronto's upscale Yorkville shopping district were met with shattered glass and police tape Tuesday morning after thieves rammed a vehicle straight through the storefront of the Bloor Street West Hermès flagship.`,
+          `Toronto Police confirmed suspects fled the scene in a second getaway vehicle within minutes. Investigators are appealing for dashcam footage along Bloor Street and Avenue Road.`
+        ],
+        quote: `“Detectives from 53 Division and the Major Crime Unit are actively tracking leads from Yorkville surveillance cameras.” — Toronto Police`,
+        upvotes: 3290
+      },
+      {
+        id: `atlantic-newfoundland-winter-storm-power-grid`,
+        isLead: false,
+        section: `Canada & Local`,
+        region: `Prairies & Atlantic`,
+        kicker: `NEWFOUNDLAND • SEVERE WINTER STORM`,
+        verifyStatus: `VERIFIED OFFICIAL DATA`,
+        realityCheck: `Newfoundland Power and Newfoundland and Labrador Hydro deployed emergency line crews after freezing rain and gale-force gusts snapped poles across the island.`,
+        walletImpact: `Emergency Warming Centres & Grid Repairs`,
+        viralScore: 94,
+        readTime: `3 min read`,
+        timestamp: `4 hours ago`,
+        byline: `By Viral Canada Desk`,
+        sourceName: `Newfoundland Power / Environment Canada`,
+        sourceUrl: `https://www.newfoundlandpower.com/`,
+        headline: `Severe Winter Storm Devastates Newfoundland Island Power Grid as Crews Battle Ice and Gale Winds`,
+        headlineFr: `Une violente tempête hivernale frappe le réseau électrique de Terre-Neuve sous le verglas et les vents violents`,
+        deck: `Heavy freezing rain and hurricane-force gusts coated transmission lines in thick ice across Newfoundland, leaving thousands without electricity as utility crews work around the clock.`,
+        deckFr: `Le verglas et des rafales violentes ont privé des milliers de foyers d'électricité à Terre-Neuve alors que les équipes réparent le réseau.`,
+        tldr: [
+          `A punishing winter storm combining freezing rain and fierce winds caused widespread transmission damage across Newfoundland's island power grid.`,
+          `Newfoundland Power and NL Hydro mobilized extra line crews and opened municipal warming centres for affected residents.`,
+          `Emergency officials warn residents to stay clear of downed ice-laden wires and run portable generators outdoors only.`
+      
