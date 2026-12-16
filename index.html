@@ -7,19 +7,19 @@
   <meta name="description" content="Independent Canadian & B.C. digital broadsheet: verified headlines, wallet impact breakdowns, reader pulse polls, and daily Canadian news quiz." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f7f4ed;
-      --paper: #fffdf9;
+      --bg: #f6f3eb;
+      --paper: #fffdf8;
       --ink: #111111;
-      --muted: #4a4a4a;
-      --border: #dcd6c8;
+      --muted: #4b4b4b;
+      --border: #d6cfc2;
       --red: #b91c1c;
       --impact-bg: #fef9e7;
       --impact-border: #d97706;
       --green: #15803d;
-      --shadow: 0 4px 18px rgba(17, 17, 17, 0.05);
+      --shadow: 0 3px 14px rgba(17, 17, 17, 0.05);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,7 +27,7 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+      font-family: 'Source Serif 4', 'Libre Baskerville', Georgia, 'Times New Roman', serif;
       font-size: 18px;
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
@@ -65,11 +65,11 @@
       text-overflow: ellipsis;
     }
 
-    /* Broadsheet Masthead */
+    /* Classic Broadsheet Masthead */
     .masthead {
       background: var(--paper);
       border-bottom: 4px double var(--ink);
-      padding: 18px 16px 18px;
+      padding: 20px 16px 18px;
       text-align: center;
     }
 
@@ -91,10 +91,10 @@
     }
 
     .brand-title {
-      font-family: 'UnifrakturMaguntia', 'Playfair Display', Georgia, serif;
-      font-size: clamp(2.8rem, 7vw, 4.6rem);
-      font-weight: 400;
-      letter-spacing: 0.01em;
+      font-family: 'Playfair Display', 'Libre Baskerville', Georgia, serif;
+      font-size: clamp(2.6rem, 6.5vw, 4.2rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
       line-height: 1.05;
       color: var(--ink);
       margin: 4px 0;
@@ -103,11 +103,11 @@
     .brand-title span { color: var(--red); }
 
     .brand-tagline {
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Libre Baskerville', Georgia, serif;
       font-style: italic;
-      font-size: 17px;
+      font-size: 16.5px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 6px;
     }
 
     /* Macro Strip */
@@ -124,7 +124,7 @@
     .macro-pill {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 9px 14px;
       display: flex;
       justify-content: space-between;
@@ -187,7 +187,7 @@
       border: 1px solid var(--border);
       border-top: 4px solid var(--ink);
       border-left: 5px solid var(--red);
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 26px;
       box-shadow: var(--shadow);
       margin-bottom: 28px;
@@ -207,10 +207,10 @@
     }
 
     .hero-headline {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(1.85rem, 4.2vw, 2.75rem);
-      font-weight: 800;
-      line-height: 1.15;
+      font-family: 'Libre Baskerville', 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.75rem, 4vw, 2.55rem);
+      font-weight: 700;
+      line-height: 1.2;
       margin-bottom: 14px;
     }
 
@@ -245,7 +245,7 @@
     .pulse-box {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 12px 14px;
       margin-bottom: 16px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -269,7 +269,7 @@
     .pulse-btn {
       background: var(--paper);
       border: 1.5px solid var(--border);
-      border-radius: 5px;
+      border-radius: 4px;
       padding: 8px 10px;
       font-family: inherit;
       font-size: 13.5px;
@@ -324,7 +324,7 @@
       font-size: 13.5px;
       font-weight: 700;
       padding: 8px 13px;
-      border-radius: 5px;
+      border-radius: 4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -335,13 +335,14 @@
     .action-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
     .action-btn.card-btn { background: #fff5f5; color: var(--red); border-color: #fecaca; }
 
-    /* Grid */
+    /* Newspaper Section Headings */
     .section-heading {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 28px;
-      font-weight: 800;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 8px;
+      font-family: 'Libre Baskerville', 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      padding: 10px 0;
       margin-bottom: 20px;
     }
 
@@ -355,7 +356,7 @@
     .story-card {
       background: var(--paper);
       border: 1px solid var(--border);
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 22px;
       box-shadow: var(--shadow);
       display: flex;
@@ -364,10 +365,10 @@
     }
 
     .story-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 23px;
-      font-weight: 800;
-      line-height: 1.22;
+      font-family: 'Libre Baskerville', 'Playfair Display', Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.28;
       margin-bottom: 10px;
     }
 
@@ -381,10 +382,10 @@
     .quiz-box {
       background: var(--paper);
       border: 2px solid var(--ink);
-      border-radius: 6px;
+      border-radius: 5px;
       padding: 26px;
       box-shadow: var(--shadow);
-      margin-bottom: 36px;
+      margin-bottom: 42px;
     }
 
     .quiz-q { font-size: 20px; font-weight: 700; margin: 10px 0 16px; }
@@ -394,9 +395,9 @@
       text-align: left;
       background: var(--bg);
       border: 1.5px solid var(--border);
-      border-radius: 5px;
+      border-radius: 4px;
       padding: 14px 16px;
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Source Serif 4', Georgia, serif;
       font-size: 17px;
       font-weight: 600;
       cursor: pointer;
@@ -425,7 +426,7 @@
       background: var(--paper);
       max-width: 600px;
       width: 100%;
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 26px;
       max-height: 90vh;
       overflow-y: auto;
@@ -436,7 +437,7 @@
       float: right;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 5px;
+      border-radius: 4px;
       padding: 6px 12px;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       font-weight: 700;
@@ -447,7 +448,7 @@
     .viral-graphic {
       background: linear-gradient(145deg, #111111 0%, #222222 100%);
       color: #ffffff;
-      border-radius: 10px;
+      border-radius: 8px;
       padding: 26px;
       margin: 14px 0 18px;
       border-top: 6px solid var(--red);
@@ -468,10 +469,10 @@
     }
 
     .vg-headline {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 26px;
-      font-weight: 800;
-      line-height: 1.2;
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
       margin-bottom: 14px;
       color: #ffffff;
     }
@@ -480,7 +481,7 @@
       background: rgba(255, 255, 255, 0.08);
       border-left: 3px solid #f59e0b;
       padding: 12px 14px;
-      border-radius: 6px;
+      border-radius: 5px;
       font-size: 16px;
       color: #f3f4f6;
       margin-bottom: 16px;
@@ -540,7 +541,7 @@
     </div>
   </div>
 
-  <!-- Masthead -->
+  <!-- Classic Newspaper Masthead -->
   <header class="masthead">
     <div class="edition-meta">
       <span id="editionDate">WEDNESDAY, DECEMBER 16, 2026</span>
@@ -565,7 +566,7 @@
       </div>
       <div class="macro-pill">
         <span class="macro-label">Edition Stories</span>
-        <span class="macro-val" id="storyCount">14 Verified</span>
+        <span class="macro-val" id="storyCount">18 Verified</span>
       </div>
     </div>
   </header>
@@ -594,11 +595,19 @@
     <!-- Interactive Daily Quiz -->
     <section class="quiz-box" aria-labelledby="quizHeading">
       <span class="story-kicker">Daily Broadsheet Challenge</span>
-      <h2 id="quizHeading" style="font-family:'Playfair Display',Georgia,serif;font-size:28px;">Test Your Canadian News IQ</h2>
+      <h2 id="quizHeading" style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;">Test Your Canadian News IQ</h2>
       <p class="quiz-q" id="quizQuestion"></p>
       <div class="quiz-options" id="quizOptions"></div>
       <p class="quiz-feedback" id="quizFeedback"></p>
     </section>
+
+    <!-- Additional News Section Below the Quiz -->
+    <div id="bottomNewsWrapper">
+      <div class="section-heading">
+        <span>More National &amp; B.C. Briefs</span>
+      </div>
+      <section class="stories-grid" id="bottomStoriesGrid"></section>
+    </div>
   </main>
 
   <!-- Universal Modal (Full Brief / Viral Share Card / AdSense Policy Pages) -->
@@ -796,6 +805,54 @@
           impact: "Highlights rising Canadian medal momentum heading into the winter Paralympic cycle.",
           detail: "Archibald's breakthrough World Cup medal in Europe coincided with Wednesday's announcement extending multi-year winter Paralympic sport support in Canada.",
           agreePct: 94
+        },
+        {
+          id: 15,
+          category: "B.C. & Local",
+          region: "Squamish & Whistler, B.C.",
+          readTime: "2 min read",
+          source: "Environment Canada / DriveBC",
+          title: "Up to 15 cm of Snow Forecast Along Sea to Sky Highway Between Squamish and Whistler",
+          summary: "A Pacific frontal system is bringing up to 15 centimetres of snowfall along Highway 99 today, creating compact snow and reduced visibility for corridor drivers.",
+          impact: "Drivers heading north from Metro Vancouver must have winter tires (M+S or mountain snowflake) and allow extra travel time.",
+          detail: "Environment Canada issued a snowfall warning for the Howe Sound and Whistler corridor as freezing levels drop through Wednesday afternoon.",
+          agreePct: 90
+        },
+        {
+          id: 16,
+          category: "B.C. & Local",
+          region: "Burnaby, B.C.",
+          readTime: "2 min read",
+          source: "PacifiCan / Government of Canada",
+          title: "Ottawa Announces New PacifiCan Investments in Burnaby to Help B.C. Firms Scale Globally",
+          summary: "Federal ministers unveiled fresh regional development funding in Burnaby today designed to boost export capacity and manufacturing scale for B.C. companies.",
+          impact: "Direct federal growth grants and repayable support for Metro Vancouver tech, clean-energy, and manufacturing firms.",
+          detail: "Administered through Pacific Economic Development Canada (PacifiCan), the package targets high-growth B.C. enterprises expanding into international markets.",
+          agreePct: 76
+        },
+        {
+          id: 17,
+          category: "National & Politics",
+          region: "Ottawa / National",
+          readTime: "2 min read",
+          source: "Bank of Canada / Statistics Canada",
+          title: "Bank of Canada Holds Policy Rate at 2.75% After December Hike as B.C. Jobless Rate Dips to 5.9%",
+          summary: "Following its 25-basis-point increase earlier this month and Statistics Canada's report showing B.C. unemployment falling to 5.9%, the central bank flagged AI-driven market risks.",
+          impact: "Variable-rate mortgage holders remain at 2.75% policy rate levels heading into early 2027.",
+          detail: "National unemployment eased to 6.4% as employment rose by 24,000 jobs, led by gains in British Columbia.",
+          agreePct: 74
+        },
+        {
+          id: 18,
+          category: "Sports & Culture",
+          region: "Vancouver / World Juniors",
+          readTime: "2 min read",
+          source: "CityNews Vancouver / Hockey Canada",
+          title: "Canucks Prospects Braeden Cootes and Caleb Malhotra Impress at Team Canada Selection Camp",
+          summary: "Vancouver Canucks prospects Braeden Cootes and Caleb Malhotra are competing for final roster spots as Team Canada wraps up on-ice evaluations ahead of Boxing Day.",
+          impact: "Gives Vancouver hockey fans a close look at two top forward prospects before the tournament opener.",
+          detail: "Both players have seen key special-teams reps during Team Canada's pre-tournament camp sessions.",
+          agreePct: 92
         }
       ],
       quiz: {
@@ -865,6 +922,30 @@
       `;
     }
 
+    function renderCardHTML(story) {
+      return `
+        <article class="story-card">
+          <div>
+            <div class="story-kicker">${story.category} • ${story.region}</div>
+            <h3 class="story-title">${story.title}</h3>
+            <p class="story-deck">${story.summary}</p>
+            <div class="impact-box">
+              <strong>💰 Wallet &amp; Local Impact</strong>
+              ${getImpactText(story)}
+            </div>
+            ${renderPulseHTML(story)}
+          </div>
+          <div class="story-footer">
+            <span>${story.source}</span>
+            <div class="btn-group">
+              <button class="action-btn primary" onclick="openStory(${story.id})">Read</button>
+              <button class="action-btn card-btn" onclick="openShareCard(${story.id})">🪪 Card</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     function renderAll() {
       document.getElementById("editionDate").textContent = activeEdition.dateLabel;
       document.getElementById("tickerText").textContent = activeEdition.ticker;
@@ -875,7 +956,11 @@
         : activeEdition.stories.filter(s => s.category === activeCategory);
 
       const heroStory = filtered.find(s => s.featured) || filtered[0];
-      const gridStories = filtered.filter(s => s.id !== (heroStory && heroStory.id));
+      const remainingStories = filtered.filter(s => s.id !== (heroStory && heroStory.id));
+
+      // First 11 grid stories above the quiz; any extra stories appear below the quiz
+      const topGridStories = remainingStories.slice(0, 11);
+      const bottomGridStories = remainingStories.slice(11);
 
       const heroEl = document.getElementById("heroContainer");
       if (heroStory) {
@@ -905,28 +990,15 @@
       document.getElementById("gridHeading").textContent =
         activeCategory === "ALL" ? "Today's Curated Dispatches" : activeCategory + " Dispatches";
 
-      const gridEl = document.getElementById("storiesGrid");
-      gridEl.innerHTML = gridStories.map(story => `
-        <article class="story-card">
-          <div>
-            <div class="story-kicker">${story.category} • ${story.region}</div>
-            <h3 class="story-title">${story.title}</h3>
-            <p class="story-deck">${story.summary}</p>
-            <div class="impact-box">
-              <strong>💰 Wallet &amp; Local Impact</strong>
-              ${getImpactText(story)}
-            </div>
-            ${renderPulseHTML(story)}
-          </div>
-          <div class="story-footer">
-            <span>${story.source}</span>
-            <div class="btn-group">
-              <button class="action-btn primary" onclick="openStory(${story.id})">Read</button>
-              <button class="action-btn card-btn" onclick="openShareCard(${story.id})">🪪 Card</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
+      document.getElementById("storiesGrid").innerHTML = topGridStories.map(renderCardHTML).join("");
+
+      const bottomWrapper = document.getElementById("bottomNewsWrapper");
+      if (bottomGridStories.length > 0) {
+        bottomWrapper.style.display = "block";
+        document.getElementById("bottomStoriesGrid").innerHTML = bottomGridStories.map(renderCardHTML).join("");
+      } else {
+        bottomWrapper.style.display = "none";
+      }
 
       renderQuiz();
     }
@@ -957,7 +1029,7 @@
       if (!story) return;
       document.getElementById("modalBody").innerHTML = `
         <div class="story-kicker">${story.category} • ${story.region}</div>
-        <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:28px;line-height:1.2;margin:8px 0 14px;">${story.title}</h2>
+        <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;line-height:1.25;margin:8px 0 14px;">${story.title}</h2>
         <p style="font-size:18px;font-weight:600;margin-bottom:14px;">${story.summary}</p>
         <div class="impact-box">
           <strong>💰 Wallet &amp; Local Impact</strong>
@@ -1018,26 +1090,26 @@
       const policies = {
         about: `
           <div class="story-kicker">EDITORIAL MASTHEAD</div>
-          <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:28px;margin:8px 0 12px;">About ViralCanada.ca</h2>
+          <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;margin:8px 0 12px;">About ViralCanada.ca</h2>
           <p style="margin-bottom:12px;"><strong>ViralCanada.ca</strong> is an independent Canadian digital broadsheet published from Surrey, British Columbia. We curate verified national and B.C. stories without clickbait headlines, autoplay clutter, or endless ad traps.</p>
           <p>Every dispatch highlights practical local and household impact alongside verified primary reporting.</p>
         `,
         privacy: `
           <div class="story-kicker">PUBLISHER COMPLIANCE</div>
-          <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:28px;margin:8px 0 12px;">Privacy Policy</h2>
+          <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;margin:8px 0 12px;">Privacy Policy</h2>
           <p style="margin-bottom:12px;">ViralCanada.ca respects reader privacy. We do not sell personal data or require account registration to read our daily dispatches.</p>
           <p style="margin-bottom:12px;"><strong>Advertising &amp; Cookies (Google AdSense):</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to ViralCanada.ca and/or other sites on the Internet. Users may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com" target="_blank" rel="noopener" style="text-decoration:underline;color:#b91c1c;">Google Ads Settings</a>.</p>
           <p>For privacy inquiries, contact <strong>editor@viralcanada.ca</strong>.</p>
         `,
         terms: `
           <div class="story-kicker">LEGAL</div>
-          <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:28px;margin:8px 0 12px;">Terms of Use</h2>
+          <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;margin:8px 0 12px;">Terms of Use</h2>
           <p style="margin-bottom:12px;">Content published on ViralCanada.ca is provided for general informational and news commentary purposes only and does not constitute financial, legal, or medical advice.</p>
           <p>All trademarks and source attributions remain the property of their respective owners.</p>
         `,
         contact: `
           <div class="story-kicker">NEWSROOM &amp; TIPS</div>
-          <h2 style="font-family:'Playfair Display',Georgia,serif;font-size:28px;margin:8px 0 12px;">Contact ViralCanada.ca</h2>
+          <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;margin:8px 0 12px;">Contact ViralCanada.ca</h2>
           <p style="margin-bottom:12px;">Have a breaking B.C. or Canadian news tip, correction, or media inquiry?</p>
           <p style="font-size:19px;"><strong>Email:</strong> editor@viralcanada.ca</p>
           <p style="margin-top:8px;color:#4a4a4a;">Location: Surrey, British Columbia, Canada</p>
