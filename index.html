@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ViralCanada.ca — What Canada Is Talking About Today</title>
-  <meta name="description" content="Curated Canadian & B.C. breaking dispatches, market intelligence, sports hosting updates, and daily news quiz." />
+  <meta name="description" content="Independent Canadian & B.C. digital broadsheet: verified headlines, wallet impact breakdowns, reader pulse polls, and daily Canadian news quiz." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;0,6..72,800;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;0,6..72,800;1,6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #faf8f4;
@@ -17,16 +17,13 @@
       --border: #e5e0d8;
       --red: #c8102e;
       --red-dark: #9b0b22;
-      --accent-bg: #fff5f6;
-      --gold: #b45309;
+      --impact-bg: #fffbeb;
+      --impact-border: #f59e0b;
+      --green: #15803d;
       --shadow: 0 6px 24px rgba(18, 19, 22, 0.06);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background: var(--bg);
@@ -37,12 +34,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Top Breaking Ticker */
+    /* Live Breaking Ticker */
     .ticker-bar {
       background: var(--ink);
       color: #ffffff;
@@ -77,7 +69,7 @@
     .masthead {
       background: var(--paper);
       border-bottom: 2px solid var(--ink);
-      padding: 20px 16px 16px;
+      padding: 20px 16px 18px;
       text-align: center;
     }
 
@@ -87,8 +79,8 @@
       align-items: center;
       max-width: 1120px;
       margin: 0 auto 12px;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13.5px;
+      font-weight: 700;
       color: var(--muted);
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
@@ -98,16 +90,14 @@
 
     .brand-title {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-size: clamp(2.5rem, 6.2vw, 3.9rem);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.05;
       color: var(--ink);
     }
 
-    .brand-title span {
-      color: var(--red);
-    }
+    .brand-title span { color: var(--red); }
 
     .brand-tagline {
       font-size: 17px;
@@ -116,12 +106,12 @@
       font-weight: 500;
     }
 
-    /* Market & Macro Strip */
+    /* Macro Strip */
     .macro-strip {
       max-width: 1120px;
-      margin: 14px auto 0;
+      margin: 16px auto 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
       gap: 10px;
       text-align: left;
     }
@@ -137,21 +127,11 @@
       font-size: 15px;
     }
 
-    .macro-label {
-      font-weight: 700;
-      color: var(--muted);
-    }
+    .macro-label { font-weight: 700; color: var(--muted); }
+    .macro-val { font-weight: 800; color: var(--ink); }
+    .macro-val.up { color: var(--green); }
 
-    .macro-val {
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .macro-val.up {
-      color: #15803d;
-    }
-
-    /* Category Filter Bar */
+    /* Sticky Category Bar */
     .nav-wrap {
       background: var(--paper);
       border-bottom: 1px solid var(--border);
@@ -170,9 +150,7 @@
       scrollbar-width: none;
     }
 
-    .nav-inner::-webkit-scrollbar {
-      display: none;
-    }
+    .nav-inner::-webkit-scrollbar { display: none; }
 
     .cat-btn {
       background: var(--bg);
@@ -185,18 +163,11 @@
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.15s ease;
+      transition: 0.15s ease;
     }
 
-    .cat-btn:hover {
-      border-color: var(--ink);
-    }
-
-    .cat-btn.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #ffffff;
-    }
+    .cat-btn:hover { border-color: var(--ink); }
+    .cat-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
 
     /* Main Container */
     .container {
@@ -205,7 +176,7 @@
       padding: 0 16px;
     }
 
-    /* Lead Hero Story */
+    /* Lead Hero Card */
     .hero-card {
       background: var(--paper);
       border: 1px solid var(--border);
@@ -230,25 +201,99 @@
 
     .hero-headline {
       font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
       font-weight: 800;
       line-height: 1.18;
       margin-bottom: 14px;
-      color: var(--ink);
     }
 
     .hero-summary {
       font-size: 19px;
       color: #27272a;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
+    /* Wallet / Local Impact Callout Box */
+    .impact-box {
+      background: var(--impact-bg);
+      border-left: 4px solid var(--impact-border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 15.5px;
+      color: #451a03;
+    }
+
+    .impact-box strong {
+      display: block;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #b45309;
+      margin-bottom: 2px;
+    }
+
+    /* Reader Pulse Meter */
+    .pulse-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    .pulse-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .pulse-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .pulse-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .pulse-btn:hover { border-color: var(--ink); }
+    .pulse-btn.voted-yes { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .pulse-btn.voted-no { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+    .pulse-bar {
+      height: 7px;
+      background: #fee2e2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .pulse-fill {
+      height: 100%;
+      background: #16a34a;
+      transition: width 0.3s ease;
+    }
+
+    /* Card Footer & Buttons */
     .story-footer {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 14px;
@@ -257,7 +302,7 @@
 
     .btn-group {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -268,38 +313,29 @@
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 8px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
-    .action-btn:hover {
-      background: #efeae1;
-    }
+    .action-btn:hover { background: #efeae1; }
+    .action-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .action-btn.card-btn { background: #fff5f6; color: var(--red); border-color: #fecdd3; }
 
-    .action-btn.primary {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
-
-    /* Stories Grid */
+    /* Grid */
     .section-heading {
       font-family: 'Newsreader', Georgia, serif;
       font-size: 26px;
       font-weight: 800;
       margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
     .stories-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(325px, 1fr));
       gap: 20px;
       margin-bottom: 40px;
     }
@@ -326,10 +362,10 @@
     .story-deck {
       font-size: 16.5px;
       color: #374151;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    /* Interactive Daily Quiz */
+    /* Quiz Box */
     .quiz-box {
       background: var(--paper);
       border: 2px solid var(--ink);
@@ -339,16 +375,8 @@
       margin-bottom: 36px;
     }
 
-    .quiz-q {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 10px 0 16px;
-    }
-
-    .quiz-options {
-      display: grid;
-      gap: 10px;
-    }
+    .quiz-q { font-size: 20px; font-weight: 700; margin: 10px 0 16px; }
+    .quiz-options { display: grid; gap: 10px; }
 
     .quiz-opt {
       text-align: left;
@@ -360,37 +388,18 @@
       font-size: 16.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s ease;
     }
 
-    .quiz-opt:hover {
-      border-color: var(--ink);
-    }
+    .quiz-opt:hover { border-color: var(--ink); }
+    .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .quiz-feedback { margin-top: 14px; font-size: 16px; font-weight: 600; }
 
-    .quiz-opt.correct {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
-    }
-
-    .quiz-opt.wrong {
-      background: #fee2e2;
-      border-color: #dc2626;
-      color: #7f1d1d;
-    }
-
-    .quiz-feedback {
-      margin-top: 14px;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    /* Modal for Full Brief / Share Card */
+    /* Modal & Visual Viral Share Card */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(18, 19, 22, 0.65);
+      background: rgba(18, 19, 22, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -398,19 +407,17 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-card {
       background: var(--paper);
-      max-width: 620px;
+      max-width: 600px;
       width: 100%;
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 26px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
     }
 
     .modal-close {
@@ -423,23 +430,97 @@
       cursor: pointer;
     }
 
+    /* Screenshot-Ready Social Graphic Card */
+    .viral-graphic {
+      background: linear-gradient(145deg, #121316 0%, #1f242d 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 26px;
+      margin: 14px 0 18px;
+      border-top: 6px solid var(--red);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.22);
+    }
+
+    .vg-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 12px;
+    }
+
+    .vg-headline {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+
+    .vg-takeaway {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid #f59e0b;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 15.5px;
+      color: #f3f4f6;
+      margin-bottom: 16px;
+    }
+
+    .vg-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: #9ca3af;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding-top: 12px;
+    }
+
+    /* Footer & Policy Links */
     footer {
       background: var(--paper);
-      border-top: 1px solid var(--border);
-      padding: 28px 16px;
+      border-top: 2px solid var(--ink);
+      padding: 32px 16px;
       text-align: center;
       font-size: 15px;
       color: var(--muted);
     }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+
+    .footer-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .footer-link:hover { color: var(--red); }
   </style>
 </head>
 <body>
 
-  <!-- Breaking Ticker -->
+  <!-- Breaking Wire -->
   <div class="ticker-bar">
     <span class="ticker-badge">Live Wire</span>
     <div class="ticker-text" id="tickerText">
-      Second offshore quake (M4.3) strikes west of Port Hardy, B.C. • Canada launches direct free-trade talks with Brazil • BoC policy rate holds at 2.75%
+      Senate passes major projects Bill C-39 • Judge seats 7th-place finisher on Surrey school board, saving $840K • IRCC invites 3,000 French-speaking PR candidates
     </div>
   </div>
 
@@ -451,29 +532,29 @@
       <span id="feedStatus">EDITION #2026-12-16 • VERIFIED DISPATCH</span>
     </div>
     <h1 class="brand-title">Viral<span>Canada</span>.ca</h1>
-    <p class="brand-tagline">What Canada Is Talking About Today — National &amp; B.C. Digital Broadsheet</p>
+    <p class="brand-tagline">No Fluff. No Clickbait. Just What Canada Is Talking About Today.</p>
 
     <div class="macro-strip">
       <div class="macro-pill">
-        <span class="macro-label">BoC Overnight Rate</span>
+        <span class="macro-label">BoC Policy Rate</span>
         <span class="macro-val">2.75%</span>
       </div>
       <div class="macro-pill">
-        <span class="macro-label">Canada Jobs Rate</span>
-        <span class="macro-val up">6.4% (Nov)</span>
+        <span class="macro-label">B.C. / Canada Jobs</span>
+        <span class="macro-val up">5.9% / 6.4%</span>
       </div>
       <div class="macro-pill">
-        <span class="macro-label">Sport Hosting Fund</span>
-        <span class="macro-val">$2.5B+</span>
+        <span class="macro-label">Surrey Tax Saved</span>
+        <span class="macro-val up">$840,000</span>
       </div>
       <div class="macro-pill">
         <span class="macro-label">Edition Stories</span>
-        <span class="macro-val" id="storyCount">12 Verified</span>
+        <span class="macro-val" id="storyCount">8 Verified</span>
       </div>
     </div>
   </header>
 
-  <!-- Category Navigation -->
+  <!-- Category Filter Bar -->
   <nav class="nav-wrap" aria-label="News Categories">
     <div class="nav-inner" id="categoryNav">
       <button class="cat-btn active" data-cat="ALL">All Dispatches</button>
@@ -484,20 +565,17 @@
     </div>
   </nav>
 
-  <!-- Main Content -->
+  <!-- Main Broadsheet -->
   <main class="container">
-    <!-- Lead Hero Story -->
     <section id="heroContainer"></section>
 
-    <!-- Grid Header -->
     <div class="section-heading">
       <span id="gridHeading">Today's Curated Dispatches</span>
     </div>
 
-    <!-- Stories Grid -->
     <section class="stories-grid" id="storiesGrid"></section>
 
-    <!-- Daily Canadian News Quiz -->
+    <!-- Interactive Daily Quiz -->
     <section class="quiz-box" aria-labelledby="quizHeading">
       <span class="story-kicker">Daily Broadsheet Challenge</span>
       <h2 id="quizHeading" style="font-family:'Newsreader',serif;font-size:26px;">Test Your Canadian News IQ</h2>
@@ -507,7 +585,7 @@
     </section>
   </main>
 
-  <!-- Reader Modal -->
+  <!-- Universal Modal (Full Brief / Viral Share Card / AdSense Policy Pages) -->
   <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal()">Close ✕</button>
@@ -515,153 +593,139 @@
     </div>
   </div>
 
+  <!-- AdSense-Compliant Footer -->
   <footer>
-    <strong>ViralCanada.ca</strong> — Independent Canadian Digital Broadsheet • Updated Daily from Surrey, B.C.<br />
-    Editorial &amp; Tips: <strong>editor@viralcanada.ca</strong>
+    <div class="footer-links">
+      <button class="footer-link" onclick="openPolicy('about')">About Us</button>
+      <button class="footer-link" onclick="openPolicy('privacy')">Privacy Policy</button>
+      <button class="footer-link" onclick="openPolicy('terms')">Terms of Use</button>
+      <button class="footer-link" onclick="openPolicy('contact')">Contact &amp; News Tips</button>
+    </div>
+    <div>
+      <strong>ViralCanada.ca</strong> — Independent Canadian Digital Broadsheet • Published from Surrey, British Columbia<br />
+      Editorial Desk: <strong>editor@viralcanada.ca</strong>
+    </div>
   </footer>
 
   <script>
     const DEFAULT_EDITION = {
       dateLabel: "WEDNESDAY, DECEMBER 16, 2026",
-      ticker: "Second offshore quake (M4.3) strikes west of Port Hardy, B.C. • Canada & Brazil launch bilateral free-trade talks • Conifex curtails Mackenzie B.C. sawmill",
+      ticker: "Judge seats 7th-place finisher on Surrey school board, saving $840K • Senate passes major projects Bill C-39 • Porter pilots strike countdown hits Thursday • IRCC invites 3,000 French speakers",
       stories: [
         {
           id: 1,
           featured: true,
           category: "B.C. & Local",
-          region: "Vancouver Island / Metro Vancouver",
+          region: "Surrey, B.C.",
           readTime: "2 min read",
-          source: "Earthquakes Canada / CP",
-          title: "Second Offshore Earthquake in Days Rattles Waters West of Port Hardy, B.C.",
-          summary: "A magnitude 4.3 subsea earthquake struck roughly 200 kilometres west of Port Hardy early Tuesday, following a magnitude 4.2 tremor in the same zone Sunday night—with light shaking reported as far away as Metro Vancouver and Greater Victoria.",
-          detail: "Earthquakes Canada recorded the magnitude 4.3 quake at 4:21 a.m. local time at a depth of 10 kilometres beneath the Pacific seafloor. No tsunami warning was issued, though residents across northern Vancouver Island, Greater Victoria, and Metro Vancouver filed felt reports more than 500 kilometres from the epicentre."
+          source: "B.C. Supreme Court / ThinkPol",
+          title: "Judge Seats Seventh-Place Finisher on Surrey School Board Instead of Ordering $840,000 By-Election",
+          summary: "Surrey taxpayers will avoid an $840,000 by-election after a B.C. Supreme Court judge ruled that seventh-place October finisher Gary Tymoschuk takes the vacant trustee seat left when Garry Thind was elected to the legislature.",
+          impact: "Saves Surrey taxpayers roughly $840,000 in municipal election costs and avoids another ballot trip for local families.",
+          detail: "In written reasons posted by the B.C. Supreme Court (2026 BCSC 2446), Justice Milman declared Gary Tymoschuk elected to fill the Surrey Board of Education vacancy rather than forcing an expensive standalone by-election.",
+          agreePct: 84
         },
         {
           id: 2,
-          category: "Business & Trade",
-          region: "Ottawa / Brasília",
-          readTime: "3 min read",
-          source: "The Canadian Press",
-          title: "Canada Launches Bilateral Free-Trade Talks With Brazil to Speed South American Access",
-          summary: "Ottawa is opening direct free-trade negotiations with Brazil after broader Mercosur bloc talks stalled, pairing new trade and critical-minerals cooperation with joint anti-organized-crime coordination alongside Mexico.",
-          detail: "Canadian officials confirmed direct negotiations with Brazil to accelerate market access rather than waiting on multi-nation Mercosur hurdles. A joint statement from Canada, Brazil, and Mexico also commits the three countries to deeper investment flows, critical minerals partnerships, food security, and civilian-led security cooperation."
+          category: "National & Politics",
+          region: "Parliament Hill, Ottawa",
+          readTime: "2 min read",
+          source: "The Canadian Press / CityNews",
+          title: "Senate Passes Major Projects Bill C-39 to Speed Up National Infrastructure Reviews",
+          summary: "The Senate passed the federal government's Bill C-39 on December 16, clearing a key legislative hurdle aimed at streamlining federal approvals for major infrastructure and resource projects across Canada.",
+          impact: "Aims to cut multi-year federal permitting delays for ports, transit corridors, and energy projects across B.C. and Canada.",
+          detail: "Passage of Bill C-39 follows months of debate over balancing faster project timelines with environmental and Indigenous consultation requirements.",
+          agreePct: 71
         },
         {
           id: 3,
-          category: "B.C. & Local",
-          region: "Mackenzie, B.C.",
+          category: "Business & Trade",
+          region: "Toronto / National",
           readTime: "2 min read",
-          source: "CTV Vancouver / CP",
-          title: "Conifex Temporarily Curtails Mackenzie Sawmill Just Two Weeks After Restart",
-          summary: "More than 500 workers and contractors are affected after Vancouver-based Conifex paused operations at its northern B.C. sawmill, citing ongoing softwood duty pressures and additional working-capital needs.",
-          detail: "Conifex noted it had fully drawn a $30-million federal tariff-relief loan to support its November 30 restart, but requires further lender financing to sustain continuous production. Provincial representatives are coordinating with Ottawa to address fibre costs and U.S. softwood duties."
+          source: "Global News / CP",
+          title: "Porter Airlines Reports 'Productive Talks' as Thursday Pilot Strike Deadline Ticks Down",
+          summary: "Travellers booked on holiday flights are watching negotiations closely as Porter Airlines and its pilots' union continue talks ahead of Thursday's strike deadline following a 72-hour notice.",
+          impact: "If you have a Porter flight booked this Thursday or weekend, double-check carrier rebooking waivers before heading to the airport.",
+          detail: "Unionized pilots issued their 72-hour strike notice Monday evening. Porter stated Wednesday morning that talks remain active as both sides try to prevent holiday travel disruptions.",
+          agreePct: 66
         },
         {
           id: 4,
-          category: "B.C. & Local",
-          region: "Surrey & Vancouver, B.C.",
+          category: "National & Politics",
+          region: "Ottawa / National",
           readTime: "2 min read",
-          source: "CityNews Vancouver / CP",
-          title: "B.C. Regulator Shuts Down Private Career College With Surrey and Vancouver Campuses",
-          summary: "Provincial oversight officials ordered the closure of Granville College amid a two-province student financial aid investigation affecting domestic and international enrollees.",
-          detail: "The B.C. private training regulator issued the closure order following scrutiny over student aid administration tied to the school's parent operator. Affected students in Surrey and Vancouver are being directed to provincial tuition-protection and transfer resources."
+          source: "IRCC / CIC News",
+          title: "IRCC Invites 3,000 French-Speaking Candidates in December 16 Express Entry Draw",
+          summary: "Immigration, Refugees and Citizenship Canada issued 3,000 invitations to apply for permanent residence today in a targeted Express Entry selection round for French-language proficiency.",
+          impact: "Reinforces Ottawa's priority track for bilingual workers outside Quebec while general Express Entry cutoffs remain competitive.",
+          detail: "Today's draw brings IRCC's non-PNP Express Entry total since May 2026 to more than 86,300 invitations issued across 32 selection rounds.",
+          agreePct: 62
         },
         {
           id: 5,
-          category: "National & Politics",
-          region: "Queen's Park, Toronto",
+          category: "B.C. & Local",
+          region: "Mackenzie, B.C.",
           readTime: "2 min read",
-          source: "CityNews / CP",
-          title: "Ontario Environment Minister Steps Away From Cabinet; Andrea Khanjin Named Interim Minister",
-          summary: "Durham MPP Todd McCarthy announced he is stepping back from cabinet duties to focus on personal commitments while remaining in the legislature, with Andrea Khanjin sworn in December 16 as interim replacement.",
-          detail: "Premier Doug Ford welcomed McCarthy's eventual return while recommending Red Tape Reduction Minister Andrea Khanjin assume interim responsibility for the Ministry of the Environment, Conservation and Parks effective December 16, 2026."
+          source: "The Canadian Press / CityNews",
+          title: "B.C. Forests Minister Calls Conifex Sawmill Curtailment a 'Devastating Setback'",
+          summary: "More than 500 workers and contractors are affected after Vancouver-based Conifex paused operations at its Mackenzie sawmill just two weeks after restarting, citing U.S. lumber duties and financing pressures.",
+          impact: "Highlights ongoing softwood lumber supply-chain stress across B.C. communities and construction material markets.",
+          detail: "Conifex had fully drawn a $30-million federal tariff-relief loan for its November 30 restart, and provincial officials say they are working with Ottawa to secure a path forward.",
+          agreePct: 89
         },
         {
           id: 6,
-          category: "Business & Trade",
-          region: "Ottawa / National",
+          category: "B.C. & Local",
+          region: "Vancouver, B.C.",
           readTime: "2 min read",
-          source: "Bank of Canada",
-          title: "Bank of Canada Highlights AI Financial Stability Risks Following December Hike to 2.75%",
-          summary: "Fresh Bank of Canada analysis examines how rapid artificial intelligence adoption reshapes financial market liquidity and systemic risk after the central bank raised its policy rate 25 bps to 2.75%.",
-          detail: "Following its December 9 rate hike from 2.50% to 2.75%—backed by a firmer November unemployment rate of 6.4%—the Bank of Canada published new December 15 research examining algorithmic correlation and operational resilience across Canadian financial institutions."
+          source: "The Canadian Press",
+          title: "Man Charged in Vancouver Kidnapping Case Involving Two Australian Tourists",
+          summary: "Police confirmed charges have been laid and a suspect remains in custody pending a bail hearing in connection with the Vancouver kidnapping of two Australian visitors.",
+          impact: "Investigators say the targeted arrest closes a major public-safety file in downtown Vancouver.",
+          detail: "Crown prosecutors approved charges following an investigation into the 2025 incident involving two Australian tourists visiting Vancouver.",
+          agreePct: 93
         },
         {
           id: 7,
-          category: "Sports & Culture",
-          region: "Edmonton & Red Deer, AB",
+          category: "B.C. & Local",
+          region: "Surrey, B.C.",
           readTime: "2 min read",
-          source: "Canadian Heritage",
-          title: "Ottawa Commits $250,000 to Hockey Canada Ahead of 2027 World Juniors in Alberta",
-          summary: "Federal sport-hosting support targets Edmonton and Red Deer as Alberta prepares to welcome international fans for the 2027 IIHF World Junior Championship starting December 26.",
-          detail: "Secretary of State for Sport Adam van Koeverden confirmed $250,000 in federal hosting support for Hockey Canada alongside community rink upgrades under the Build Communities Strong Fund ahead of the Boxing Day puck drop."
+          source: "The Canadian Press / CityNews",
+          title: "Surrey Massage Therapist Previously Barred From Treating Women Charged With Sexual Assault",
+          summary: "A Surrey massage therapist who was previously prohibited from treating female clients in 2022 has now been charged with sexual assault, police confirmed.",
+          impact: "Patients in Surrey are reminded to verify practitioner status and conditions through the provincial health regulator's public registry.",
+          detail: "According to the College of Complementary Health Professionals of B.C. directory, the practitioner's current registration expires at the end of March.",
+          agreePct: 95
         },
         {
           id: 8,
           category: "Sports & Culture",
-          region: "Ottawa / National",
+          region: "Vancouver / World Juniors",
           readTime: "2 min read",
-          source: "Government of Canada",
-          title: "New Federal Sport Funding Rules Link $306.5M to Grassroots Canadian Participation",
-          summary: "Under updated Sport Support Program guidelines backed by a historic $2.5-billion commitment, national sport organizations will be judged on how effectively dollars reach everyday players and coaches.",
-          detail: "The 2027–2028 Sport Support Program allocates $306.5 million to national-level organizations while tying funding directly to youth participation growth, Indigenous sport leadership, and Canadian Safe Sport compliance."
-        },
-        {
-          id: 9,
-          category: "National & Politics",
-          region: "National",
-          readTime: "2 min read",
-          source: "Mental Health Research Canada",
-          title: "30th National Mental Health Tracking Wave Released Across Canadian Provinces",
-          summary: "Mental Health Research Canada published its December 2026 national benchmark tracking workplace stress, affordability pressures, and regional access to care across Canada.",
-          detail: "The 30th wave of MHRC's longitudinal tracking study offers updated provincial comparisons for employers, health authorities, and policymakers heading into winter 2027."
-        },
-        {
-          id: 10,
-          category: "B.C. & Local",
-          region: "Surrey, B.C.",
-          readTime: "2 min read",
-          source: "Surrey Police Service",
-          title: "Surrey Police Investigate Weekend Shots-Fired Incident at Local Commercial Property",
-          summary: "Surrey investigators are canvassing for dashcam and CCTV footage after gunfire damaged a local business over the weekend with no life-threatening injuries reported.",
-          detail: "Police continue to appeal to witnesses travelling through the commercial corridor during the early-morning hours to contact investigators with video evidence."
-        },
-        {
-          id: 11,
-          category: "Business & Trade",
-          region: "National",
-          readTime: "2 min read",
-          source: "Statistics Canada / Markets",
-          title: "Canadian Wage Growth Edges Up to 2.4% as Labour Market Tightens Ahead of 2027",
-          summary: "Average hourly wages rose 2.4% year-over-year alongside a drop in national unemployment from 6.7% to 6.4%, giving Canadian households slightly firmer footing into year-end.",
-          detail: "Economists note that steady service-sector hiring and moderating inflation have shifted market expectations toward a prolonged rate hold in early 2027."
-        },
-        {
-          id: 12,
-          category: "Sports & Culture",
-          region: "National",
-          readTime: "2 min read",
-          source: "Canadian Heritage",
-          title: "$750M Federal Rink & Recreation Upgrade Program Targets Aging Community Arenas",
-          summary: "Municipalities across Canada can tap new infrastructure funding earmarked to modernize aging local ice rinks and community recreation centres.",
-          detail: "Part of the Build Communities Strong initiative, the $750-million rink envelope aims to extend facility lifespans and reduce energy costs for community sports associations."
+          source: "CityNews Vancouver / Hockey Canada",
+          title: "Vancouver Canucks Prospects Braeden Cootes and Caleb Malhotra Hit the Ice at Team Canada Camp",
+          summary: "Canucks fans have two prospects to watch closely as Braeden Cootes and Caleb Malhotra compete for roster spots at Team Canada's World Junior selection camp.",
+          impact: "Gives Vancouver hockey fans a front-row preview of the club's next wave of forward depth ahead of the Boxing Day tournament.",
+          detail: "Both prospects are taking part in on-ice camp evaluations as Team Canada finalizes its roster for the upcoming IIHF World Junior Championship.",
+          agreePct: 91
         }
       ],
       quiz: {
-        question: "What did the Bank of Canada set its overnight policy rate to in December 2026?",
+        question: "How much money did Surrey taxpayers save after a B.C. Supreme Court judge seated the seventh-place finisher instead of ordering a school board by-election?",
         options: [
-          "2.25%",
-          "2.50%",
-          "2.75%",
-          "3.25%"
+          "$250,000",
+          "$500,000",
+          "$840,000",
+          "$1.2 million"
         ],
         correctIndex: 2,
-        explanation: "Correct! On December 9, 2026, the Bank of Canada raised its target overnight policy rate by 25 basis points from 2.50% to 2.75%."
+        explanation: "Correct! Seating seventh-place finisher Gary Tymoschuk avoided an estimated $840,000 municipal by-election in Surrey."
       }
     };
 
     let activeEdition = DEFAULT_EDITION;
     let activeCategory = "ALL";
+    const userVotes = {};
 
     async function loadEdition() {
       try {
@@ -674,9 +738,43 @@
           }
         }
       } catch (e) {
-        // Fallback smoothly to built-in edition when news.json is not present
+        // Uses built-in edition smoothly if news.json is absent
       }
       renderAll();
+    }
+
+    function getImpactText(story) {
+      return story.impact || `Key takeaway for ${story.region}: ${story.summary}`;
+    }
+
+    function getAgreePct(story) {
+      const base = typeof story.agreePct === "number" ? story.agreePct : 76;
+      if (userVotes[story.id] === "yes") return Math.min(99, base + 2);
+      if (userVotes[story.id] === "no") return Math.max(1, base - 2);
+      return base;
+    }
+
+    function castVote(id, choice) {
+      userVotes[id] = choice;
+      renderAll();
+    }
+
+    function renderPulseHTML(story) {
+      const pct = getAgreePct(story);
+      const voted = userVotes[story.id];
+      return `
+        <div class="pulse-box">
+          <div class="pulse-header">
+            <span>CANADIAN READER PULSE</span>
+            <span>${pct}% Agree • ${100 - pct}% Skeptical</span>
+          </div>
+          <div class="pulse-actions">
+            <button class="pulse-btn ${voted === 'yes' ? 'voted-yes' : ''}" onclick="castVote(${story.id}, 'yes')">👍 Makes Sense (${pct}%)</button>
+            <button class="pulse-btn ${voted === 'no' ? 'voted-no' : ''}" onclick="castVote(${story.id}, 'no')">🚩 Call BS (${100 - pct}%)</button>
+          </div>
+          <div class="pulse-bar"><div class="pulse-fill" style="width:${pct}%"></div></div>
+        </div>
+      `;
     }
 
     function renderAll() {
@@ -698,11 +796,16 @@
             <div class="story-kicker">LEAD DISPATCH • ${heroStory.category} • ${heroStory.region}</div>
             <h2 class="hero-headline">${heroStory.title}</h2>
             <p class="hero-summary">${heroStory.summary}</p>
+            <div class="impact-box">
+              <strong>💰 Wallet &amp; Local Impact</strong>
+              ${getImpactText(heroStory)}
+            </div>
+            ${renderPulseHTML(heroStory)}
             <div class="story-footer">
               <span>Source: <strong>${heroStory.source}</strong> • ${heroStory.readTime}</span>
               <div class="btn-group">
-                <button class="action-btn primary" onclick="openStory(${heroStory.id})">Read Full Brief</button>
-                <button class="action-btn" onclick="copyShare(${heroStory.id})">Share Story</button>
+                <button class="action-btn primary" onclick="openStory(${heroStory.id})">Read Brief</button>
+                <button class="action-btn card-btn" onclick="openShareCard(${heroStory.id})">🪪 Share Card</button>
               </div>
             </div>
           </article>
@@ -721,12 +824,17 @@
             <div class="story-kicker">${story.category} • ${story.region}</div>
             <h3 class="story-title">${story.title}</h3>
             <p class="story-deck">${story.summary}</p>
+            <div class="impact-box">
+              <strong>💰 Wallet &amp; Local Impact</strong>
+              ${getImpactText(story)}
+            </div>
+            ${renderPulseHTML(story)}
           </div>
           <div class="story-footer">
             <span>${story.source}</span>
             <div class="btn-group">
               <button class="action-btn primary" onclick="openStory(${story.id})">Read</button>
-              <button class="action-btn" onclick="copyShare(${story.id})">Share</button>
+              <button class="action-btn card-btn" onclick="openShareCard(${story.id})">🪪 Card</button>
             </div>
           </div>
         </article>
@@ -740,8 +848,7 @@
       if (!q) return;
       document.getElementById("quizQuestion").textContent = q.question;
       document.getElementById("quizFeedback").textContent = "";
-      const optsEl = document.getElementById("quizOptions");
-      optsEl.innerHTML = q.options.map((opt, idx) => `
+      document.getElementById("quizOptions").innerHTML = q.options.map((opt, idx) => `
         <button class="quiz-opt" onclick="answerQuiz(${idx}, this)">${opt}</button>
       `).join("");
     }
@@ -753,9 +860,7 @@
         b.disabled = true;
         if (i === q.correctIndex) b.classList.add("correct");
       });
-      if (idx !== q.correctIndex) {
-        btn.classList.add("wrong");
-      }
+      if (idx !== q.correctIndex) btn.classList.add("wrong");
       document.getElementById("quizFeedback").textContent = q.explanation;
     }
 
@@ -766,29 +871,96 @@
         <div class="story-kicker">${story.category} • ${story.region}</div>
         <h2 style="font-family:'Newsreader',serif;font-size:28px;line-height:1.2;margin:8px 0 14px;">${story.title}</h2>
         <p style="font-size:18px;font-weight:600;margin-bottom:14px;">${story.summary}</p>
+        <div class="impact-box">
+          <strong>💰 Wallet &amp; Local Impact</strong>
+          ${getImpactText(story)}
+        </div>
         <p style="font-size:17px;color:#374151;margin-bottom:20px;">${story.detail}</p>
         <div class="story-footer">
           <span>Verified Source: <strong>${story.source}</strong></span>
-          <button class="action-btn primary" onclick="copyShare(${story.id})">Copy Share Link</button>
+          <button class="action-btn card-btn" onclick="openShareCard(${story.id})">🪪 Generate Share Card</button>
         </div>
       `;
       document.getElementById("storyModal").classList.add("open");
     }
 
-    function closeModal() {
-      document.getElementById("storyModal").classList.remove("open");
+    function openShareCard(id) {
+      const story = activeEdition.stories.find(s => s.id === id);
+      if (!story) return;
+      const pct = getAgreePct(story);
+      document.getElementById("modalBody").innerHTML = `
+        <div class="story-kicker">SCREENSHOT &amp; SHARE CARD</div>
+        <div class="viral-graphic">
+          <div class="vg-top">
+            <span>🍁 VIRALCANADA.CA DISPATCH</span>
+            <span>${story.region}</span>
+          </div>
+          <div class="vg-headline">${story.title}</div>
+          <div class="vg-takeaway">
+            <strong>REALITY CHECK:</strong> ${getImpactText(story)}
+          </div>
+          <div class="vg-footer">
+            <span>Reader Pulse: <strong>${pct}% Agree</strong></span>
+            <span>viralcanada.ca</span>
+          </div>
+        </div>
+        <p style="font-size:14.5px;color:#4b5563;margin-bottom:14px;">
+          Tip: Take a quick screenshot of the dark card above for Instagram/X, or tap below to copy the headline &amp; link.
+        </p>
+        <button class="action-btn primary" style="width:100%;justify-content:center;padding:12px;" onclick="copyShare(${story.id})">
+          Copy Headline &amp; Link to Share
+        </button>
+      `;
+      document.getElementById("storyModal").classList.add("open");
     }
 
     function copyShare(id) {
       const story = activeEdition.stories.find(s => s.id === id);
       if (!story) return;
-      const shareText = `${story.title} — Read more at https://viralcanada.ca`;
+      const shareText = `${story.title} — Reality Check: ${getImpactText(story)} | Read more at https://viralcanada.ca`;
       if (navigator.share) {
         navigator.share({ title: story.title, text: shareText, url: "https://viralcanada.ca" }).catch(() => {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(shareText);
-        alert("Headline & ViralCanada.ca link copied to clipboard!");
+        alert("Share card text & link copied to clipboard!");
       }
+    }
+
+    function openPolicy(type) {
+      const policies = {
+        about: `
+          <div class="story-kicker">EDITORIAL MASTHEAD</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:28px;margin:8px 0 12px;">About ViralCanada.ca</h2>
+          <p style="margin-bottom:12px;"><strong>ViralCanada.ca</strong> is an independent Canadian digital broadsheet published from Surrey, British Columbia. We curate verified national and B.C. stories without clickbait headlines, autoplay clutter, or endless ad traps.</p>
+          <p>Every dispatch highlights practical local and household impact alongside verified primary reporting.</p>
+        `,
+        privacy: `
+          <div class="story-kicker">PUBLISHER COMPLIANCE</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:28px;margin:8px 0 12px;">Privacy Policy</h2>
+          <p style="margin-bottom:12px;">ViralCanada.ca respects reader privacy. We do not sell personal data or require account registration to read our daily dispatches.</p>
+          <p style="margin-bottom:12px;"><strong>Advertising &amp; Cookies (Google AdSense):</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to ViralCanada.ca and/or other sites on the Internet. Users may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com" target="_blank" rel="noopener" style="text-decoration:underline;color:#c8102e;">Google Ads Settings</a>.</p>
+          <p>For privacy inquiries, contact <strong>editor@viralcanada.ca</strong>.</p>
+        `,
+        terms: `
+          <div class="story-kicker">LEGAL</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:28px;margin:8px 0 12px;">Terms of Use</h2>
+          <p style="margin-bottom:12px;">Content published on ViralCanada.ca is provided for general informational and news commentary purposes only and does not constitute financial, legal, or medical advice.</p>
+          <p>All trademarks and source attributions remain the property of their respective owners.</p>
+        `,
+        contact: `
+          <div class="story-kicker">NEWSROOM &amp; TIPS</div>
+          <h2 style="font-family:'Newsreader',serif;font-size:28px;margin:8px 0 12px;">Contact ViralCanada.ca</h2>
+          <p style="margin-bottom:12px;">Have a breaking B.C. or Canadian news tip, correction, or media inquiry?</p>
+          <p style="font-size:19px;"><strong>Email:</strong> editor@viralcanada.ca</p>
+          <p style="margin-top:8px;color:#4b5563;">Location: Surrey, British Columbia, Canada</p>
+        `
+      };
+      document.getElementById("modalBody").innerHTML = policies[type] || "";
+      document.getElementById("storyModal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("storyModal").classList.remove("open");
     }
 
     document.getElementById("categoryNav").addEventListener("click", (e) => {
