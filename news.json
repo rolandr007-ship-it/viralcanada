@@ -1,99 +1,114 @@
 {
   "dateLabel": "WEDNESDAY, DECEMBER 16, 2026",
-  "ticker": "Ottawa highlights $142M+ for Canadian food processing in Surrey • Singapore PM Lawrence Wong visits Canada for trade talks • IRCC invites 3,000 French-speaking PR candidates • Indigo discloses data breach",
+  "ticker": "Senate passes major projects Bill C-39 (58-21) • Loonie slips to 69.09¢ US as TSX drops 166 points • Surrey massage therapist charged with sexual assault • IRCC invites 3,000 French speakers (CRS 424)",
   "stories": [
     {
       "id": 1,
       "featured": true,
-      "category": "B.C. & Local",
-      "region": "Surrey, B.C.",
+      "category": "National & Politics",
+      "region": "Parliament Hill, Ottawa",
       "readTime": "2 min read",
-      "source": "Government of Canada",
-      "title": "Ottawa Highlights Over $142 Million in Surrey to Grow Canada's Food Processing Sector",
-      "summary": "Federal officials announced more than $142 million in support from Surrey, British Columbia today aimed at strengthening domestic food processing and supply chain resilience.",
-      "detail": "Building on Canada's first National Food Security Strategy, the federal funding highlighted in Surrey targets food manufacturing capacity, automation, and supply-chain stability across B.C. and Canada."
+      "source": "The Canadian Press / CityNews",
+      "title": "Senate Passes Prime Minister Carney's Major Projects Bill C-39 by 58-21 Vote",
+      "summary": "The Senate passed the federal government's signature major projects legislation (Bill C-39) without amendments on Wednesday morning, clearing the path for royal assent before year-end.",
+      "impact": "Speeds up federal permitting timelines for ports, transit corridors, and major resource projects across B.C. and Canada.",
+      "detail": "Senators voted 58 to 21 with four abstentions on December 16 to pass Bill C-39 unamended, advancing Prime Minister Mark Carney's flagship infrastructure streamlining legislation toward becoming law before the end of 2026.",
+      "agreePct": 72
     },
     {
       "id": 2,
-      "category": "Business & Trade",
-      "region": "Ottawa / Singapore",
+      "category": "B.C. & Local",
+      "region": "Surrey, B.C.",
       "readTime": "2 min read",
-      "source": "The Canadian Press / CTV News",
-      "title": "Singapore Prime Minister Lawrence Wong Visits Canada for High-Level Trade Talks",
-      "summary": "Singapore's Prime Minister Lawrence Wong is in Canada for trade discussions with Prime Minister Mark Carney and a Thursday stop at Rideau Hall to meet Governor General Louise Arbour.",
-      "detail": "The visit follows recent Canadian trade expansion efforts across the Indo-Pacific, focusing on bilateral investment, supply chains, and digital trade partnerships."
+      "source": "The Canadian Press / CityNews Vancouver",
+      "title": "Surrey Massage Therapist Previously Barred From Treating Women Charged With Sexual Assault",
+      "summary": "A Surrey massage therapist who was prohibited from treating female clients in 2022 has now been charged with sexual assault of a client, police confirmed.",
+      "impact": "Surrey patients should check practitioner licence conditions on the College of Complementary Health Professionals of B.C. public directory before booking.",
+      "detail": "According to the provincial regulator's online registry, practitioner Aydin Nozhat holds a registration set to expire at the end of March following the 2022 restriction barring him from treating women.",
+      "agreePct": 95
     },
     {
       "id": 3,
+      "category": "Business & Trade",
+      "region": "Toronto / Markets",
+      "readTime": "2 min read",
+      "source": "The Canadian Press / BNN Bloomberg",
+      "title": "Canadian Dollar Slips to 69.09 Cents US as S&P/TSX Drops More Than 160 Points",
+      "summary": "Canada's main stock index fell 166.33 points to 34,054.57 in Wednesday morning trading on energy and base-metal losses, while the loonie dipped to 69.09 cents US.",
+      "impact": "A 69.09-cent loonie makes U.S. cross-border shopping, travel, and imported groceries noticeably pricier for Canadian households.",
+      "detail": "In New York, the Dow dipped 38 points while the S&P 500 and Nasdaq edged higher. January crude oil rose US$1.58 to US$77.66 per barrel, while February gold pulled back US$95.80 to US$3,642.30 an ounce.",
+      "agreePct": 81
+    },
+    {
+      "id": 4,
       "category": "National & Politics",
       "region": "Ottawa / National",
       "readTime": "2 min read",
       "source": "IRCC / CIC News",
-      "title": "IRCC Issues 3,000 Express Entry Invitations in New French-Language Proficiency Draw",
-      "summary": "Immigration, Refugees and Citizenship Canada issued 3,000 invitations to apply for permanent residence today in a targeted category-based Express Entry selection for French speakers.",
-      "detail": "The December 16 draw continues Ottawa's push to boost Francophone immigration outside Quebec heading into 2027."
-    },
-    {
-      "id": 4,
-      "category": "Business & Trade",
-      "region": "Toronto / National",
-      "readTime": "2 min read",
-      "source": "CTV News",
-      "title": "Indigo Confirms Customer Names, Phone Numbers, and Emails Accessed in Cybersecurity Incident",
-      "summary": "Canadian book retailer Indigo notified customers today that an unauthorized third party accessed contact details including names, phone numbers, and email addresses.",
-      "detail": "Indigo stated it has contained the incident, engaged third-party cybersecurity specialists, and advised shoppers to stay alert for phishing messages."
+      "title": "IRCC Invites 3,000 French-Speaking Candidates in December 16 Express Entry Draw",
+      "summary": "Canada's immigration department issued 3,000 invitations to apply for permanent residence today in a French-language proficiency Express Entry draw with a minimum CRS score of 424.",
+      "impact": "Creates a lower-score pathway (424 CRS) for French-speaking workers outside Quebec while general Express Entry draws remain highly competitive.",
+      "detail": "To qualify in the December 16 round, candidates needed a Comprehensive Ranking System score of at least 424 and an active profile created before 4:33 p.m. UTC on November 30, 2026.",
+      "agreePct": 64
     },
     {
       "id": 5,
-      "category": "National & Politics",
-      "region": "Queen's Park, Ontario",
+      "category": "B.C. & Local",
+      "region": "Abbotsford / Fraser Valley, B.C.",
       "readTime": "2 min read",
-      "source": "CTV News",
-      "title": "Ontario Unveils New Homeowner Protections Amid Surge in Violent Home Invasions",
-      "summary": "Premier Doug Ford announced new provincial measures on December 16 aimed at strengthening protections for homeowners following a rise in violent home invasions across Ontario.",
-      "detail": "The provincial package focuses on victim protections, enforcement coordination, and deterrence measures targeting organized residential break-in rings."
+      "source": "The Canadian Press / Vernon Matters",
+      "title": "Abbotsford Police Investigate Road-Rage Crash After Truck Spun Another Vehicle",
+      "summary": "Police in Abbotsford are investigating a suspected road-rage collision in which a pickup truck allegedly struck and spun another vehicle in traffic.",
+      "impact": "Fraser Valley commuters along Highway 1 and Abbotsford corridors are urged to save dashcam clips and report aggressive driving immediately.",
+      "detail": "Abbotsford investigators released details Wednesday morning as they canvas witnesses and dashcam footage from the Fraser Valley roadway.",
+      "agreePct": 88
     },
     {
       "id": 6,
-      "category": "National & Politics",
-      "region": "Ottawa / STEM",
+      "category": "B.C. & Local",
+      "region": "Vancouver & Coquitlam, B.C.",
       "readTime": "2 min read",
-      "source": "The Canadian Press / CityNews",
-      "title": "Ottawa Launches $1.7B Research Chairs Program to Attract Global STEM Talent to Canada",
-      "summary": "Through the new $1.7-billion Eddie Goldenberg Research Chairs of Canada initiative, federal officials aim to recruit top international and returning Canadian scientists.",
-      "detail": "Universities and research hospitals across Canada will compete for multi-year chairs designed to anchor artificial intelligence, clean energy, and medical research in Canada."
+      "source": "Vancouver Police Department / CityNews",
+      "title": "Suspect Charged in Downtown Vancouver Kidnapping of Two Australian Tourists",
+      "summary": "Vancouver police announced charges against 22-year-old Guandong Chol in connection with the March 2025 abduction of two Australian tourists near Davie and Thurlow streets.",
+      "impact": "VPD confirmed the suspect remains in custody awaiting a bail hearing following the multi-month Metro Vancouver investigation.",
+      "detail": "The two visitors were abducted in downtown Vancouver and released the same day in Coquitlam. Chol faces charges including kidnapping, use of an imitation firearm, and unauthorized firearm possession.",
+      "agreePct": 93
     },
     {
       "id": 7,
-      "category": "B.C. & Local",
-      "region": "Vancouver & Nanaimo, B.C.",
-      "readTime": "2 min read",
-      "source": "CTV Vancouver",
-      "title": "Charges Approved in Vancouver Tourist Kidnapping Case; Nanaimo Street Reopens After Gun Seizure",
-      "summary": "B.C. prosecutors approved charges following the kidnapping of tourists in Vancouver, while RCMP on Vancouver Island arrested a suspect and seized firearms after closing a Nanaimo street.",
-      "detail": "Police confirmed the Nanaimo neighborhood standoff ended safely with multiple firearms recovered, while court proceedings begin in the Vancouver investigation."
-    },
-    {
-      "id": 8,
       "category": "National & Politics",
       "region": "Kitchener-Guelph / National",
       "readTime": "2 min read",
       "source": "CTV News",
-      "title": "Twelve Charged in $9.3-Million Fraud and Money Laundering Scheme Involving CRA",
-      "summary": "Police charged 12 suspects—including residents in Kitchener and Guelph—in connection with an alleged $9.3-million tax fraud and money laundering operation.",
-      "detail": "Investigators allege the network submitted fraudulent claims and laundered proceeds through multiple shell accounts before joint financial-crime units dismantled the ring."
+      "title": "Twelve Charged in $9.3-Million Tax Fraud and Money Laundering Scheme Involving CRA",
+      "summary": "Investigators charged 12 suspects—including residents of Kitchener and Guelph—in connection with an alleged $9.3-million fraud and money laundering operation involving the Canada Revenue Agency.",
+      "impact": "Serves as a sharp reminder to verify tax preparers and avoid third-party promoters promising unusually large CRA refunds.",
+      "detail": "Financial crime units dismantled the alleged scheme after tracing fraudulent claims and laundered proceeds across multiple accounts.",
+      "agreePct": 91
+    },
+    {
+      "id": 8,
+      "category": "Sports & Culture",
+      "region": "Santa Catarina, Italy / Canada",
+      "readTime": "2 min read",
+      "source": "Canadian Paralympic Committee",
+      "title": "Para Nordic Skier Emma Archibald Wins First Career World Cup Medal as Pfizer Marks 30-Year Partnership",
+      "summary": "Canadian Para Nordic skier Emma Archibald captured her first career World Cup podium on December 16 as the Canadian Paralympic Committee celebrated 30 years of partnership with Pfizer Canada.",
+      "impact": "Highlights rising Canadian medal momentum heading into the winter Paralympic cycle.",
+      "detail": "Archibald's breakthrough World Cup medal in Europe coincided with Wednesday's announcement extending multi-year winter Paralympic sport support in Canada.",
+      "agreePct": 94
     }
   ],
   "quiz": {
-    "question": "How many permanent residence invitations did IRCC issue in its December 16, 2026 French-language Express Entry draw?",
+    "question": "Where was the Canadian dollar trading against the U.S. dollar in Wednesday morning trading on December 16, 2026?",
     "options": [
-      "1,500",
-      "3,000",
-      "4,500",
-      "6,000"
+      "69.09 cents US",
+      "71.45 cents US",
+      "73.20 cents US",
+      "75.00 cents US"
     ],
-    "correctIndex": 1,
-    "explanation": "Correct! On December 16, 2026, IRCC issued 3,000 Invitations to Apply (ITAs) in a French-language proficiency Express Entry draw."
+    "correctIndex": 0,
+    "explanation": "Correct! The Canadian dollar traded at 69.09 cents US on Wednesday morning, down from 69.39 cents US on Tuesday."
   }
 }
-
