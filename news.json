@@ -1,1 +1,99 @@
+{
+  "dateLabel": "WEDNESDAY, DECEMBER 16, 2026",
+  "ticker": "Ottawa highlights $142M+ for Canadian food processing in Surrey • Singapore PM Lawrence Wong visits Canada for trade talks • IRCC invites 3,000 French-speaking PR candidates • Indigo discloses data breach",
+  "stories": [
+    {
+      "id": 1,
+      "featured": true,
+      "category": "B.C. & Local",
+      "region": "Surrey, B.C.",
+      "readTime": "2 min read",
+      "source": "Government of Canada",
+      "title": "Ottawa Highlights Over $142 Million in Surrey to Grow Canada's Food Processing Sector",
+      "summary": "Federal officials announced more than $142 million in support from Surrey, British Columbia today aimed at strengthening domestic food processing and supply chain resilience.",
+      "detail": "Building on Canada's first National Food Security Strategy, the federal funding highlighted in Surrey targets food manufacturing capacity, automation, and supply-chain stability across B.C. and Canada."
+    },
+    {
+      "id": 2,
+      "category": "Business & Trade",
+      "region": "Ottawa / Singapore",
+      "readTime": "2 min read",
+      "source": "The Canadian Press / CTV News",
+      "title": "Singapore Prime Minister Lawrence Wong Visits Canada for High-Level Trade Talks",
+      "summary": "Singapore's Prime Minister Lawrence Wong is in Canada for trade discussions with Prime Minister Mark Carney and a Thursday stop at Rideau Hall to meet Governor General Louise Arbour.",
+      "detail": "The visit follows recent Canadian trade expansion efforts across the Indo-Pacific, focusing on bilateral investment, supply chains, and digital trade partnerships."
+    },
+    {
+      "id": 3,
+      "category": "National & Politics",
+      "region": "Ottawa / National",
+      "readTime": "2 min read",
+      "source": "IRCC / CIC News",
+      "title": "IRCC Issues 3,000 Express Entry Invitations in New French-Language Proficiency Draw",
+      "summary": "Immigration, Refugees and Citizenship Canada issued 3,000 invitations to apply for permanent residence today in a targeted category-based Express Entry selection for French speakers.",
+      "detail": "The December 16 draw continues Ottawa's push to boost Francophone immigration outside Quebec heading into 2027."
+    },
+    {
+      "id": 4,
+      "category": "Business & Trade",
+      "region": "Toronto / National",
+      "readTime": "2 min read",
+      "source": "CTV News",
+      "title": "Indigo Confirms Customer Names, Phone Numbers, and Emails Accessed in Cybersecurity Incident",
+      "summary": "Canadian book retailer Indigo notified customers today that an unauthorized third party accessed contact details including names, phone numbers, and email addresses.",
+      "detail": "Indigo stated it has contained the incident, engaged third-party cybersecurity specialists, and advised shoppers to stay alert for phishing messages."
+    },
+    {
+      "id": 5,
+      "category": "National & Politics",
+      "region": "Queen's Park, Ontario",
+      "readTime": "2 min read",
+      "source": "CTV News",
+      "title": "Ontario Unveils New Homeowner Protections Amid Surge in Violent Home Invasions",
+      "summary": "Premier Doug Ford announced new provincial measures on December 16 aimed at strengthening protections for homeowners following a rise in violent home invasions across Ontario.",
+      "detail": "The provincial package focuses on victim protections, enforcement coordination, and deterrence measures targeting organized residential break-in rings."
+    },
+    {
+      "id": 6,
+      "category": "National & Politics",
+      "region": "Ottawa / STEM",
+      "readTime": "2 min read",
+      "source": "The Canadian Press / CityNews",
+      "title": "Ottawa Launches $1.7B Research Chairs Program to Attract Global STEM Talent to Canada",
+      "summary": "Through the new $1.7-billion Eddie Goldenberg Research Chairs of Canada initiative, federal officials aim to recruit top international and returning Canadian scientists.",
+      "detail": "Universities and research hospitals across Canada will compete for multi-year chairs designed to anchor artificial intelligence, clean energy, and medical research in Canada."
+    },
+    {
+      "id": 7,
+      "category": "B.C. & Local",
+      "region": "Vancouver & Nanaimo, B.C.",
+      "readTime": "2 min read",
+      "source": "CTV Vancouver",
+      "title": "Charges Approved in Vancouver Tourist Kidnapping Case; Nanaimo Street Reopens After Gun Seizure",
+      "summary": "B.C. prosecutors approved charges following the kidnapping of tourists in Vancouver, while RCMP on Vancouver Island arrested a suspect and seized firearms after closing a Nanaimo street.",
+      "detail": "Police confirmed the Nanaimo neighborhood standoff ended safely with multiple firearms recovered, while court proceedings begin in the Vancouver investigation."
+    },
+    {
+      "id": 8,
+      "category": "National & Politics",
+      "region": "Kitchener-Guelph / National",
+      "readTime": "2 min read",
+      "source": "CTV News",
+      "title": "Twelve Charged in $9.3-Million Fraud and Money Laundering Scheme Involving CRA",
+      "summary": "Police charged 12 suspects—including residents in Kitchener and Guelph—in connection with an alleged $9.3-million tax fraud and money laundering operation.",
+      "detail": "Investigators allege the network submitted fraudulent claims and laundered proceeds through multiple shell accounts before joint financial-crime units dismantled the ring."
+    }
+  ],
+  "quiz": {
+    "question": "How many permanent residence invitations did IRCC issue in its December 16, 2026 French-language Express Entry draw?",
+    "options": [
+      "1,500",
+      "3,000",
+      "4,500",
+      "6,000"
+    ],
+    "correctIndex": 1,
+    "explanation": "Correct! On December 16, 2026, IRCC issued 3,000 Invitations to Apply (ITAs) in a French-language proficiency Express Entry draw."
+  }
+}
 
