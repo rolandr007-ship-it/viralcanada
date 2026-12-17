@@ -591,7 +591,6 @@
     .cw-clues li { cursor: pointer; padding: 2px 4px; border-radius: 3px; }
     .cw-clues li:hover { background: #f3ede0; }
 
-    /* Empty search state */
     .empty-state {
       background: var(--paper);
       border: 1px dashed var(--border);
@@ -731,16 +730,16 @@
   <div class="ticker-bar">
     <span class="ticker-badge">Live Wire</span>
     <div class="ticker-text" id="tickerText">
-      Senate passes major projects Bill C-39 (58-21) • Loonie slips to 69.09¢ US • Singapore PM Lawrence Wong visits Ottawa • Surrey massage therapist charged
+      Bill C-39 moves toward royal assent • Calgary &amp; Rockies set for deep freeze before Christmas • Saskatchewan welcomes Canada-India trade progress • Winnipeg &amp; Manitoba updates
     </div>
   </div>
 
   <!-- Classic Newspaper Masthead -->
   <header class="masthead">
     <div class="edition-meta">
-      <span id="editionDate">WEDNESDAY, DECEMBER 16, 2026</span>
+      <span id="editionDate">THURSDAY, DECEMBER 17, 2026</span>
       <span class="streak-badge" id="streakBadge">🔥 1-Day Reader Streak</span>
-      <span id="feedStatus">EDITION #2026-12-16 • VERIFIED DISPATCH</span>
+      <span id="feedStatus">EDITION #2026-12-17 • VERIFIED DISPATCH</span>
     </div>
     <h1 class="brand-title">Viral<span>Canada</span>.ca</h1>
     <p class="brand-tagline">All the Canadian News That Matters — Without the Clickbait</p>
@@ -760,7 +759,7 @@
       </div>
       <div class="macro-pill">
         <span class="macro-label">Edition Stories</span>
-        <span class="macro-val" id="storyCount">18 Verified</span>
+        <span class="macro-val" id="storyCount">8 Verified</span>
       </div>
     </div>
   </header>
@@ -782,13 +781,15 @@
       <span class="prov-label">My Region:</span>
       <button class="prov-btn active" data-prov="ALL">All Canada</button>
       <button class="prov-btn" data-prov="BC">B.C.</button>
-      <button class="prov-btn" data-prov="ON">Ontario</button>
       <button class="prov-btn" data-prov="AB">Alberta</button>
+      <button class="prov-btn" data-prov="SK">Sask.</button>
+      <button class="prov-btn" data-prov="MB">Manitoba</button>
+      <button class="prov-btn" data-prov="ON">Ontario</button>
       <button class="prov-btn" data-prov="QC">Quebec</button>
     </div>
     <div class="search-box">
       <span aria-hidden="true">🔍</span>
-      <input type="search" id="archiveSearch" placeholder="Search briefs (e.g. Surrey, loonie, tax)..." aria-label="Search briefs" />
+      <input type="search" id="archiveSearch" placeholder="Search briefs (e.g. Surrey, Sask., Winnipeg)..." aria-label="Search briefs" />
     </div>
   </div>
 
@@ -873,24 +874,24 @@
 
   <script>
     const DEFAULT_EDITION = {
-      dateLabel: "WEDNESDAY, DECEMBER 16, 2026",
-      ticker: "Senate passes major projects Bill C-39 (58-21) • Loonie slips to 69.09¢ US • Singapore PM visits Ottawa • IRCC invites 3,000 French speakers • Canada may wear generic jerseys at World Juniors",
+      dateLabel: "THURSDAY, DECEMBER 17, 2026",
+      ticker: "Bill C-39 moves toward royal assent • Calgary & Rockies set for deep freeze before Christmas • Saskatchewan welcomes Canada-India trade progress • Winnipeg & Manitoba updates",
       stories: [
         {
           id: 1,
           featured: true,
           category: "National & Politics",
           province: "ALL",
-          region: "Parliament Hill, Ottawa",
+          region: "Ottawa / National",
           readTime: "3 min read",
-          source: "The Canadian Press / CityNews",
-          title: "Senate Passes Prime Minister Carney's Major Projects Bill C-39 by 58-21 Vote",
-          summary: "The Senate passed the federal government's signature major projects legislation (Bill C-39) without amendments on Wednesday morning, clearing the path for royal assent before year-end.",
-          impact: "Speeds up federal permitting timelines for ports, transit corridors, and major resource projects across B.C. and Canada.",
-          rumor: "Online posts claimed Bill C-39 bypasses all provincial laws.",
-          fact: "It streamlines overlapping federal reviews only—provincial rules and consultations still apply.",
-          detail: "Senators voted 58 to 21 with four abstentions on December 16 to pass Bill C-39 unamended, advancing Prime Minister Mark Carney's flagship infrastructure streamlining legislation toward royal assent before the end of 2026.\n\nThe bill is designed to cut years of overlapping federal review delays on projects deemed to be of major national economic importance—such as port expansions, rail and transit links, grid upgrades, and resource corridors.\n\nDuring Senate debate, lawmakers weighed the push for faster capital investment against concerns over environmental oversight and meaningful consultation with Indigenous communities and provincial governments.\n\nWith no amendments sent back to the House of Commons, the legislation moves to its final formal steps. For regions like Metro Vancouver and the Fraser Valley, faster federal project coordination could influence future trade and infrastructure timelines.",
-          agreePct: 72
+          source: "Global News / The Canadian Press",
+          title: "Carney's 'Build Canada Strong' Bill C-39 Clears Senate Ahead of Royal Assent",
+          summary: "Following Senate passage without amendments, Prime Minister Mark Carney's major projects legislation (Bill C-39) is advancing toward royal assent to speed up national infrastructure reviews.",
+          impact: "Aims to shorten federal permitting timelines for major energy, port, and trade projects across Canada.",
+          rumor: "Online posts claimed Bill C-39 wipes out all environmental and bargaining rules overnight.",
+          fact: "Ottawa maintains environmental standards and collective bargaining rules remain in place while federal reviews are streamlined.",
+          detail: "Following unamended passage in the Senate, Prime Minister Mark Carney's major projects bill (Bill C-39) is moving toward royal assent as the federal government pushes to speed up major infrastructure and economic projects across the country.\n\nSupporters argue that cutting overlapping federal review delays will help build major projects faster and strengthen long-term economic competitiveness.\n\nCritics—including several Indigenous, labour, and environmental voices—have raised concerns over consultation and oversight as the legislation advances.",
+          agreePct: 73
         },
         {
           id: 2,
@@ -898,234 +899,102 @@
           province: "BC",
           region: "Surrey, B.C.",
           readTime: "3 min read",
-          source: "The Canadian Press / CityNews Vancouver",
-          title: "Surrey Massage Therapist Previously Barred From Treating Women Charged With Sexual Assault",
-          summary: "A Surrey massage therapist who was prohibited from treating female clients in 2022 has now been charged with sexual assault of a client, police confirmed.",
-          impact: "Surrey patients should check practitioner licence conditions on the College of Complementary Health Professionals of B.C. public directory before booking.",
-          detail: "Police in British Columbia confirmed that a Surrey massage therapist who had previously been barred from treating female clients under a 2022 regulatory restriction is now facing a sexual assault charge involving a client.\n\nAccording to the public register maintained by the College of Complementary Health Professionals of B.C., practitioner Aydin Nozhat remains subject to registration terms scheduled to expire at the end of March.\n\nCases involving prior practice restrictions often raise questions for patients about how clinic bookings are screened and how easily everyday residents can check a health provider's standing before an appointment.\n\nAnyone booking massage therapy or regulated health services in Surrey or elsewhere in B.C. can look up a practitioner's name directly on the provincial regulator's online directory to confirm active registration and any practice limits.",
-          agreePct: 95
+          source: "Infrastructure Canada / PacifiCan",
+          title: "Federal Infrastructure & B.C. Business Growth Announcements Scheduled for Thursday",
+          summary: "Federal officials are rolling out local infrastructure news in Surrey alongside Pacific Economic Development Canada (PacifiCan) announcements supporting B.C. businesses competing globally.",
+          impact: "Highlights new federal community infrastructure and business-scaling support in Metro Vancouver and Surrey.",
+          detail: "Federal updates scheduled for Thursday, December 17 include an infrastructure announcement in Surrey and new PacifiCan investments aimed at helping B.C. businesses scale up and compete internationally.\n\nFor Surrey residents and local employers, federal capital and growth programs shape both neighbourhood amenities and regional job opportunities.",
+          agreePct: 84
         },
         {
           id: 3,
-          category: "Business & Trade",
-          province: "ON",
-          region: "Toronto / Markets",
-          readTime: "3 min read",
-          source: "The Canadian Press / BNN Bloomberg",
-          title: "Canadian Dollar Slips to 69.09 Cents US as S&P/TSX Drops More Than 160 Points",
-          summary: "Canada's main stock index fell 166.33 points to 34,054.57 in Wednesday morning trading on energy and base-metal losses, while the loonie dipped to 69.09 cents US.",
-          impact: "A 69.09-cent loonie makes U.S. cross-border shopping, travel, and imported groceries noticeably pricier for Canadian households.",
-          rumor: "Some viral posts warned of an immediate currency collapse below 60 cents.",
-          fact: "The loonie edged down 0.30¢ from Tuesday's 69.39¢ close amid routine resource-sector trading.",
-          detail: "Canadian financial markets saw broad pressure on Wednesday morning, with the S&P/TSX composite index sliding 166.33 points to 34,054.57 as weakness in mining and resource shares weighed on Bay Street.\n\nAt the same time, the Canadian dollar slipped to 69.09 cents US compared with 69.39 cents US at Tuesday's close, keeping pressure on cross-border purchasing power.\n\nCommodity moves were mixed: January crude oil rose US$1.58 to US$77.66 per barrel, while February gold pulled back US$95.80 to US$3,642.30 an ounce.\n\nFor everyday Canadians, a sub-70-cent loonie means U.S. online orders, airline tickets, hotel stays, and imported produce cost more in Canadian dollars, even as domestic exporters see a currency cushion.",
-          agreePct: 81
+          category: "B.C. & Local",
+          province: "AB",
+          region: "Calgary / Alberta",
+          readTime: "2 min read",
+          source: "CTV News Calgary",
+          title: "Calgary Faces Two Mild Days Before Weekend Cold Snap and Snow Ahead of Christmas",
+          summary: "Forecasters say Calgary will see mild temperatures into Friday before dropping below freezing on Sunday with snow expected Sunday into Monday.",
+          impact: "Boosts odds of a white Christmas across southern Alberta—plan ahead for cold snaps and winter road conditions.",
+          detail: "Calgary is expected to stay above freezing through Friday before temperatures drop below zero on Sunday and stay cold through Boxing Day.\n\nSnowfall forecast for Sunday and Monday increases the likelihood of at least two centimetres of snow on the ground for a white Christmas.",
+          agreePct: 88
         },
         {
           id: 4,
-          category: "National & Politics",
-          province: "QC",
-          region: "Ottawa / National",
-          readTime: "3 min read",
-          source: "IRCC / CIC News",
-          title: "IRCC Invites 3,000 French-Speaking Candidates in December 16 Express Entry Draw",
-          summary: "Canada's immigration department issued 3,000 invitations to apply for permanent residence today in a targeted Express Entry selection round for French-language proficiency.",
-          impact: "Creates a lower-score pathway (424 CRS) for French-speaking workers outside Quebec while general Express Entry draws remain highly competitive.",
-          detail: "Immigration, Refugees and Citizenship Canada (IRCC) held a category-based Express Entry invitation round on December 16, issuing 3,000 Invitations to Apply (ITAs) for candidates with strong French-language ability.\n\nThe lowest-ranked candidate invited held a Comprehensive Ranking System (CRS) score of 424, provided their Express Entry profile was submitted before 4:33 p.m. UTC on November 30, 2026.\n\nFrancophone immigration outside Quebec has remained a central pillar of federal selection targets, giving bilingual applicants an opportunity at lower CRS cutoffs than broad all-program draws.\n\nWith today's round completed, IRCC's non-PNP Express Entry selection activity since May 2026 reaches more than 86,300 invitations issued across 32 draws.",
-          agreePct: 64
+          category: "Business & Trade",
+          province: "SK",
+          region: "Saskatchewan",
+          readTime: "2 min read",
+          source: "CTV News Regina",
+          title: "Saskatchewan Welcomes Progress in Canada-India Trade Talks Looking Toward 2027 Tariff Relief",
+          summary: "Saskatchewan officials welcomed recent momentum in Canada-India trade discussions aimed at resolving tariff hurdles in 2027.",
+          impact: "Important for Saskatchewan exporters, agriculture, and trade-linked jobs across the Prairies.",
+          detail: "Trade progress between Canada and India has drawn attention in Saskatchewan as producers watch for potential tariff relief heading into 2027.\n\nExport-focused sectors in Saskatchewan rely heavily on smooth international market access for farm and commodity shipments.",
+          agreePct: 78
         },
         {
           id: 5,
-          category: "Business & Trade",
-          province: "ON",
-          region: "Ottawa / Singapore",
+          category: "B.C. & Local",
+          province: "SK",
+          region: "Regina / Saskatchewan",
           readTime: "2 min read",
-          source: "The Canadian Press / Global News",
-          title: "Singapore Prime Minister Lawrence Wong Visits Ottawa for High-Level Trade Talks",
-          summary: "Singapore's Prime Minister Lawrence Wong arrived in Ottawa on Wednesday for trade discussions with Prime Minister Mark Carney—the first official visit by a Singaporean PM since 1995.",
-          impact: "Expands Canadian Indo-Pacific trade and supply-chain access beyond U.S. tariff exposure.",
-          detail: "Prime Minister Mark Carney hosted Singapore Prime Minister Lawrence Wong on Parliament Hill on December 16 for bilateral talks and an official dinner.\n\nThe visit—the first by a Singaporean prime minister to Canada in more than three decades—focuses on deeper trade, investment, and Indo-Pacific supply-chain ties.",
-          agreePct: 79
+          source: "CTV News Regina",
+          title: "Regina Marks Opening of Saskatchewan's Second Ronald McDonald House",
+          summary: "Families in Regina celebrated the opening of Saskatchewan's second Ronald McDonald House, giving out-of-town parents a closer place to stay while children receive care.",
+          impact: "Eases travel and accommodation stress for families across Saskatchewan travelling for pediatric medical care.",
+          detail: "The opening of a second Ronald McDonald House in Regina expands family support capacity across Saskatchewan.\n\nThe facility helps keep families together near hospitals during medical treatment without heavy lodging costs.",
+          agreePct: 96
         },
         {
           id: 6,
-          category: "B.C. & Local",
-          province: "BC",
-          region: "Mackenzie, B.C.",
+          category: "National & Politics",
+          province: "MB",
+          region: "Winnipeg, Manitoba",
           readTime: "2 min read",
-          source: "The Canadian Press / CityNews",
-          title: "B.C. Forests Minister Calls Conifex Sawmill Curtailment a 'Devastating Setback'",
-          summary: "More than 500 workers and contractors are affected after Vancouver-based Conifex paused operations at its Mackenzie sawmill just two weeks after restarting, citing U.S. lumber duties.",
-          impact: "Highlights ongoing softwood lumber supply-chain stress across B.C. communities and construction material markets.",
-          detail: "Conifex Timber temporarily curtailed its Mackenzie mill in northern B.C. just two weeks after a November 30 restart backed by a $30-million federal tariff-relief loan.\n\nProvincial forestry officials called the pause a major blow to local workers and contractors as softwood producers navigate U.S. duties and market headwinds.",
-          agreePct: 89
+          source: "CTV News Winnipeg / APTN",
+          title: "Manitoba Moves Forward on Child Welfare Oversight and Middle-Class Tax Cut Proposals",
+          summary: "Manitoba's government has been advancing provincial oversight of a major child welfare agency alongside discussions around a proposed middle-class tax cut.",
+          impact: "Focuses on family support services and household tax relief for Manitoba residents.",
+          detail: "Recent provincial developments in Manitoba have centered on taking direct control over one of the province's largest child welfare agencies while outlining a proposed middle-class tax cut.\n\nResidents in Winnipeg and across Manitoba are watching how both policies roll out into the new year.",
+          agreePct: 74
         },
         {
           id: 7,
           category: "B.C. & Local",
-          province: "BC",
-          region: "Vancouver & Coquitlam, B.C.",
+          province: "MB",
+          region: "Winnipeg, Manitoba",
           readTime: "2 min read",
-          source: "Vancouver Police Department / CityNews",
-          title: "Suspect Charged in Downtown Vancouver Kidnapping of Two Australian Tourists",
-          summary: "Vancouver police announced charges against 22-year-old Guandong Chol in connection with the March 2025 abduction of two Australian tourists near Davie and Thurlow streets.",
-          impact: "VPD confirmed the suspect remains in custody awaiting a bail hearing following the multi-month Metro Vancouver investigation.",
-          detail: "Vancouver police announced charges against 22-year-old Guandong Chol after an investigation into the March 2025 kidnapping of two Australian visitors near Davie and Thurlow streets.\n\nInvestigators said the victims were released later that day in Coquitlam, and the accused remains in custody pending a bail hearing.",
-          agreePct: 93
+          source: "CTV News Winnipeg",
+          title: "Winnipeg & Manitoba Winter Safety and Community Updates in Focus",
+          summary: "Local crews and communities across Winnipeg and Manitoba continue winter safety checks and public-safety monitoring heading into the holiday stretch.",
+          impact: "Good time for Manitoba drivers and families to check winter kits, home heating, and neighbourhood alerts.",
+          detail: "Winter conditions and community safety remain front of mind across Winnipeg and Manitoba during mid-December.",
+          agreePct: 82
         },
         {
           id: 8,
-          category: "Sports & Culture",
-          province: "AB",
-          region: "Calgary / World Juniors",
-          readTime: "2 min read",
-          source: "CBC Sports / The Canadian Press",
-          title: "Canada's Men's Under-20 Squad May Have to Wear Generic Jerseys at World Juniors",
-          summary: "Hockey Canada confirmed that barring a last-minute commercial rights resolution before the December 26 puck drop, Canada's junior squad may wear generic jerseys at the World Juniors.",
-          impact: "Fans buying tournament gear may see generic sweaters on the ice instead of full Hockey Canada cresting.",
-          detail: "Hockey Canada indicated that ongoing commercial rights issues could result in the men's under-20 team taking the ice in unbranded or generic sweaters at the upcoming World Juniors.\n\nSimilar branding restrictions appeared earlier in 2026 at the IIHF Women's World Championship while commercial agreements remained unresolved.",
-          agreePct: 38
-        },
-        {
-          id: 9,
           category: "National & Politics",
           province: "ALL",
           region: "Ottawa / National",
           readTime: "2 min read",
-          source: "CTV News / Global News",
-          title: "Ottawa Urges Canadians to Keep Emergency Cash and Offline Backups as Cyberattacks Rise",
-          summary: "Federal emergency preparedness officials are advising households to keep emergency cash on hand and offline copies of critical records amid rising cyberattack and outage risks.",
-          impact: "Practical step for households: keep small bills in an emergency kit in case card terminals or banking networks go offline.",
-          detail: "Federal preparedness guidance urges Canadian households to keep modest amounts of emergency cash alongside physical or offline copies of vital documents.\n\nOfficials point to growing digital outage and cyber-incident risks that can temporarily interrupt electronic payments and online accounts.",
-          agreePct: 86
-        },
-        {
-          id: 10,
-          category: "Business & Trade",
-          province: "ON",
-          region: "Toronto / Aviation",
-          readTime: "2 min read",
-          source: "Global News / CP",
-          title: "Porter Airlines Reports 'Productive Talks' as Thursday Pilot Strike Countdown Continues",
-          summary: "Holiday travellers are watching negotiations closely as Porter Airlines and its pilots' union continue talks ahead of Thursday's strike deadline following a 72-hour strike notice.",
-          impact: "Passengers with late-week Porter bookings should monitor flight status alerts and flexible rebooking notices before travelling.",
-          detail: "Porter Airlines and unionized pilots remain in negotiations ahead of Thursday's potential labour disruption deadline after a 72-hour strike notice was issued earlier this week.\n\nBoth sides reported ongoing discussions as travellers prepare for the peak holiday flying period.",
-          agreePct: 68
-        },
-        {
-          id: 11,
-          category: "National & Politics",
-          province: "ON",
-          region: "Kitchener-Guelph / National",
-          readTime: "2 min read",
-          source: "CTV News",
-          title: "Twelve Charged in $9.3-Million Tax Fraud and Money Laundering Scheme Involving CRA",
-          summary: "Investigators charged 12 suspects—including residents of Kitchener and Guelph—in connection with an alleged $9.3-million fraud and money laundering operation involving the CRA.",
-          impact: "Verify tax preparers carefully and avoid third-party promoters promising unusually large CRA refunds.",
-          detail: "Twelve individuals—including residents of Kitchener and Guelph—have been charged following an investigation into an alleged $9.3-million tax fraud and money laundering scheme.\n\nAuthorities say the case involved fraudulent filings and laundering proceeds through multiple accounts.",
-          agreePct: 91
-        },
-        {
-          id: 12,
-          category: "Business & Trade",
-          province: "ON",
-          region: "Oakville / GTA, Ontario",
-          readTime: "2 min read",
-          source: "CTV News",
-          title: "Thieves Ram U-Haul Truck Into Oakville Jewellery Store in Brazen Smash-and-Grab",
-          summary: "Security video captured suspects reversing a rented U-Haul truck directly through the storefront of a jewellery shop in Oakville, Ontario before fleeing.",
-          impact: "Adds pressure on retail insurers and commercial landlords across major Canadian metro centres.",
-          detail: "Police in Oakville, Ontario are investigating a smash-and-grab theft in which suspects backed a rented U-Haul truck into a jewellery storefront.\n\nSurveillance footage captured the break-in before suspects fled the scene.",
-          agreePct: 94
-        },
-        {
-          id: 13,
-          category: "B.C. & Local",
-          province: "BC",
-          region: "Surrey, B.C.",
-          readTime: "2 min read",
-          source: "B.C. Supreme Court",
-          title: "Judge Seats Seventh-Place Finisher on Surrey School Board, Saving Taxpayers $840,000",
-          summary: "Surrey taxpayers avoided an $840,000 by-election after a B.C. Supreme Court judge ruled that seventh-place finisher Gary Tymoschuk takes the vacant trustee seat.",
-          impact: "Saves Surrey taxpayers roughly $840,000 in municipal election expenses.",
-          detail: "In written reasons (2026 BCSC 2446), a B.C. Supreme Court judge ruled that seventh-place October finisher Gary Tymoschuk is elected to the Surrey Board of Education vacancy rather than holding a costly by-election.\n\nThe ruling avoids an estimated $840,000 expenditure for Surrey taxpayers.",
+          source: "Global News / CTV News",
+          title: "Federal Officials Remind Canadians to Keep Emergency Cash and Backups Amid Cyber Risks",
+          summary: "Ottawa's preparedness advice encourages households to keep emergency cash and offline backups as digital outages and cyber threats remain a concern.",
+          impact: "A simple, low-cost precaution in case card readers or online banking experience temporary disruptions.",
+          detail: "Federal emergency preparedness messaging continues to urge Canadians to be practical about cyberattack and outage risks.\n\nKeeping some cash on hand and storing key documents offline helps households stay prepared during sudden service hiccups.",
           agreePct: 87
-        },
-        {
-          id: 14,
-          category: "Sports & Culture",
-          province: "ALL",
-          region: "Santa Catarina, Italy / Canada",
-          readTime: "2 min read",
-          source: "Canadian Paralympic Committee",
-          title: "Para Nordic Skier Emma Archibald Wins First Career World Cup Medal",
-          summary: "Canadian Para Nordic skier Emma Archibald captured her first career World Cup podium on December 16 as the Canadian Paralympic Committee celebrated 30 years of partnership with Pfizer Canada.",
-          impact: "Highlights rising Canadian medal momentum heading into the winter Paralympic cycle.",
-          detail: "Canadian Para Nordic skier Emma Archibald won her first career World Cup medal on December 16 in Europe.\n\nThe milestone came the same day the Canadian Paralympic Committee marked 30 years of partnership with Pfizer Canada.",
-          agreePct: 94
-        },
-        {
-          id: 15,
-          category: "B.C. & Local",
-          province: "BC",
-          region: "Squamish & Whistler, B.C.",
-          readTime: "2 min read",
-          source: "Environment Canada / DriveBC",
-          title: "Up to 15 cm of Snow Forecast Along Sea to Sky Highway Between Squamish and Whistler",
-          summary: "A Pacific frontal system is bringing up to 15 centimetres of snowfall along Highway 99 today, creating compact snow and reduced visibility for corridor drivers.",
-          impact: "Drivers heading north from Metro Vancouver must have winter tires (M+S or mountain snowflake) and allow extra travel time.",
-          detail: "Environment Canada forecast up to 15 centimetres of snow along the Sea to Sky corridor between Squamish and Whistler on Wednesday.\n\nMotorists travelling Highway 99 should plan for winter driving conditions and ensure approved winter tires are installed.",
-          agreePct: 90
-        },
-        {
-          id: 16,
-          category: "B.C. & Local",
-          province: "BC",
-          region: "Burnaby, B.C.",
-          readTime: "2 min read",
-          source: "PacifiCan / Government of Canada",
-          title: "Ottawa Announces New PacifiCan Investments in Burnaby to Help B.C. Firms Scale Globally",
-          summary: "Federal ministers unveiled fresh regional development funding in Burnaby today designed to boost export capacity and manufacturing scale for B.C. companies.",
-          impact: "Direct federal growth grants and repayable support for Metro Vancouver tech, clean-energy, and manufacturing firms.",
-          detail: "Federal officials announced new PacifiCan funding in Burnaby aimed at helping B.C. businesses scale production and expand exports.\n\nThe support targets high-growth companies across Metro Vancouver and British Columbia.",
-          agreePct: 76
-        },
-        {
-          id: 17,
-          category: "National & Politics",
-          province: "ALL",
-          region: "Ottawa / National",
-          readTime: "2 min read",
-          source: "Bank of Canada / Statistics Canada",
-          title: "Bank of Canada Holds Policy Rate at 2.75% After December Hike as B.C. Jobless Rate Dips to 5.9%",
-          summary: "Following its 25-basis-point increase earlier this month and Statistics Canada's report showing B.C. unemployment falling to 5.9%, the central bank flagged AI-driven market risks.",
-          impact: "Variable-rate mortgage holders remain at 2.75% policy rate levels heading into early 2027.",
-          detail: "The Bank of Canada holds its policy rate at 2.75% following its earlier December rate hike while pointing to AI-related market valuation risks in its latest assessment.\n\nMeanwhile, Statistics Canada data showed B.C.'s unemployment rate dipping to 5.9% and the national rate sitting at 6.4%.",
-          agreePct: 74
-        },
-        {
-          id: 18,
-          category: "Sports & Culture",
-          province: "BC",
-          region: "Vancouver / World Juniors",
-          readTime: "2 min read",
-          source: "CityNews Vancouver / Hockey Canada",
-          title: "Canucks Prospects Braeden Cootes and Caleb Malhotra Impress at Team Canada Selection Camp",
-          summary: "Vancouver Canucks prospects Braeden Cootes and Caleb Malhotra are competing for final roster spots as Team Canada wraps up on-ice evaluations ahead of Boxing Day.",
-          impact: "Gives Vancouver hockey fans a close look at two top forward prospects before the tournament opener.",
-          detail: "Vancouver Canucks prospects Braeden Cootes and Caleb Malhotra are competing for roster spots at Team Canada's World Junior selection camp.\n\nBoth forwards have drawn attention during camp sessions leading into the Boxing Day tournament start.",
-          agreePct: 92
         }
       ],
       quiz: {
-        question: "Where was the Canadian dollar trading against the U.S. dollar in Wednesday morning trading on December 16, 2026?",
+        question: "Which Canadian federal bill aimed at speeding up major projects cleared the Senate ahead of royal assent?",
         options: [
-          "69.09 cents US",
-          "71.45 cents US",
-          "73.20 cents US",
-          "75.00 cents US"
+          "Bill C-39",
+          "Bill C-11",
+          "Bill C-20",
+          "Bill C-50"
         ],
         correctIndex: 0,
-        explanation: "Correct! The Canadian dollar traded at 69.09 cents US on Wednesday morning, down from 69.39 cents US on Tuesday."
+        explanation: "Correct! Bill C-39 ('Build Canada Strong') cleared the Senate ahead of royal assent."
       }
     };
 
@@ -1136,7 +1005,6 @@
     let currentlySpeakingId = null;
     const userVotes = {};
 
-    // 1. Daily Reader Streak Badge (stored locally on device)
     function updateReaderStreak() {
       const today = new Date().toISOString().slice(0, 10);
       const lastDate = localStorage.getItem("vc_last_visit");
@@ -1157,7 +1025,6 @@
       }
     }
 
-    // 2. 60-Second Morning Commute Audio Reader (free built-in browser speech)
     function toggleListen(id, btn) {
       if (!("speechSynthesis" in window)) {
         alert("Audio reading isn't supported on this browser.");
@@ -1297,8 +1164,10 @@
       if (story.province && (story.province === activeProvince || story.province === "ALL")) return true;
       const r = (story.region || "").toUpperCase();
       if (activeProvince === "BC" && (r.includes("B.C.") || r.includes("SURREY") || r.includes("VANCOUVER") || r.includes("BURNABY") || r.includes("WHISTLER"))) return true;
-      if (activeProvince === "ON" && (r.includes("TORONTO") || r.includes("ONTARIO") || r.includes("OAKVILLE") || r.includes("KITCHENER") || r.includes("OTTAWA"))) return true;
       if (activeProvince === "AB" && (r.includes("CALGARY") || r.includes("ALBERTA") || r.includes("EDMONTON"))) return true;
+      if (activeProvince === "SK" && (r.includes("SASK") || r.includes("REGINA") || r.includes("SASKATOON") || r.includes("MOOSE JAW"))) return true;
+      if (activeProvince === "MB" && (r.includes("MANITOBA") || r.includes("WINNIPEG") || r.includes("BRANDON"))) return true;
+      if (activeProvince === "ON" && (r.includes("TORONTO") || r.includes("ONTARIO") || r.includes("OAKVILLE") || r.includes("KITCHENER") || r.includes("OTTAWA"))) return true;
       if (activeProvince === "QC" && (r.includes("QUEBEC") || r.includes("MONTREAL"))) return true;
       return false;
     }
@@ -1395,9 +1264,7 @@
       document.getElementById("quizFeedback").textContent = q.explanation;
     }
 
-    // 15x15 Canadian Crossword — 20 Intersecting Clues (10 Across, 10 Down)
     const CW_WORDS = [
-      // ACROSS (10)
       [1,  "A", 0,  0, "OTTAWA",  "Canada's capital city"],
       [4,  "A", 0,  7, "MAPLE",   "Tree featured on the Canadian flag"],
       [7,  "A", 2,  0, "SURREY",  "Fast-growing Metro Vancouver city"],
@@ -1409,7 +1276,6 @@
       [19, "A", 12, 6, "KK",      "Double initial abbreviation"],
       [20, "A", 4, 12, "AV",      "Street abbreviation often seen on signs"],
 
-      // DOWN (10)
       [2,  "D", 0,  1, "TORONTO", "Canada's largest city by population"],
       [3,  "D", 0,  3, "ANALAND", "Northern land wordplay"],
       [5,  "D", 0,  7, "MONTREAL","Quebec's largest city on the St. Lawrence"],
