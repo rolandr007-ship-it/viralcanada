@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ViralCanada.ca — What Canada Is Talking About Today</title>
-  <meta name="description" content="Independent Canadian & B.C. digital broadsheet: verified headlines, wallet impact breakdowns, reader pulse polls, and daily Canadian news quiz." />
+  <meta name="description" content="Independent Canadian & B.C. digital broadsheet: verified headlines, wallet impact breakdowns, reader pulse polls, daily Canadian news quiz, and mini crossword." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
@@ -378,7 +378,7 @@
       margin-bottom: 14px;
     }
 
-    /* Quiz Box */
+    /* Quiz & Puzzle Box */
     .quiz-box {
       background: var(--paper);
       border: 2px solid var(--ink);
@@ -407,6 +407,20 @@
     .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
     .quiz-feedback { margin-top: 14px; font-size: 16.5px; font-weight: 600; }
+
+    .clue-input {
+      width: 100%;
+      max-width: 260px;
+      padding: 10px 12px;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: 17px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      border: 1.5px solid var(--border);
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+    }
 
     /* Modal & Visual Viral Share Card */
     .modal-backdrop {
@@ -601,7 +615,43 @@
       <p class="quiz-feedback" id="quizFeedback"></p>
     </section>
 
-    <!-- Additional News Section Below the Quiz -->
+    <!-- Daily Mini Canadian Crossword -->
+    <section class="quiz-box" aria-labelledby="crosswordHeading">
+      <span class="story-kicker">Daily Broadsheet Puzzle</span>
+      <h2 id="crosswordHeading" style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;">Mini Canadian Crossword</h2>
+      <p style="font-size:16px;color:#4b4b4b;margin-bottom:16px;">Type each answer and tap <strong>Check Answers</strong>.</p>
+
+      <div id="crosswordList" style="display:grid;gap:14px;">
+        <div>
+          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">1. Canada's $1 coin (6 letters)</label>
+          <input type="text" class="clue-input" data-answer="LOONIE" maxlength="6" placeholder="------" />
+        </div>
+        <div>
+          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">2. Capital city of Canada (6 letters)</label>
+          <input type="text" class="clue-input" data-answer="OTTAWA" maxlength="6" placeholder="------" />
+        </div>
+        <div>
+          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">3. Leaf on the Canadian flag (5 letters)</label>
+          <input type="text" class="clue-input" data-answer="MAPLE" maxlength="5" placeholder="-----" />
+        </div>
+        <div>
+          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">4. Major B.C. city next to Vancouver (6 letters)</label>
+          <input type="text" class="clue-input" data-answer="SURREY" maxlength="6" placeholder="------" />
+        </div>
+        <div>
+          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">5. Classic Quebec fries, cheese &amp; gravy dish (7 letters)</label>
+          <input type="text" class="clue-input" data-answer="POUTINE" maxlength="7" placeholder="-------" />
+        </div>
+      </div>
+
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="action-btn primary" onclick="checkCrossword()">Check Answers</button>
+        <button class="action-btn" onclick="resetCrossword()">Reset</button>
+        <span id="crosswordScore" style="font-weight:700;font-size:16px;"></span>
+      </div>
+    </section>
+
+    <!-- Additional News Section Below the Quiz & Crossword -->
     <div id="bottomNewsWrapper">
       <div class="section-heading">
         <span>More National &amp; B.C. Briefs</span>
@@ -610,7 +660,7 @@
     </div>
   </main>
 
-  <!-- Universal Modal (Full Brief / Viral Share Card / AdSense Policy Pages) -->
+  <!-- Modal for Full Brief & Visual Viral Share Card -->
   <div class="modal-backdrop" id="storyModal" role="dialog" aria-modal="true">
     <div class="modal-card">
       <button class="modal-close" onclick="closeModal()">Close ✕</button>
@@ -618,13 +668,13 @@
     </div>
   </div>
 
-  <!-- AdSense-Compliant Footer -->
+  <!-- AdSense-Compliant Footer with Real Standalone Links -->
   <footer>
     <div class="footer-links">
-      <button class="footer-link" onclick="openPolicy('about')">About Us</button>
-      <button class="footer-link" onclick="openPolicy('privacy')">Privacy Policy</button>
-      <button class="footer-link" onclick="openPolicy('terms')">Terms of Use</button>
-      <button class="footer-link" onclick="openPolicy('contact')">Contact &amp; News Tips</button>
+      <a class="footer-link" href="about.html">About Us</a>
+      <a class="footer-link" href="privacy.html">Privacy Policy</a>
+      <a class="footer-link" href="terms.html">Terms of Use</a>
+      <a class="footer-link" href="contact.html">Contact &amp; News Tips</a>
     </div>
     <div>
       <strong>ViralCanada.ca</strong> — Independent Canadian Digital Broadsheet • Published from Surrey, British Columbia<br />
@@ -958,7 +1008,6 @@
       const heroStory = filtered.find(s => s.featured) || filtered[0];
       const remainingStories = filtered.filter(s => s.id !== (heroStory && heroStory.id));
 
-      // First 11 grid stories above the quiz; any extra stories appear below the quiz
       const topGridStories = remainingStories.slice(0, 11);
       const bottomGridStories = remainingStories.slice(11);
 
@@ -1024,6 +1073,34 @@
       document.getElementById("quizFeedback").textContent = q.explanation;
     }
 
+    function checkCrossword() {
+      const inputs = document.querySelectorAll("#crosswordList input");
+      let score = 0;
+      inputs.forEach(inp => {
+        const val = inp.value.trim().toUpperCase();
+        const ans = inp.dataset.answer;
+        if (val === ans) {
+          inp.style.borderColor = "#16a34a";
+          inp.style.background = "#dcfce7";
+          score++;
+        } else {
+          inp.style.borderColor = "#dc2626";
+          inp.style.background = "#fee2e2";
+        }
+      });
+      document.getElementById("crosswordScore").textContent =
+        score === inputs.length ? "Perfect 5/5! True Canadian!" : `${score} / ${inputs.length} correct — try again!`;
+    }
+
+    function resetCrossword() {
+      document.querySelectorAll("#crosswordList input").forEach(inp => {
+        inp.value = "";
+        inp.style.borderColor = "#d6cfc2";
+        inp.style.background = "#fffdf8";
+      });
+      document.getElementById("crosswordScore").textContent = "";
+    }
+
     function openStory(id) {
       const story = activeEdition.stories.find(s => s.id === id);
       if (!story) return;
@@ -1084,39 +1161,6 @@
         navigator.clipboard.writeText(shareText);
         alert("Share card text & link copied to clipboard!");
       }
-    }
-
-    function openPolicy(type) {
-      const policies = {
-        about: `
-          <div class="story-kicker">EDITORIAL MASTHEAD</div>
-          <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;margin:8px 0 12px;">About ViralCanada.ca</h2>
-          <p style="margin-bottom:12px;"><strong>ViralCanada.ca</strong> is an independent Canadian digital broadsheet published from Surrey, British Columbia. We curate verified national and B.C. stories without clickbait headlines, autoplay clutter, or endless ad traps.</p>
-          <p>Every dispatch highlights practical local and household impact alongside verified primary reporting.</p>
-        `,
-        privacy: `
-          <div class="story-kicker">PUBLISHER COMPLIANCE</div>
-          <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;margin:8px 0 12px;">Privacy Policy</h2>
-          <p style="margin-bottom:12px;">ViralCanada.ca respects reader privacy. We do not sell personal data or require account registration to read our daily dispatches.</p>
-          <p style="margin-bottom:12px;"><strong>Advertising &amp; Cookies (Google AdSense):</strong> Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to ViralCanada.ca and/or other sites on the Internet. Users may opt out of personalized advertising by visiting <a href="https://myadcenter.google.com" target="_blank" rel="noopener" style="text-decoration:underline;color:#b91c1c;">Google Ads Settings</a>.</p>
-          <p>For privacy inquiries, contact <strong>editor@viralcanada.ca</strong>.</p>
-        `,
-        terms: `
-          <div class="story-kicker">LEGAL</div>
-          <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;margin:8px 0 12px;">Terms of Use</h2>
-          <p style="margin-bottom:12px;">Content published on ViralCanada.ca is provided for general informational and news commentary purposes only and does not constitute financial, legal, or medical advice.</p>
-          <p>All trademarks and source attributions remain the property of their respective owners.</p>
-        `,
-        contact: `
-          <div class="story-kicker">NEWSROOM &amp; TIPS</div>
-          <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;margin:8px 0 12px;">Contact ViralCanada.ca</h2>
-          <p style="margin-bottom:12px;">Have a breaking B.C. or Canadian news tip, correction, or media inquiry?</p>
-          <p style="font-size:19px;"><strong>Email:</strong> editor@viralcanada.ca</p>
-          <p style="margin-top:8px;color:#4a4a4a;">Location: Surrey, British Columbia, Canada</p>
-        `
-      };
-      document.getElementById("modalBody").innerHTML = policies[type] || "";
-      document.getElementById("storyModal").classList.add("open");
     }
 
     function closeModal() {
