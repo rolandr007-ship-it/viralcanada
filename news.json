@@ -1,6 +1,6 @@
 {
   "dateLabel": "THURSDAY, DECEMBER 17, 2026",
-  "ticker": "U.S. ambassador signals Jan. 1 tariffs could be delayed if talks show progress • Porter pilots reach deal to avert strike • Bill C-39 becomes law • Surrey small-business robbery suspect faces 30 charges • 3 Winnipeg casinos closing",
+  "ticker": "U.S. ambassador signals Jan. 1 tariffs could be delayed if talks show progress • Porter pilots reach deal to avert strike • Bill C-39 becomes law • Surrey small-business robbery suspect faces 30 charges • BTC rebounds near $66.6K CAD • EU blacklists KuCoin",
   "stories": [
     {
       "id": 1,
@@ -162,7 +162,7 @@
       "impact": "A sobering milestone for Canadian conservationists and federal habitat-protection policy.",
       "detail": "Environment and wildlife trackers noted the declaration marks Canada's first officially confirmed bird extinction in more than a century.",
       "agreePct": 96
-    }
+    },
     {
       "id": 13,
       "category": "Business & Trade",
@@ -170,13 +170,28 @@
       "region": "Global / Crypto Markets",
       "readTime": "2 min read",
       "source": "Bitkub / Market Data",
-      "title": "Bitcoin Rebounds Above $46K US (~$66.4K CAD) as Short Liquidations Squeeze Bearish Traders",
-      "summary": "Bitcoin surged back above $46,000 US (~$66,430 CAD) on Thursday after bouncing nearly 9% from lows near $42,456 US, triggering a wave of short liquidations across derivatives markets.",
-      "impact": "Canadian crypto holders see BTC climb back around $66.4K CAD after a rough December pullback driven by U.S. rate hikes and market jitters.",
+      "title": "Bitcoin Rebounds Above $46K US (~$66.6K CAD) as Short Liquidations Squeeze Bearish Traders",
+      "summary": "Bitcoin surged back above $46,000 US (~$66,647 CAD) on Thursday after bouncing nearly 9% from lows near $42,456 US, triggering a wave of short liquidations across derivatives markets.",
+      "impact": "Canadian crypto holders see BTC climb back around $66.6K CAD after a rough December pullback driven by U.S. rate hikes and market jitters.",
       "rumor": "Some posts claimed the rebound guarantees an immediate return to all-time highs before year-end.",
       "fact": "The jump reflects a leveraged short squeeze after heavy December selling—volatility remains elevated heading into 2027.",
-      "detail": "Bitcoin staged a sharp rebound on December 17, 2026, climbing nearly 9% from an intraday low of $42,456 US back above $46,000 US (about $66,430 CAD) as short-sellers were forced to cover leveraged positions.\n\nThe relief rally comes after a turbulent stretch for digital assets in late November and early December, when rising interest rates and cybersecurity concerns pulled Bitcoin down sharply.\n\nFor Canadian traders, the rebound offers a welcome bounce on CAD pairs—though analysts caution that short-term squeezes often come with sharp two-way swings.",
+      "detail": "Bitcoin staged a sharp rebound on December 17, 2026, climbing nearly 9% from an intraday low of $42,456 US back above $46,000 US (about $66,647 CAD) as short-sellers were forced to cover leveraged positions.\n\nThe relief rally comes after a turbulent stretch for digital assets in late November and early December, when rising interest rates and cybersecurity concerns pulled Bitcoin down sharply.\n\nFor Canadian traders, the rebound offers a welcome bounce on CAD pairs—though analysts caution that short-term squeezes often come with sharp two-way swings.",
       "agreePct": 71
+    },
+    {
+      "id": 14,
+      "category": "Business & Trade",
+      "province": "ALL",
+      "region": "Global / Crypto Regulation",
+      "readTime": "2 min read",
+      "source": "Cointelegraph / Trending Topics",
+      "title": "EU Blacklists KuCoin Global and Two Canadian-Registered Crypto Firms in 22nd Russia Sanctions Package",
+      "summary": "The European Union formally banned transactions with KuCoin Global—along with Canadian-registered Cryptomus and Heleket—starting Friday, urging affected EU users to withdraw funds before January 7, 2027.",
+      "impact": "Non-EU users are unaffected, but the move highlights tightening global crypto sanctions enforcement and touches two Canada-registered platforms.",
+      "rumor": "Some posts claimed KuCoin froze all customer funds worldwide.",
+      "fact": "KuCoin stressed the measure is a transaction ban for EU users, not an asset freeze, and says it plans to challenge the decision in court.",
+      "detail": "The Council of the European Union adopted its 22nd sanctions package against Russia on December 17, 2026, imposing a transaction ban on KuCoin Global (Peken Global Limited) effective Friday.\n\nKuCoin rejected the allegations, noting that customer assets are not frozen and that non-EU users remain unaffected, while advising European customers to withdraw funds before January 7, 2027.\n\nThe sanctions list also swept in two Canada-registered crypto platforms—Cryptomus and Heleket—alongside Uzbekistan's Asterium and Kyrgyzstan's TokenSpot.",
+      "agreePct": 69
     }
   ],
   "quiz": {
