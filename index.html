@@ -450,6 +450,7 @@
       border-bottom: 1px solid var(--ink);
       padding: 10px 0;
       margin-bottom: 20px;
+      scroll-margin-top: 70px;
     }
 
     .stories-grid {
@@ -777,7 +778,7 @@
   <main class="container">
     <section id="heroContainer"></section>
 
-    <!-- Province Toggle + 30-Second Archive Search (Right above the news grid!) -->
+    <!-- Province Toggle + 30-Second Archive Search (Auto-scrolls to filtered news!) -->
     <div class="controls-bar">
       <div class="prov-strip" id="provinceNav" aria-label="Filter by Province">
         <span class="prov-label">My Region:</span>
@@ -795,8 +796,8 @@
       </div>
     </div>
 
-    <div class="section-heading">
-      <span id="gridHeading">Today's Curated Dispatches</span>
+    <div class="section-heading" id="gridHeading">
+      Today's Curated Dispatches
     </div>
 
     <section class="stories-grid" id="storiesGrid"></section>
@@ -839,7 +840,7 @@
       </div>
     </section>
 
-    <!-- Additional News Section Below the Quiz & Crossword -->
+    <!-- Additional News Section Below the Quiz & Crossword (Always populated!) -->
     <div id="bottomNewsWrapper">
       <div class="section-heading">
         <span>More National &amp; B.C. Briefs</span>
@@ -1248,7 +1249,8 @@
       if (filtered.length === 0) {
         heroEl.innerHTML = "";
         gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No stories matched your filter or search. Try selecting <strong>All Canada</strong> or clearing the search box.</div>`;
-        bottomWrapper.style.display = "none";
+        bottomWrapper.style.display = "block";
+        document.getElementById("bottomStoriesGrid").innerHTML = activeEdition.stories.slice(-4).map(renderCardHTML).join("");
         return;
       }
 
@@ -1285,12 +1287,11 @@
 
       gridEl.innerHTML = topGridStories.map(renderCardHTML).join("");
 
-      if (bottomGridStories.length > 0) {
-        bottomWrapper.style.display = "block";
-        document.getElementById("bottomStoriesGrid").innerHTML = bottomGridStories.map(renderCardHTML).join("");
-      } else {
-        bottomWrapper.style.display = "none";
-      }
+      const fillerPool = bottomGridStories.length > 0
+        ? bottomGridStories
+        : activeEdition.stories.filter(s => s.id !== heroStory.id).slice(-4);
+      bottomWrapper.style.display = "block";
+      document.getElementById("bottomStoriesGrid").innerHTML = fillerPool.map(renderCardHTML).join("");
 
       renderQuiz();
     }
@@ -1533,6 +1534,8 @@
       localStorage.setItem("vc_province", activeProvince);
       syncProvinceButtons();
       renderAll();
+      const target = document.getElementById("gridHeading");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     document.getElementById("archiveSearch").addEventListener("input", (e) => {
