@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ViralCanada.ca — What Canada Is Talking About Today</title>
-  <meta name="description" content="Independent Canadian & B.C. digital broadsheet: verified headlines, wallet impact breakdowns, reader pulse polls, daily Canadian news quiz, and 15x15 crossword." />
+  <meta name="description" content="Independent Canadian & B.C. digital broadsheet: verified headlines, wallet impact breakdowns, Fact vs. Hype checks, audio briefs, reader pulse polls, daily Canadian news quiz, and 15x15 crossword." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
@@ -90,6 +90,19 @@
       gap: 8px;
     }
 
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
     .brand-title {
       font-family: 'Playfair Display', 'Libre Baskerville', Georgia, serif;
       font-size: clamp(2.6rem, 6.5vw, 4.2rem);
@@ -153,6 +166,7 @@
       gap: 10px;
       overflow-x: auto;
       scrollbar-width: none;
+      align-items: center;
     }
 
     .nav-inner::-webkit-scrollbar { display: none; }
@@ -174,10 +188,79 @@
     .cat-btn:hover { border-color: var(--ink); }
     .cat-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
 
+    /* Province & Search Controls Strip */
+    .controls-bar {
+      max-width: 1140px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .prov-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .prov-label {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .prov-btn {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .prov-btn:hover { border-color: var(--ink); }
+    .prov-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 14px;
+      flex: 1 1 240px;
+      max-width: 320px;
+    }
+
+    .search-box:focus-within { border-color: var(--ink); }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+      padding: 2px 6px;
+    }
+
     /* Main Container */
     .container {
       max-width: 1140px;
-      margin: 26px auto 60px;
+      margin: 22px auto 60px;
       padding: 0 16px;
     }
 
@@ -226,7 +309,7 @@
       border-left: 4px solid var(--impact-border);
       border-radius: 4px;
       padding: 12px 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-size: 16px;
       color: #451a03;
     }
@@ -239,6 +322,29 @@
       letter-spacing: 0.07em;
       color: #b45309;
       margin-bottom: 2px;
+    }
+
+    /* Fact vs. Hype Box */
+    .fvh-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #15803d;
+      border-radius: 4px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 15.5px;
+      color: #14532d;
+    }
+
+    .fvh-box .fvh-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #166534;
+      margin-bottom: 4px;
+      display: block;
     }
 
     /* Reader Pulse Meter */
@@ -334,6 +440,8 @@
     .action-btn:hover { background: #ebe5d8; }
     .action-btn.primary { background: var(--ink); color: #fff; border-color: var(--ink); }
     .action-btn.card-btn { background: #fff5f5; color: var(--red); border-color: #fecaca; }
+    .action-btn.audio-btn { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+    .action-btn.audio-btn.speaking { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
 
     /* Newspaper Section Headings */
     .section-heading {
@@ -483,6 +591,17 @@
     .cw-clues li { cursor: pointer; padding: 2px 4px; border-radius: 3px; }
     .cw-clues li:hover { background: #f3ede0; }
 
+    /* Empty search state */
+    .empty-state {
+      background: var(--paper);
+      border: 1px dashed var(--border);
+      border-radius: 5px;
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
     /* Modal & Visual Viral Share Card */
     .modal-backdrop {
       position: fixed;
@@ -620,7 +739,7 @@
   <header class="masthead">
     <div class="edition-meta">
       <span id="editionDate">WEDNESDAY, DECEMBER 16, 2026</span>
-      <span>SURREY • VANCOUVER • OTTAWA • TORONTO</span>
+      <span class="streak-badge" id="streakBadge">🔥 1-Day Reader Streak</span>
       <span id="feedStatus">EDITION #2026-12-16 • VERIFIED DISPATCH</span>
     </div>
     <h1 class="brand-title">Viral<span>Canada</span>.ca</h1>
@@ -656,6 +775,22 @@
       <button class="cat-btn" data-cat="Sports & Culture">Sports &amp; Culture</button>
     </div>
   </nav>
+
+  <!-- Province Toggle + 30-Second Archive Search -->
+  <div class="controls-bar">
+    <div class="prov-strip" id="provinceNav" aria-label="Filter by Province">
+      <span class="prov-label">My Region:</span>
+      <button class="prov-btn active" data-prov="ALL">All Canada</button>
+      <button class="prov-btn" data-prov="BC">B.C.</button>
+      <button class="prov-btn" data-prov="ON">Ontario</button>
+      <button class="prov-btn" data-prov="AB">Alberta</button>
+      <button class="prov-btn" data-prov="QC">Quebec</button>
+    </div>
+    <div class="search-box">
+      <span aria-hidden="true">🔍</span>
+      <input type="search" id="archiveSearch" placeholder="Search briefs (e.g. Surrey, loonie, tax)..." aria-label="Search briefs" />
+    </div>
+  </div>
 
   <!-- Main Broadsheet -->
   <main class="container">
@@ -745,18 +880,22 @@
           id: 1,
           featured: true,
           category: "National & Politics",
+          province: "ALL",
           region: "Parliament Hill, Ottawa",
           readTime: "3 min read",
           source: "The Canadian Press / CityNews",
           title: "Senate Passes Prime Minister Carney's Major Projects Bill C-39 by 58-21 Vote",
           summary: "The Senate passed the federal government's signature major projects legislation (Bill C-39) without amendments on Wednesday morning, clearing the path for royal assent before year-end.",
           impact: "Speeds up federal permitting timelines for ports, transit corridors, and major resource projects across B.C. and Canada.",
+          rumor: "Online posts claimed Bill C-39 bypasses all provincial laws.",
+          fact: "It streamlines overlapping federal reviews only—provincial rules and consultations still apply.",
           detail: "Senators voted 58 to 21 with four abstentions on December 16 to pass Bill C-39 unamended, advancing Prime Minister Mark Carney's flagship infrastructure streamlining legislation toward royal assent before the end of 2026.\n\nThe bill is designed to cut years of overlapping federal review delays on projects deemed to be of major national economic importance—such as port expansions, rail and transit links, grid upgrades, and resource corridors.\n\nDuring Senate debate, lawmakers weighed the push for faster capital investment against concerns over environmental oversight and meaningful consultation with Indigenous communities and provincial governments.\n\nWith no amendments sent back to the House of Commons, the legislation moves to its final formal steps. For regions like Metro Vancouver and the Fraser Valley, faster federal project coordination could influence future trade and infrastructure timelines.",
           agreePct: 72
         },
         {
           id: 2,
           category: "B.C. & Local",
+          province: "BC",
           region: "Surrey, B.C.",
           readTime: "3 min read",
           source: "The Canadian Press / CityNews Vancouver",
@@ -769,18 +908,22 @@
         {
           id: 3,
           category: "Business & Trade",
+          province: "ON",
           region: "Toronto / Markets",
           readTime: "3 min read",
           source: "The Canadian Press / BNN Bloomberg",
           title: "Canadian Dollar Slips to 69.09 Cents US as S&P/TSX Drops More Than 160 Points",
           summary: "Canada's main stock index fell 166.33 points to 34,054.57 in Wednesday morning trading on energy and base-metal losses, while the loonie dipped to 69.09 cents US.",
           impact: "A 69.09-cent loonie makes U.S. cross-border shopping, travel, and imported groceries noticeably pricier for Canadian households.",
+          rumor: "Some viral posts warned of an immediate currency collapse below 60 cents.",
+          fact: "The loonie edged down 0.30¢ from Tuesday's 69.39¢ close amid routine resource-sector trading.",
           detail: "Canadian financial markets saw broad pressure on Wednesday morning, with the S&P/TSX composite index sliding 166.33 points to 34,054.57 as weakness in mining and resource shares weighed on Bay Street.\n\nAt the same time, the Canadian dollar slipped to 69.09 cents US compared with 69.39 cents US at Tuesday's close, keeping pressure on cross-border purchasing power.\n\nCommodity moves were mixed: January crude oil rose US$1.58 to US$77.66 per barrel, while February gold pulled back US$95.80 to US$3,642.30 an ounce.\n\nFor everyday Canadians, a sub-70-cent loonie means U.S. online orders, airline tickets, hotel stays, and imported produce cost more in Canadian dollars, even as domestic exporters see a currency cushion.",
           agreePct: 81
         },
         {
           id: 4,
           category: "National & Politics",
+          province: "QC",
           region: "Ottawa / National",
           readTime: "3 min read",
           source: "IRCC / CIC News",
@@ -793,6 +936,7 @@
         {
           id: 5,
           category: "Business & Trade",
+          province: "ON",
           region: "Ottawa / Singapore",
           readTime: "2 min read",
           source: "The Canadian Press / Global News",
@@ -805,6 +949,7 @@
         {
           id: 6,
           category: "B.C. & Local",
+          province: "BC",
           region: "Mackenzie, B.C.",
           readTime: "2 min read",
           source: "The Canadian Press / CityNews",
@@ -817,6 +962,7 @@
         {
           id: 7,
           category: "B.C. & Local",
+          province: "BC",
           region: "Vancouver & Coquitlam, B.C.",
           readTime: "2 min read",
           source: "Vancouver Police Department / CityNews",
@@ -829,6 +975,7 @@
         {
           id: 8,
           category: "Sports & Culture",
+          province: "AB",
           region: "Calgary / World Juniors",
           readTime: "2 min read",
           source: "CBC Sports / The Canadian Press",
@@ -841,6 +988,7 @@
         {
           id: 9,
           category: "National & Politics",
+          province: "ALL",
           region: "Ottawa / National",
           readTime: "2 min read",
           source: "CTV News / Global News",
@@ -853,6 +1001,7 @@
         {
           id: 10,
           category: "Business & Trade",
+          province: "ON",
           region: "Toronto / Aviation",
           readTime: "2 min read",
           source: "Global News / CP",
@@ -865,6 +1014,7 @@
         {
           id: 11,
           category: "National & Politics",
+          province: "ON",
           region: "Kitchener-Guelph / National",
           readTime: "2 min read",
           source: "CTV News",
@@ -877,6 +1027,7 @@
         {
           id: 12,
           category: "Business & Trade",
+          province: "ON",
           region: "Oakville / GTA, Ontario",
           readTime: "2 min read",
           source: "CTV News",
@@ -889,6 +1040,7 @@
         {
           id: 13,
           category: "B.C. & Local",
+          province: "BC",
           region: "Surrey, B.C.",
           readTime: "2 min read",
           source: "B.C. Supreme Court",
@@ -901,6 +1053,7 @@
         {
           id: 14,
           category: "Sports & Culture",
+          province: "ALL",
           region: "Santa Catarina, Italy / Canada",
           readTime: "2 min read",
           source: "Canadian Paralympic Committee",
@@ -913,6 +1066,7 @@
         {
           id: 15,
           category: "B.C. & Local",
+          province: "BC",
           region: "Squamish & Whistler, B.C.",
           readTime: "2 min read",
           source: "Environment Canada / DriveBC",
@@ -925,6 +1079,7 @@
         {
           id: 16,
           category: "B.C. & Local",
+          province: "BC",
           region: "Burnaby, B.C.",
           readTime: "2 min read",
           source: "PacifiCan / Government of Canada",
@@ -937,6 +1092,7 @@
         {
           id: 17,
           category: "National & Politics",
+          province: "ALL",
           region: "Ottawa / National",
           readTime: "2 min read",
           source: "Bank of Canada / Statistics Canada",
@@ -949,6 +1105,7 @@
         {
           id: 18,
           category: "Sports & Culture",
+          province: "BC",
           region: "Vancouver / World Juniors",
           readTime: "2 min read",
           source: "CityNews Vancouver / Hockey Canada",
@@ -974,7 +1131,72 @@
 
     let activeEdition = DEFAULT_EDITION;
     let activeCategory = "ALL";
+    let activeProvince = localStorage.getItem("vc_province") || "ALL";
+    let searchQuery = "";
+    let currentlySpeakingId = null;
     const userVotes = {};
+
+    // 1. Daily Reader Streak Badge (stored locally on device)
+    function updateReaderStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      const lastDate = localStorage.getItem("vc_last_visit");
+      let streak = parseInt(localStorage.getItem("vc_streak") || "1", 10);
+
+      if (lastDate !== today) {
+        if (lastDate) {
+          const prev = new Date(lastDate);
+          const diffDays = Math.round((new Date(today) - prev) / (1000 * 60 * 60 * 24));
+          streak = diffDays === 1 ? streak + 1 : 1;
+        }
+        localStorage.setItem("vc_last_visit", today);
+        localStorage.setItem("vc_streak", String(streak));
+      }
+      const badge = document.getElementById("streakBadge");
+      if (badge) {
+        badge.textContent = `🔥 ${streak}-Day Reader Streak`;
+      }
+    }
+
+    // 2. 60-Second Morning Commute Audio Reader (free built-in browser speech)
+    function toggleListen(id, btn) {
+      if (!("speechSynthesis" in window)) {
+        alert("Audio reading isn't supported on this browser.");
+        return;
+      }
+      if (currentlySpeakingId === id) {
+        window.speechSynthesis.cancel();
+        currentlySpeakingId = null;
+        document.querySelectorAll(".audio-btn").forEach(b => {
+          b.classList.remove("speaking");
+          b.textContent = "🔊 Listen";
+        });
+        return;
+      }
+
+      const story = activeEdition.stories.find(s => s.id === id);
+      if (!story) return;
+
+      window.speechSynthesis.cancel();
+      document.querySelectorAll(".audio-btn").forEach(b => {
+        b.classList.remove("speaking");
+        b.textContent = "🔊 Listen";
+      });
+
+      const speechText = `${story.title}. ${story.summary}. Wallet and local impact: ${getImpactText(story)}`;
+      const utter = new SpeechSynthesisUtterance(speechText);
+      utter.lang = "en-CA";
+      utter.rate = 0.98;
+      utter.onend = () => {
+        currentlySpeakingId = null;
+        btn.classList.remove("speaking");
+        btn.textContent = "🔊 Listen";
+      };
+
+      currentlySpeakingId = id;
+      btn.classList.add("speaking");
+      btn.textContent = "⏹ Stop";
+      window.speechSynthesis.speak(utter);
+    }
 
     async function loadEdition() {
       try {
@@ -989,11 +1211,29 @@
       } catch (e) {
         // Uses built-in edition smoothly if news.json is absent
       }
+      syncProvinceButtons();
       renderAll();
+    }
+
+    function syncProvinceButtons() {
+      document.querySelectorAll(".prov-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.prov === activeProvince);
+      });
     }
 
     function getImpactText(story) {
       return story.impact || `Key takeaway for ${story.region}: ${story.summary}`;
+    }
+
+    function renderFactVsHypeHTML(story) {
+      if (!story.rumor || !story.fact) return "";
+      return `
+        <div class="fvh-box">
+          <span class="fvh-label">✓ Fact vs. Hype</span>
+          <div><strong>Rumor:</strong> ${story.rumor}</div>
+          <div><strong>Fact:</strong> ${story.fact}</div>
+        </div>
+      `;
     }
 
     function getAgreePct(story) {
@@ -1037,11 +1277,13 @@
               <strong>💰 Wallet &amp; Local Impact</strong>
               ${getImpactText(story)}
             </div>
+            ${renderFactVsHypeHTML(story)}
             ${renderPulseHTML(story)}
           </div>
           <div class="story-footer">
             <span>${story.source}</span>
             <div class="btn-group">
+              <button class="action-btn audio-btn" onclick="toggleListen(${story.id}, this)">🔊 Listen</button>
               <button class="action-btn primary" onclick="openStory(${story.id})">Read</button>
               <button class="action-btn card-btn" onclick="openShareCard(${story.id})">🪪 Card</button>
             </div>
@@ -1050,52 +1292,78 @@
       `;
     }
 
+    function matchesProvince(story) {
+      if (activeProvince === "ALL") return true;
+      if (story.province && (story.province === activeProvince || story.province === "ALL")) return true;
+      const r = (story.region || "").toUpperCase();
+      if (activeProvince === "BC" && (r.includes("B.C.") || r.includes("SURREY") || r.includes("VANCOUVER") || r.includes("BURNABY") || r.includes("WHISTLER"))) return true;
+      if (activeProvince === "ON" && (r.includes("TORONTO") || r.includes("ONTARIO") || r.includes("OAKVILLE") || r.includes("KITCHENER") || r.includes("OTTAWA"))) return true;
+      if (activeProvince === "AB" && (r.includes("CALGARY") || r.includes("ALBERTA") || r.includes("EDMONTON"))) return true;
+      if (activeProvince === "QC" && (r.includes("QUEBEC") || r.includes("MONTREAL"))) return true;
+      return false;
+    }
+
     function renderAll() {
       document.getElementById("editionDate").textContent = activeEdition.dateLabel;
       document.getElementById("tickerText").textContent = activeEdition.ticker;
       document.getElementById("storyCount").textContent = activeEdition.stories.length + " Verified";
 
-      const filtered = activeCategory === "ALL"
-        ? activeEdition.stories
-        : activeEdition.stories.filter(s => s.category === activeCategory);
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = activeEdition.stories.filter(s => {
+        const catOk = activeCategory === "ALL" || s.category === activeCategory;
+        const provOk = matchesProvince(s);
+        const searchOk = !q ||
+          s.title.toLowerCase().includes(q) ||
+          s.summary.toLowerCase().includes(q) ||
+          (s.region || "").toLowerCase().includes(q) ||
+          (s.source || "").toLowerCase().includes(q);
+        return catOk && provOk && searchOk;
+      });
+
+      const heroEl = document.getElementById("heroContainer");
+      const gridEl = document.getElementById("storiesGrid");
+      const bottomWrapper = document.getElementById("bottomNewsWrapper");
+
+      if (filtered.length === 0) {
+        heroEl.innerHTML = "";
+        gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No stories matched your filter or search. Try selecting <strong>All Canada</strong> or clearing the search box.</div>`;
+        bottomWrapper.style.display = "none";
+        return;
+      }
 
       const heroStory = filtered.find(s => s.featured) || filtered[0];
-      const remainingStories = filtered.filter(s => s.id !== (heroStory && heroStory.id));
-
+      const remainingStories = filtered.filter(s => s.id !== heroStory.id);
       const topGridStories = remainingStories.slice(0, 11);
       const bottomGridStories = remainingStories.slice(11);
 
-      const heroEl = document.getElementById("heroContainer");
-      if (heroStory) {
-        heroEl.innerHTML = `
-          <article class="hero-card">
-            <div class="story-kicker">LEAD DISPATCH • ${heroStory.category} • ${heroStory.region}</div>
-            <h2 class="hero-headline">${heroStory.title}</h2>
-            <p class="hero-summary">${heroStory.summary}</p>
-            <div class="impact-box">
-              <strong>💰 Wallet &amp; Local Impact</strong>
-              ${getImpactText(heroStory)}
+      heroEl.innerHTML = `
+        <article class="hero-card">
+          <div class="story-kicker">LEAD DISPATCH • ${heroStory.category} • ${heroStory.region}</div>
+          <h2 class="hero-headline">${heroStory.title}</h2>
+          <p class="hero-summary">${heroStory.summary}</p>
+          <div class="impact-box">
+            <strong>💰 Wallet &amp; Local Impact</strong>
+            ${getImpactText(heroStory)}
+          </div>
+          ${renderFactVsHypeHTML(heroStory)}
+          ${renderPulseHTML(heroStory)}
+          <div class="story-footer">
+            <span>Source: <strong>${heroStory.source}</strong> • ${heroStory.readTime}</span>
+            <div class="btn-group">
+              <button class="action-btn audio-btn" onclick="toggleListen(${heroStory.id}, this)">🔊 Listen</button>
+              <button class="action-btn primary" onclick="openStory(${heroStory.id})">Read Brief</button>
+              <button class="action-btn card-btn" onclick="openShareCard(${heroStory.id})">🪪 Share Card</button>
             </div>
-            ${renderPulseHTML(heroStory)}
-            <div class="story-footer">
-              <span>Source: <strong>${heroStory.source}</strong> • ${heroStory.readTime}</span>
-              <div class="btn-group">
-                <button class="action-btn primary" onclick="openStory(${heroStory.id})">Read Brief</button>
-                <button class="action-btn card-btn" onclick="openShareCard(${heroStory.id})">🪪 Share Card</button>
-              </div>
-            </div>
-          </article>
-        `;
-      } else {
-        heroEl.innerHTML = "";
-      }
+          </div>
+        </article>
+      `;
 
-      document.getElementById("gridHeading").textContent =
-        activeCategory === "ALL" ? "Today's Curated Dispatches" : activeCategory + " Dispatches";
+      document.getElementById("gridHeading").textContent = q
+        ? `Search Results for "${searchQuery}" (${filtered.length})`
+        : (activeCategory === "ALL" ? "Today's Curated Dispatches" : activeCategory + " Dispatches");
 
-      document.getElementById("storiesGrid").innerHTML = topGridStories.map(renderCardHTML).join("");
+      gridEl.innerHTML = topGridStories.map(renderCardHTML).join("");
 
-      const bottomWrapper = document.getElementById("bottomNewsWrapper");
       if (bottomGridStories.length > 0) {
         bottomWrapper.style.display = "block";
         document.getElementById("bottomStoriesGrid").innerHTML = bottomGridStories.map(renderCardHTML).join("");
@@ -1274,10 +1542,14 @@
           <strong>💰 Wallet &amp; Local Impact</strong>
           ${getImpactText(story)}
         </div>
+        ${renderFactVsHypeHTML(story)}
         ${detailParagraphs}
         <div class="story-footer">
           <span>Verified Source: <strong>${story.source}</strong></span>
-          <button class="action-btn card-btn" onclick="openShareCard(${story.id})">🪪 Generate Share Card</button>
+          <div class="btn-group">
+            <button class="action-btn audio-btn" onclick="toggleListen(${story.id}, this)">🔊 Listen</button>
+            <button class="action-btn card-btn" onclick="openShareCard(${story.id})">🪪 Generate Share Card</button>
+          </div>
         </div>
       `;
       document.getElementById("storyModal").classList.add("open");
@@ -1337,10 +1609,24 @@
       renderAll();
     });
 
+    document.getElementById("provinceNav").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("prov-btn")) return;
+      activeProvince = e.target.dataset.prov;
+      localStorage.setItem("vc_province", activeProvince);
+      syncProvinceButtons();
+      renderAll();
+    });
+
+    document.getElementById("archiveSearch").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderAll();
+    });
+
     document.getElementById("storyModal").addEventListener("click", (e) => {
       if (e.target.id === "storyModal") closeModal();
     });
 
+    updateReaderStreak();
     buildCrossword();
     loadEdition();
   </script>
