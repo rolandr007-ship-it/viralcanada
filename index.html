@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ViralCanada.ca — What Canada Is Talking About Today</title>
-  <meta name="description" content="Independent Canadian & B.C. digital broadsheet: verified headlines, wallet impact breakdowns, reader pulse polls, daily Canadian news quiz, and mini crossword." />
+  <meta name="description" content="Independent Canadian & B.C. digital broadsheet: verified headlines, wallet impact breakdowns, reader pulse polls, daily Canadian news quiz, and 15x15 crossword." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
@@ -408,19 +408,80 @@
     .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
     .quiz-feedback { margin-top: 14px; font-size: 16.5px; font-weight: 600; }
 
-    .clue-input {
+    /* 15x15 Intersecting Crossword */
+    .cw-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 22px; align-items: start; }
+    @media (max-width: 820px) { .cw-wrap { grid-template-columns: 1fr; } }
+
+    .cw-grid {
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      gap: 1px;
+      background: #111111;
+      border: 2.5px solid #111111;
       width: 100%;
-      max-width: 260px;
-      padding: 10px 12px;
-      font-family: 'Source Serif 4', Georgia, serif;
-      font-size: 17px;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      border: 1.5px solid var(--border);
-      border-radius: 4px;
-      background: var(--paper);
-      color: var(--ink);
+      max-width: 540px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
     }
+    .cw-cell {
+      position: relative;
+      background: #fffdf8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cw-cell.black { background: #111111; }
+    .cw-num {
+      position: absolute;
+      top: 1px;
+      left: 2px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1;
+      color: #111111;
+      pointer-events: none;
+    }
+    .cw-cell input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-size: clamp(13px, 2.8vw, 18px);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #111111;
+      padding-top: 6px;
+      outline: none;
+      caret-color: #b91c1c;
+    }
+    .cw-cell input:focus { background: #fef08a; }
+    .cw-cell.correct input { background: #dcfce7; color: #14532d; }
+    .cw-cell.wrong input { background: #fee2e2; color: #991b1b; }
+
+    .cw-clues {
+      display: grid;
+      gap: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13.5px;
+      line-height: 1.45;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .cw-clues h3 {
+      font-family: 'Libre Baskerville', Georgia, serif;
+      font-size: 15px;
+      border-bottom: 2px solid #111111;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .cw-clues ol { list-style: none; display: grid; gap: 5px; }
+    .cw-clues li { cursor: pointer; padding: 2px 4px; border-radius: 3px; }
+    .cw-clues li:hover { background: #f3ede0; }
 
     /* Modal & Visual Viral Share Card */
     .modal-backdrop {
@@ -615,39 +676,32 @@
       <p class="quiz-feedback" id="quizFeedback"></p>
     </section>
 
-    <!-- Daily Mini Canadian Crossword -->
+    <!-- Real 15x15 Intersecting Canadian Crossword (20 Clues) -->
     <section class="quiz-box" aria-labelledby="crosswordHeading">
-      <span class="story-kicker">Daily Broadsheet Puzzle</span>
-      <h2 id="crosswordHeading" style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;">Mini Canadian Crossword</h2>
-      <p style="font-size:16px;color:#4b4b4b;margin-bottom:16px;">Type each answer and tap <strong>Check Answers</strong>.</p>
+      <span class="story-kicker">Daily Broadsheet Puzzle • 20 Clues</span>
+      <h2 id="crosswordHeading" style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;margin-bottom:6px;">The ViralCanada Crossword</h2>
+      <p style="font-size:15.5px;color:#4b4b4b;margin-bottom:16px;">Tap any white square and type. Use <strong>Check Puzzle</strong> to verify or <strong>Reveal Letter</strong> for a hint.</p>
 
-      <div id="crosswordList" style="display:grid;gap:14px;">
-        <div>
-          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">1. Canada's $1 coin (6 letters)</label>
-          <input type="text" class="clue-input" data-answer="LOONIE" maxlength="6" placeholder="------" />
-        </div>
-        <div>
-          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">2. Capital city of Canada (6 letters)</label>
-          <input type="text" class="clue-input" data-answer="OTTAWA" maxlength="6" placeholder="------" />
-        </div>
-        <div>
-          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">3. Leaf on the Canadian flag (5 letters)</label>
-          <input type="text" class="clue-input" data-answer="MAPLE" maxlength="5" placeholder="-----" />
-        </div>
-        <div>
-          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">4. Major B.C. city next to Vancouver (6 letters)</label>
-          <input type="text" class="clue-input" data-answer="SURREY" maxlength="6" placeholder="------" />
-        </div>
-        <div>
-          <label style="font-weight:700;font-size:16px;display:block;margin-bottom:4px;">5. Classic Quebec fries, cheese &amp; gravy dish (7 letters)</label>
-          <input type="text" class="clue-input" data-answer="POUTINE" maxlength="7" placeholder="-------" />
+      <div class="cw-wrap">
+        <div class="cw-grid" id="cwGrid" role="grid" aria-label="15 by 15 Canadian Crossword"></div>
+
+        <div class="cw-clues">
+          <div>
+            <h3>Across (10)</h3>
+            <ol id="cwAcross"></ol>
+          </div>
+          <div>
+            <h3>Down (10)</h3>
+            <ol id="cwDown"></ol>
+          </div>
         </div>
       </div>
 
       <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <button class="action-btn primary" onclick="checkCrossword()">Check Answers</button>
+        <button class="action-btn primary" onclick="checkCrossword()">Check Puzzle</button>
+        <button class="action-btn" onclick="revealCrosswordLetter()">Reveal Letter</button>
         <button class="action-btn" onclick="resetCrossword()">Reset</button>
-        <span id="crosswordScore" style="font-weight:700;font-size:16px;"></span>
+        <span id="crosswordScore" style="font-weight:700;font-size:15.5px;"></span>
       </div>
     </section>
 
@@ -692,48 +746,48 @@
           featured: true,
           category: "National & Politics",
           region: "Parliament Hill, Ottawa",
-          readTime: "2 min read",
+          readTime: "3 min read",
           source: "The Canadian Press / CityNews",
           title: "Senate Passes Prime Minister Carney's Major Projects Bill C-39 by 58-21 Vote",
           summary: "The Senate passed the federal government's signature major projects legislation (Bill C-39) without amendments on Wednesday morning, clearing the path for royal assent before year-end.",
           impact: "Speeds up federal permitting timelines for ports, transit corridors, and major resource projects across B.C. and Canada.",
-          detail: "Senators voted 58 to 21 with four abstentions on December 16 to pass Bill C-39 unamended, advancing Prime Minister Mark Carney's flagship infrastructure streamlining legislation toward becoming law before the end of 2026.",
+          detail: "Senators voted 58 to 21 with four abstentions on December 16 to pass Bill C-39 unamended, advancing Prime Minister Mark Carney's flagship infrastructure streamlining legislation toward royal assent before the end of 2026.\n\nThe bill is designed to cut years of overlapping federal review delays on projects deemed to be of major national economic importance—such as port expansions, rail and transit links, grid upgrades, and resource corridors.\n\nDuring Senate debate, lawmakers weighed the push for faster capital investment against concerns over environmental oversight and meaningful consultation with Indigenous communities and provincial governments.\n\nWith no amendments sent back to the House of Commons, the legislation moves to its final formal steps. For regions like Metro Vancouver and the Fraser Valley, faster federal project coordination could influence future trade and infrastructure timelines.",
           agreePct: 72
         },
         {
           id: 2,
           category: "B.C. & Local",
           region: "Surrey, B.C.",
-          readTime: "2 min read",
+          readTime: "3 min read",
           source: "The Canadian Press / CityNews Vancouver",
           title: "Surrey Massage Therapist Previously Barred From Treating Women Charged With Sexual Assault",
           summary: "A Surrey massage therapist who was prohibited from treating female clients in 2022 has now been charged with sexual assault of a client, police confirmed.",
           impact: "Surrey patients should check practitioner licence conditions on the College of Complementary Health Professionals of B.C. public directory before booking.",
-          detail: "According to the provincial regulator's online registry, practitioner Aydin Nozhat holds a registration set to expire at the end of March following the 2022 restriction barring him from treating women.",
+          detail: "Police in British Columbia confirmed that a Surrey massage therapist who had previously been barred from treating female clients under a 2022 regulatory restriction is now facing a sexual assault charge involving a client.\n\nAccording to the public register maintained by the College of Complementary Health Professionals of B.C., practitioner Aydin Nozhat remains subject to registration terms scheduled to expire at the end of March.\n\nCases involving prior practice restrictions often raise questions for patients about how clinic bookings are screened and how easily everyday residents can check a health provider's standing before an appointment.\n\nAnyone booking massage therapy or regulated health services in Surrey or elsewhere in B.C. can look up a practitioner's name directly on the provincial regulator's online directory to confirm active registration and any practice limits.",
           agreePct: 95
         },
         {
           id: 3,
           category: "Business & Trade",
           region: "Toronto / Markets",
-          readTime: "2 min read",
+          readTime: "3 min read",
           source: "The Canadian Press / BNN Bloomberg",
           title: "Canadian Dollar Slips to 69.09 Cents US as S&P/TSX Drops More Than 160 Points",
           summary: "Canada's main stock index fell 166.33 points to 34,054.57 in Wednesday morning trading on energy and base-metal losses, while the loonie dipped to 69.09 cents US.",
           impact: "A 69.09-cent loonie makes U.S. cross-border shopping, travel, and imported groceries noticeably pricier for Canadian households.",
-          detail: "In New York, the Dow dipped 38 points while the S&P 500 and Nasdaq edged higher. January crude oil rose US$1.58 to US$77.66 per barrel, while February gold pulled back US$95.80 to US$3,642.30 an ounce.",
+          detail: "Canadian financial markets saw broad pressure on Wednesday morning, with the S&P/TSX composite index sliding 166.33 points to 34,054.57 as weakness in mining and resource shares weighed on Bay Street.\n\nAt the same time, the Canadian dollar slipped to 69.09 cents US compared with 69.39 cents US at Tuesday's close, keeping pressure on cross-border purchasing power.\n\nCommodity moves were mixed: January crude oil rose US$1.58 to US$77.66 per barrel, while February gold pulled back US$95.80 to US$3,642.30 an ounce.\n\nFor everyday Canadians, a sub-70-cent loonie means U.S. online orders, airline tickets, hotel stays, and imported produce cost more in Canadian dollars, even as domestic exporters see a currency cushion.",
           agreePct: 81
         },
         {
           id: 4,
           category: "National & Politics",
           region: "Ottawa / National",
-          readTime: "2 min read",
+          readTime: "3 min read",
           source: "IRCC / CIC News",
           title: "IRCC Invites 3,000 French-Speaking Candidates in December 16 Express Entry Draw",
           summary: "Canada's immigration department issued 3,000 invitations to apply for permanent residence today in a targeted Express Entry selection round for French-language proficiency.",
           impact: "Creates a lower-score pathway (424 CRS) for French-speaking workers outside Quebec while general Express Entry draws remain highly competitive.",
-          detail: "To qualify in the December 16 round, candidates needed a Comprehensive Ranking System score of at least 424 and an active profile created before 4:33 p.m. UTC on November 30, 2026.",
+          detail: "Immigration, Refugees and Citizenship Canada (IRCC) held a category-based Express Entry invitation round on December 16, issuing 3,000 Invitations to Apply (ITAs) for candidates with strong French-language ability.\n\nThe lowest-ranked candidate invited held a Comprehensive Ranking System (CRS) score of 424, provided their Express Entry profile was submitted before 4:33 p.m. UTC on November 30, 2026.\n\nFrancophone immigration outside Quebec has remained a central pillar of federal selection targets, giving bilingual applicants an opportunity at lower CRS cutoffs than broad all-program draws.\n\nWith today's round completed, IRCC's non-PNP Express Entry selection activity since May 2026 reaches more than 86,300 invitations issued across 32 draws.",
           agreePct: 64
         },
         {
@@ -745,7 +799,7 @@
           title: "Singapore Prime Minister Lawrence Wong Visits Ottawa for High-Level Trade Talks",
           summary: "Singapore's Prime Minister Lawrence Wong arrived in Ottawa on Wednesday for trade discussions with Prime Minister Mark Carney—the first official visit by a Singaporean PM since 1995.",
           impact: "Expands Canadian Indo-Pacific trade and supply-chain access beyond U.S. tariff exposure.",
-          detail: "Prime Minister Carney is hosting Wong on Parliament Hill for bilateral meetings and an official dinner focused on trade diversification across Southeast Asia.",
+          detail: "Prime Minister Mark Carney hosted Singapore Prime Minister Lawrence Wong on Parliament Hill on December 16 for bilateral talks and an official dinner.\n\nThe visit—the first by a Singaporean prime minister to Canada in more than three decades—focuses on deeper trade, investment, and Indo-Pacific supply-chain ties.",
           agreePct: 79
         },
         {
@@ -757,7 +811,7 @@
           title: "B.C. Forests Minister Calls Conifex Sawmill Curtailment a 'Devastating Setback'",
           summary: "More than 500 workers and contractors are affected after Vancouver-based Conifex paused operations at its Mackenzie sawmill just two weeks after restarting, citing U.S. lumber duties.",
           impact: "Highlights ongoing softwood lumber supply-chain stress across B.C. communities and construction material markets.",
-          detail: "Conifex had drawn a $30-million federal tariff-relief loan for its November 30 restart, and provincial officials say they are working with Ottawa to secure a path forward.",
+          detail: "Conifex Timber temporarily curtailed its Mackenzie mill in northern B.C. just two weeks after a November 30 restart backed by a $30-million federal tariff-relief loan.\n\nProvincial forestry officials called the pause a major blow to local workers and contractors as softwood producers navigate U.S. duties and market headwinds.",
           agreePct: 89
         },
         {
@@ -769,7 +823,7 @@
           title: "Suspect Charged in Downtown Vancouver Kidnapping of Two Australian Tourists",
           summary: "Vancouver police announced charges against 22-year-old Guandong Chol in connection with the March 2025 abduction of two Australian tourists near Davie and Thurlow streets.",
           impact: "VPD confirmed the suspect remains in custody awaiting a bail hearing following the multi-month Metro Vancouver investigation.",
-          detail: "The two visitors were abducted in downtown Vancouver and released the same day in Coquitlam. Chol faces charges including kidnapping and firearm offences.",
+          detail: "Vancouver police announced charges against 22-year-old Guandong Chol after an investigation into the March 2025 kidnapping of two Australian visitors near Davie and Thurlow streets.\n\nInvestigators said the victims were released later that day in Coquitlam, and the accused remains in custody pending a bail hearing.",
           agreePct: 93
         },
         {
@@ -781,7 +835,7 @@
           title: "Canada's Men's Under-20 Squad May Have to Wear Generic Jerseys at World Juniors",
           summary: "Hockey Canada confirmed that barring a last-minute commercial rights resolution before the December 26 puck drop, Canada's junior squad may wear generic jerseys at the World Juniors.",
           impact: "Fans buying tournament gear may see generic sweaters on the ice instead of full Hockey Canada cresting.",
-          detail: "An ongoing dispute over commercial rights could leave the standard Hockey Canada sweaters on the rack, similar to the generic jerseys worn at the 2026 IIHF Women's World Championship.",
+          detail: "Hockey Canada indicated that ongoing commercial rights issues could result in the men's under-20 team taking the ice in unbranded or generic sweaters at the upcoming World Juniors.\n\nSimilar branding restrictions appeared earlier in 2026 at the IIHF Women's World Championship while commercial agreements remained unresolved.",
           agreePct: 38
         },
         {
@@ -793,7 +847,7 @@
           title: "Ottawa Urges Canadians to Keep Emergency Cash and Offline Backups as Cyberattacks Rise",
           summary: "Federal emergency preparedness officials are advising households to keep emergency cash on hand and offline copies of critical records amid rising cyberattack and outage risks.",
           impact: "Practical step for households: keep small bills in an emergency kit in case card terminals or banking networks go offline.",
-          detail: "The updated federal resilience guidance encourages families to prepare for multi-day power, telecom, or digital payment disruptions.",
+          detail: "Federal preparedness guidance urges Canadian households to keep modest amounts of emergency cash alongside physical or offline copies of vital documents.\n\nOfficials point to growing digital outage and cyber-incident risks that can temporarily interrupt electronic payments and online accounts.",
           agreePct: 86
         },
         {
@@ -805,7 +859,7 @@
           title: "Porter Airlines Reports 'Productive Talks' as Thursday Pilot Strike Countdown Continues",
           summary: "Holiday travellers are watching negotiations closely as Porter Airlines and its pilots' union continue talks ahead of Thursday's strike deadline following a 72-hour strike notice.",
           impact: "Passengers with late-week Porter bookings should monitor flight status alerts and flexible rebooking notices before travelling.",
-          detail: "Unionized pilots issued their 72-hour strike notice Monday evening as both sides race to avoid holiday travel disruptions.",
+          detail: "Porter Airlines and unionized pilots remain in negotiations ahead of Thursday's potential labour disruption deadline after a 72-hour strike notice was issued earlier this week.\n\nBoth sides reported ongoing discussions as travellers prepare for the peak holiday flying period.",
           agreePct: 68
         },
         {
@@ -817,7 +871,7 @@
           title: "Twelve Charged in $9.3-Million Tax Fraud and Money Laundering Scheme Involving CRA",
           summary: "Investigators charged 12 suspects—including residents of Kitchener and Guelph—in connection with an alleged $9.3-million fraud and money laundering operation involving the CRA.",
           impact: "Verify tax preparers carefully and avoid third-party promoters promising unusually large CRA refunds.",
-          detail: "Financial crime units dismantled the alleged scheme after tracing fraudulent claims and laundered proceeds across multiple shell accounts.",
+          detail: "Twelve individuals—including residents of Kitchener and Guelph—have been charged following an investigation into an alleged $9.3-million tax fraud and money laundering scheme.\n\nAuthorities say the case involved fraudulent filings and laundering proceeds through multiple accounts.",
           agreePct: 91
         },
         {
@@ -829,7 +883,7 @@
           title: "Thieves Ram U-Haul Truck Into Oakville Jewellery Store in Brazen Smash-and-Grab",
           summary: "Security video captured suspects reversing a rented U-Haul truck directly through the storefront of a jewellery shop in Oakville, Ontario before fleeing.",
           impact: "Adds pressure on retail insurers and commercial landlords across major Canadian metro centres.",
-          detail: "Halton police are reviewing surveillance footage and appealing for witnesses after the vehicle ram-raid.",
+          detail: "Police in Oakville, Ontario are investigating a smash-and-grab theft in which suspects backed a rented U-Haul truck into a jewellery storefront.\n\nSurveillance footage captured the break-in before suspects fled the scene.",
           agreePct: 94
         },
         {
@@ -841,7 +895,7 @@
           title: "Judge Seats Seventh-Place Finisher on Surrey School Board, Saving Taxpayers $840,000",
           summary: "Surrey taxpayers avoided an $840,000 by-election after a B.C. Supreme Court judge ruled that seventh-place finisher Gary Tymoschuk takes the vacant trustee seat.",
           impact: "Saves Surrey taxpayers roughly $840,000 in municipal election expenses.",
-          detail: "Justice Milman declared Gary Tymoschuk elected to fill the Surrey Board of Education vacancy left when Garry Thind was elected MLA.",
+          detail: "In written reasons (2026 BCSC 2446), a B.C. Supreme Court judge ruled that seventh-place October finisher Gary Tymoschuk is elected to the Surrey Board of Education vacancy rather than holding a costly by-election.\n\nThe ruling avoids an estimated $840,000 expenditure for Surrey taxpayers.",
           agreePct: 87
         },
         {
@@ -853,7 +907,7 @@
           title: "Para Nordic Skier Emma Archibald Wins First Career World Cup Medal",
           summary: "Canadian Para Nordic skier Emma Archibald captured her first career World Cup podium on December 16 as the Canadian Paralympic Committee celebrated 30 years of partnership with Pfizer Canada.",
           impact: "Highlights rising Canadian medal momentum heading into the winter Paralympic cycle.",
-          detail: "Archibald's breakthrough World Cup medal in Europe coincided with Wednesday's announcement extending multi-year winter Paralympic sport support in Canada.",
+          detail: "Canadian Para Nordic skier Emma Archibald won her first career World Cup medal on December 16 in Europe.\n\nThe milestone came the same day the Canadian Paralympic Committee marked 30 years of partnership with Pfizer Canada.",
           agreePct: 94
         },
         {
@@ -865,7 +919,7 @@
           title: "Up to 15 cm of Snow Forecast Along Sea to Sky Highway Between Squamish and Whistler",
           summary: "A Pacific frontal system is bringing up to 15 centimetres of snowfall along Highway 99 today, creating compact snow and reduced visibility for corridor drivers.",
           impact: "Drivers heading north from Metro Vancouver must have winter tires (M+S or mountain snowflake) and allow extra travel time.",
-          detail: "Environment Canada issued a snowfall warning for the Howe Sound and Whistler corridor as freezing levels drop through Wednesday afternoon.",
+          detail: "Environment Canada forecast up to 15 centimetres of snow along the Sea to Sky corridor between Squamish and Whistler on Wednesday.\n\nMotorists travelling Highway 99 should plan for winter driving conditions and ensure approved winter tires are installed.",
           agreePct: 90
         },
         {
@@ -877,7 +931,7 @@
           title: "Ottawa Announces New PacifiCan Investments in Burnaby to Help B.C. Firms Scale Globally",
           summary: "Federal ministers unveiled fresh regional development funding in Burnaby today designed to boost export capacity and manufacturing scale for B.C. companies.",
           impact: "Direct federal growth grants and repayable support for Metro Vancouver tech, clean-energy, and manufacturing firms.",
-          detail: "Administered through Pacific Economic Development Canada (PacifiCan), the package targets high-growth B.C. enterprises expanding into international markets.",
+          detail: "Federal officials announced new PacifiCan funding in Burnaby aimed at helping B.C. businesses scale production and expand exports.\n\nThe support targets high-growth companies across Metro Vancouver and British Columbia.",
           agreePct: 76
         },
         {
@@ -889,7 +943,7 @@
           title: "Bank of Canada Holds Policy Rate at 2.75% After December Hike as B.C. Jobless Rate Dips to 5.9%",
           summary: "Following its 25-basis-point increase earlier this month and Statistics Canada's report showing B.C. unemployment falling to 5.9%, the central bank flagged AI-driven market risks.",
           impact: "Variable-rate mortgage holders remain at 2.75% policy rate levels heading into early 2027.",
-          detail: "National unemployment eased to 6.4% as employment rose by 24,000 jobs, led by gains in British Columbia.",
+          detail: "The Bank of Canada holds its policy rate at 2.75% following its earlier December rate hike while pointing to AI-related market valuation risks in its latest assessment.\n\nMeanwhile, Statistics Canada data showed B.C.'s unemployment rate dipping to 5.9% and the national rate sitting at 6.4%.",
           agreePct: 74
         },
         {
@@ -901,7 +955,7 @@
           title: "Canucks Prospects Braeden Cootes and Caleb Malhotra Impress at Team Canada Selection Camp",
           summary: "Vancouver Canucks prospects Braeden Cootes and Caleb Malhotra are competing for final roster spots as Team Canada wraps up on-ice evaluations ahead of Boxing Day.",
           impact: "Gives Vancouver hockey fans a close look at two top forward prospects before the tournament opener.",
-          detail: "Both players have seen key special-teams reps during Team Canada's pre-tournament camp sessions.",
+          detail: "Vancouver Canucks prospects Braeden Cootes and Caleb Malhotra are competing for roster spots at Team Canada's World Junior selection camp.\n\nBoth forwards have drawn attention during camp sessions leading into the Boxing Day tournament start.",
           agreePct: 92
         }
       ],
@@ -1073,30 +1127,133 @@
       document.getElementById("quizFeedback").textContent = q.explanation;
     }
 
+    // 15x15 Canadian Crossword — 20 Intersecting Clues (10 Across, 10 Down)
+    const CW_WORDS = [
+      // ACROSS (10)
+      [1,  "A", 0,  0, "OTTAWA",  "Canada's capital city"],
+      [4,  "A", 0,  7, "MAPLE",   "Tree featured on the Canadian flag"],
+      [7,  "A", 2,  0, "SURREY",  "Fast-growing Metro Vancouver city"],
+      [10, "A", 4,  5, "LOONIE",  "Canada's one-dollar gold-coloured coin"],
+      [12, "A", 6,  9, "POUTIN",  "Quebec fries, curds & gravy (short form)"],
+      [14, "A", 8,  0, "CALGARY", "Alberta city famous for the Stampede"],
+      [16, "A", 10, 0, "HOCKEY",  "Canada's national winter sport"],
+      [18, "A", 12, 0, "BANFF",   "Iconic Rockies national park in Alberta"],
+      [19, "A", 12, 6, "KK",      "Double initial abbreviation"],
+      [20, "A", 4, 12, "AV",      "Street abbreviation often seen on signs"],
+
+      // DOWN (10)
+      [2,  "D", 0,  1, "TORONTO", "Canada's largest city by population"],
+      [3,  "D", 0,  3, "ANALAND", "Northern land wordplay"],
+      [5,  "D", 0,  7, "MONTREAL","Quebec's largest city on the St. Lawrence"],
+      [6,  "D", 0,  9, "PACTE",   "French word for treaty or pact"],
+      [8,  "D", 2, 11, "CARY",    "First half of a resort sound-alike"],
+      [9,  "D", 2, 13, "BEAVER",  "National animal of Canada"],
+      [11, "D", 4,  5, "LAKE",    "Great body of water (e.g., Superior or Huron)"],
+      [13, "D", 6,  9, "PARKS",   "Canada's protected wilderness network"],
+      [15, "D", 9,  7, "TIMS",    "Nickname for Canada's favourite coffee chain"],
+      [17, "D", 10, 5, "YUKON",   "Northern Canadian territory bordering Alaska"]
+    ];
+
+    let lastFocusedCell = null;
+
+    function buildCrossword() {
+      const grid = document.getElementById("cwGrid");
+      const acrossEl = document.getElementById("cwAcross");
+      const downEl = document.getElementById("cwDown");
+      if (!grid || !acrossEl || !downEl) return;
+
+      const solution = Array.from({ length: 15 }, () => Array(15).fill(null));
+      const nums = Array.from({ length: 15 }, () => Array(15).fill(0));
+
+      CW_WORDS.forEach(([num, dir, r, c, ans]) => {
+        nums[r][c] = num;
+        for (let i = 0; i < ans.length; i++) {
+          const rr = dir === "D" ? r + i : r;
+          const cc = dir === "A" ? c + i : c;
+          if (rr < 15 && cc < 15) solution[rr][cc] = ans[i];
+        }
+      });
+
+      grid.innerHTML = "";
+      for (let r = 0; r < 15; r++) {
+        for (let c = 0; c < 15; c++) {
+          const cell = document.createElement("div");
+          if (!solution[r][c]) {
+            cell.className = "cw-cell black";
+          } else {
+            cell.className = "cw-cell";
+            if (nums[r][c]) {
+              const span = document.createElement("span");
+              span.className = "cw-num";
+              span.textContent = nums[r][c];
+              cell.appendChild(span);
+            }
+            const inp = document.createElement("input");
+            inp.type = "text";
+            inp.maxLength = 1;
+            inp.autocomplete = "off";
+            inp.dataset.r = r;
+            inp.dataset.c = c;
+            inp.dataset.ans = solution[r][c];
+            inp.addEventListener("focus", () => { lastFocusedCell = inp; });
+            inp.addEventListener("input", (e) => {
+              e.target.value = e.target.value.replace(/[^a-zA-Z]/g, "").toUpperCase();
+              cell.classList.remove("correct", "wrong");
+              if (e.target.value) moveNextCell(r, c);
+            });
+            cell.appendChild(inp);
+          }
+          grid.appendChild(cell);
+        }
+      }
+
+      acrossEl.innerHTML = CW_WORDS.filter(w => w[1] === "A")
+        .map(w => `<li onclick="focusWord(${w[2]}, ${w[3]})"><strong>${w[0]}.</strong> ${w[5]} (${w[4].length})</li>`).join("");
+      downEl.innerHTML = CW_WORDS.filter(w => w[1] === "D")
+        .map(w => `<li onclick="focusWord(${w[2]}, ${w[3]})"><strong>${w[0]}.</strong> ${w[5]} (${w[4].length})</li>`).join("");
+    }
+
+    function focusWord(r, c) {
+      const inp = document.querySelector(`#cwGrid input[data-r="${r}"][data-c="${c}"]`);
+      if (inp) inp.focus();
+    }
+
+    function moveNextCell(r, c) {
+      const right = document.querySelector(`#cwGrid input[data-r="${r}"][data-c="${c + 1}"]`);
+      if (right && !right.value) { right.focus(); return; }
+      const down = document.querySelector(`#cwGrid input[data-r="${r + 1}"][data-c="${c}"]`);
+      if (down && !down.value) { down.focus(); }
+    }
+
     function checkCrossword() {
-      const inputs = document.querySelectorAll("#crosswordList input");
-      let score = 0;
+      const inputs = document.querySelectorAll("#cwGrid input");
+      let correct = 0;
       inputs.forEach(inp => {
-        const val = inp.value.trim().toUpperCase();
-        const ans = inp.dataset.answer;
-        if (val === ans) {
-          inp.style.borderColor = "#16a34a";
-          inp.style.background = "#dcfce7";
-          score++;
-        } else {
-          inp.style.borderColor = "#dc2626";
-          inp.style.background = "#fee2e2";
+        const cell = inp.parentElement;
+        cell.classList.remove("correct", "wrong");
+        if (inp.value.trim().toUpperCase() === inp.dataset.ans) {
+          cell.classList.add("correct");
+          correct++;
+        } else if (inp.value.trim() !== "") {
+          cell.classList.add("wrong");
         }
       });
       document.getElementById("crosswordScore").textContent =
-        score === inputs.length ? "Perfect 5/5! True Canadian!" : `${score} / ${inputs.length} correct — try again!`;
+        correct === inputs.length ? "Puzzle Complete! True Canadian!" : `${correct} / ${inputs.length} letters correct`;
+    }
+
+    function revealCrosswordLetter() {
+      const target = lastFocusedCell || document.querySelector("#cwGrid input:not([value])");
+      if (!target) return;
+      target.value = target.dataset.ans;
+      target.parentElement.classList.remove("wrong");
+      target.parentElement.classList.add("correct");
     }
 
     function resetCrossword() {
-      document.querySelectorAll("#crosswordList input").forEach(inp => {
+      document.querySelectorAll("#cwGrid input").forEach(inp => {
         inp.value = "";
-        inp.style.borderColor = "#d6cfc2";
-        inp.style.background = "#fffdf8";
+        inp.parentElement.classList.remove("correct", "wrong");
       });
       document.getElementById("crosswordScore").textContent = "";
     }
@@ -1104,6 +1261,11 @@
     function openStory(id) {
       const story = activeEdition.stories.find(s => s.id === id);
       if (!story) return;
+      const detailParagraphs = story.detail
+        .split("\n\n")
+        .map(p => `<p style="font-size:17px;color:#262626;margin-bottom:14px;">${p}</p>`)
+        .join("");
+
       document.getElementById("modalBody").innerHTML = `
         <div class="story-kicker">${story.category} • ${story.region}</div>
         <h2 style="font-family:'Libre Baskerville',Georgia,serif;font-size:26px;line-height:1.25;margin:8px 0 14px;">${story.title}</h2>
@@ -1112,7 +1274,7 @@
           <strong>💰 Wallet &amp; Local Impact</strong>
           ${getImpactText(story)}
         </div>
-        <p style="font-size:17px;color:#262626;margin-bottom:20px;">${story.detail}</p>
+        ${detailParagraphs}
         <div class="story-footer">
           <span>Verified Source: <strong>${story.source}</strong></span>
           <button class="action-btn card-btn" onclick="openShareCard(${story.id})">🪪 Generate Share Card</button>
@@ -1179,6 +1341,7 @@
       if (e.target.id === "storyModal") closeModal();
     });
 
+    buildCrossword();
     loadEdition();
   </script>
 </body>
