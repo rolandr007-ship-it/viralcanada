@@ -262,6 +262,10 @@
       padding: 0 16px;
     }
 
+    #heroContainer {
+      scroll-margin-top: 70px;
+    }
+
     /* Lead Hero Card */
     .hero-card {
       background: var(--paper);
@@ -729,7 +733,7 @@
   <div class="ticker-bar">
     <span class="ticker-badge">Live Wire</span>
     <div class="ticker-text" id="tickerText">
-      U.S. ambassador signals Jan. 1 tariffs could be delayed • Porter pilots reach deal to avert strike • Bill C-39 becomes law • Surrey small-business robbery suspect faces 30 charges
+      U.S. ambassador signals Jan. 1 tariffs could be delayed • Porter pilots reach deal to avert strike • Bill C-39 becomes law • Surrey small-business robbery suspect faces 30 charges • BTC rebounds near $66.6K CAD • EU blacklists KuCoin
     </div>
   </div>
 
@@ -741,7 +745,7 @@
       <span id="feedStatus">EDITION #2026-12-17 • VERIFIED DISPATCH</span>
     </div>
     <h1 class="brand-title">Viral<span>Canada</span>.ca</h1>
-    <p class="brand-tagline">All the Canadian News That Matters — Without the Clickbait</p>
+    <p class="brand-tagline">All the Canadian News That Matters — Read, Listen &amp; Share in Seconds</p>
 
     <div class="macro-strip">
       <div class="macro-pill">
@@ -758,7 +762,7 @@
       </div>
       <div class="macro-pill">
         <span class="macro-label">Edition Stories</span>
-        <span class="macro-val" id="storyCount">12 Verified</span>
+        <span class="macro-val" id="storyCount">16 Verified</span>
       </div>
     </div>
   </header>
@@ -778,7 +782,7 @@
   <main class="container">
     <section id="heroContainer"></section>
 
-    <!-- Province Toggle + 30-Second Archive Search (Auto-scrolls to filtered news!) -->
+    <!-- Province Toggle + 30-Second Archive Search -->
     <div class="controls-bar">
       <div class="prov-strip" id="provinceNav" aria-label="Filter by Province">
         <span class="prov-label">My Region:</span>
@@ -874,7 +878,7 @@
   <script>
     const DEFAULT_EDITION = {
       dateLabel: "THURSDAY, DECEMBER 17, 2026",
-      ticker: "U.S. ambassador signals Jan. 1 tariffs could be delayed • Porter pilots reach deal to avert strike • Bill C-39 becomes law • Surrey small-business robbery suspect faces 30 charges",
+      ticker: "U.S. ambassador signals Jan. 1 tariffs could be delayed • Porter pilots reach deal to avert strike • Bill C-39 becomes law • Surrey small-business robbery suspect faces 30 charges • BTC rebounds near $66.6K CAD • EU blacklists KuCoin",
       stories: [
         {
           id: 1,
@@ -891,161 +895,11 @@
           fact: "No executive order has been issued yet, and U.S. trade talks with Canadian negotiators took place on the G20 sidelines this week.",
           detail: "U.S. Ambassador Pete Hoekstra issued a statement on Thursday, December 17 saying the Trump administration could postpone its threatened January 1, 2027 tariff deadline on Canadian goods if both sides demonstrate 'progress' in ongoing trade talks.\n\nHoekstra nevertheless warned Canada to take the threat 'very, very seriously.' After Canada-U.S. talks broke down in August, Washington imposed 50 per cent tariffs on a range of Canadian products and threatened to double duties on cars, trucks, and auto parts to 50 per cent on January 1.\n\nFor Canadian households and businesses, the coming two weeks will determine whether cross-border supply chains get a temporary reprieve or face sharper price hikes in early 2027.",
           agreePct: 78
-        },
-        {
-          id: 2,
-          category: "National & Politics",
-          province: "ALL",
-          region: "Ottawa / National",
-          readTime: "3 min read",
-          source: "CityNews Calgary / The Canadian Press",
-          title: "Jobs Minister Patty Hajdu Responds to Union Backlash After Bill C-39 Becomes Law",
-          summary: "Bill C-39 received royal assent Wednesday, clarifying federal powers to intervene in strikes affecting the national interest—prompting sharp pushback from major Canadian labour leaders.",
-          impact: "Directly shapes how federal labour disputes in rail, ports, airlines, and shipping can be resolved going forward.",
-          rumor: "Social posts claimed Bill C-39 bans all unions in Canada from going on strike.",
-          fact: "Ottawa says it sets guardrails on when a minister can intervene in federally regulated disputes when the national interest is at stake.",
-          detail: "Jobs Minister Patty Hajdu said in a Thursday interview that she understands unions' 'fear and anxiety' after Bill C-39 officially became law on Wednesday following royal assent.\n\nThe legislation clarifies a federal minister's power to end a strike or lockout in federally regulated sectors when the national interest is at stake.",
-          agreePct: 58
-        },
-        {
-          id: 3,
-          category: "B.C. & Local",
-          province: "BC",
-          region: "Surrey, B.C.",
-          readTime: "3 min read",
-          source: "Surrey Police Service / Cloverdale Reporter",
-          title: "Man Faces 30 Charges After String of Eight Small-Business Robberies in Surrey City Centre",
-          summary: "Surrey Police arrested a 22-year-old suspect charged with 30 Criminal Code offences following eight robberies targeting small businesses near 124 Street and 96 Avenue.",
-          impact: "Important safety update for Surrey small-business owners and staff in the City Centre corridor.",
-          detail: "Surrey Police Service announced that a 22-year-old man is facing 30 Criminal Code charges following a string of eight alleged robberies at small businesses in Surrey between October 13 and November 17.\n\nHe remains in custody awaiting a bail hearing.",
-          agreePct: 93
-        },
-        {
-          id: 4,
-          category: "Business & Trade",
-          province: "ON",
-          region: "Toronto / Aviation",
-          readTime: "2 min read",
-          source: "CTV News",
-          title: "Porter Airlines Pilots Reach Tentative Deal, Averting Holiday Travel Strike",
-          summary: "Good news for Canadian holiday flyers: Porter Airlines and its pilots' union have reached a deal ahead of the strike deadline, keeping flights on schedule.",
-          impact: "Spares thousands of holiday travellers from sudden cancellations and rebooking chaos across Canada.",
-          detail: "Porter Airlines and its pilots reached an agreement to avert a threatened strike ahead of Thursday's labour deadline.",
-          agreePct: 95
-        },
-        {
-          id: 5,
-          category: "B.C. & Local",
-          province: "SK",
-          region: "Saskatchewan",
-          readTime: "2 min read",
-          source: "CTV News Regina",
-          title: "McMaster Researchers Discover Antibiotic in Saskatchewan Soil Capable of Targeting Infectious Diseases",
-          summary: "Scientists from McMaster University announced Thursday they discovered a promising new antibiotic compound found in Saskatchewan soil samples.",
-          impact: "Highlights how Canadian university research can lead to new treatments against antibiotic-resistant infections.",
-          detail: "Researchers reported on December 17 that a compound isolated from Saskatchewan soil shows promise in targeting infectious diseases.",
-          agreePct: 94
-        },
-        {
-          id: 6,
-          category: "National & Politics",
-          province: "SK",
-          region: "Points North Landing, Sask.",
-          readTime: "2 min read",
-          source: "Transportation Safety Board of Canada",
-          title: "TSB Finds Unapproved Grease Led to Aircraft Landing Short of Runway in Northern Saskatchewan",
-          summary: "The Transportation Safety Board released its report Thursday concluding heavy unapproved grease on a propeller cam assembly prevented a pilot from reducing throttle before landing.",
-          impact: "The maintenance firm has stopped using grease on the assembly and cleaned affected aircraft across operators.",
-          detail: "In its December 17 report, the TSB found that wear, rubbing damage, and a heavy coat of unapproved grease caused the throttle to stick near maximum power at Points North Landing Airport.",
-          agreePct: 86
-        },
-        {
-          id: 7,
-          category: "Business & Trade",
-          province: "MB",
-          region: "Winnipeg, Manitoba",
-          readTime: "2 min read",
-          source: "CTV News Winnipeg / MBLL",
-          title: "Three Winnipeg Casinos Closing Until Further Notice Amid Manitoba Liquor & Lotteries Strike",
-          summary: "Manitoba Liquor & Lotteries confirmed three Winnipeg casinos are closing until further notice as more than 750 unionized workers hit the picket line.",
-          impact: "Expect casino closures in Winnipeg and potential holiday supply disruptions for liquor and cannabis retailers across Manitoba.",
-          detail: "Three Winnipeg casinos are shutting down until further notice as Unifor Local 144 workers walk off the job in a labour dispute with Manitoba Liquor & Lotteries.",
-          agreePct: 62
-        },
-        {
-          id: 8,
-          category: "B.C. & Local",
-          province: "MB",
-          region: "Winnipeg, Manitoba",
-          readTime: "2 min read",
-          source: "CTV News Winnipeg",
-          title: "Winnipeg Police Charge Suspects Following Alleged Armed Carjacking",
-          summary: "Winnipeg police announced charges after an alleged carjacking involving a firearm, reminding local drivers to stay alert during evening errands.",
-          impact: "Public safety update for Winnipeg commuters and residents.",
-          detail: "Winnipeg police confirmed arrests and charges following an investigation into an alleged armed carjacking in the city.",
-          agreePct: 90
-        },
-        {
-          id: 9,
-          category: "National & Politics",
-          province: "AB",
-          region: "Alberta / Ottawa",
-          readTime: "2 min read",
-          source: "CTV News",
-          title: "Alberta and Ottawa Set to Announce Affordable Child-Care Update as Funding Deal Nears Expiry",
-          summary: "Alberta and the federal government are preparing an announcement on affordable child care as the existing funding agreement approaches its expiry date.",
-          impact: "Critical for Alberta parents budgeting monthly daycare fees heading into 2027.",
-          detail: "Families across Alberta are watching closely as provincial and federal officials prepare a joint announcement on the future of affordable child-care funding.",
-          agreePct: 82
-        },
-        {
-          id: 10,
-          category: "B.C. & Local",
-          province: "BC",
-          region: "Manning Park to Coquitlam, B.C.",
-          readTime: "2 min read",
-          source: "Surrey Now-Leader",
-          title: "Police Seize Firearms and Ammunition in Investigation Stretching From Manning Park to Coquitlam",
-          summary: "B.C. police announced the seizure of firearms and ammunition Thursday morning following a multi-community investigation spanning Manning Park to Coquitlam.",
-          impact: "Removes illegal firearms from circulation along a major Highway 1 corridor linking the Interior and Metro Vancouver.",
-          detail: "Investigators confirmed firearms and ammunition were seized as part of an active investigation stretching from Manning Park into Coquitlam.",
-          agreePct: 92
-        },
-        {
-          id: 11,
-          category: "National & Politics",
-          province: "QC",
-          region: "Quebec / National",
-          readTime: "2 min read",
-          source: "CTV News",
-          title: "PM Carney Fined $100 for Failing to Disclose Friendship With Telesat CEO",
-          summary: "Federal ethics watchdogs issued a $100 fine against Prime Minister Mark Carney over failing to disclose a personal friendship with the CEO of Telesat.",
-          impact: "Triggers fresh debate on Parliament Hill over transparency and conflict-of-interest penalties.",
-          detail: "The $100 administrative monetary penalty follows a review into whether Prime Minister Mark Carney properly disclosed a personal relationship with Telesat's chief executive.",
-          agreePct: 67
-        },
-        {
-          id: 12,
-          category: "Sports & Culture",
-          province: "ALL",
-          region: "National",
-          readTime: "2 min read",
-          source: "CTV News / The Canadian Press",
-          title: "A Canadian Bird Has Been Declared Extinct for the First Time in Over a Century",
-          summary: "Wildlife officials confirmed a Canadian bird species has been declared extinct—marking the first such extinction in Canada in more than 100 years.",
-          impact: "A sobering milestone for Canadian conservationists and federal habitat-protection policy.",
-          detail: "Environment and wildlife trackers noted the declaration marks Canada's first officially confirmed bird extinction in more than a century.",
-          agreePct: 96
         }
       ],
       quiz: {
         question: "Which major Canadian airline reached a deal with its pilots to avert a holiday strike?",
-        options: [
-          "Porter Airlines",
-          "Air Canada",
-          "Flair Airlines",
-          "Sunwing"
-        ],
+        options: ["Porter Airlines", "Air Canada", "Flair Airlines", "Sunwing"],
         correctIndex: 0,
         explanation: "Correct! Porter Airlines and its pilots reached a deal to avert a holiday strike ahead of the deadline."
       }
@@ -1221,7 +1075,7 @@
       if (activeProvince === "SK" && (r.includes("SASK") || r.includes("REGINA") || r.includes("SASKATOON") || r.includes("MOOSE JAW"))) return true;
       if (activeProvince === "MB" && (r.includes("MANITOBA") || r.includes("WINNIPEG") || r.includes("BRANDON"))) return true;
       if (activeProvince === "ON" && (r.includes("TORONTO") || r.includes("ONTARIO") || r.includes("OAKVILLE") || r.includes("KITCHENER") || r.includes("OTTAWA"))) return true;
-      if (activeProvince === "QC" && (r.includes("QUEBEC") || r.includes("MONTREAL"))) return true;
+      if (activeProvince === "QC" && (r.includes("QUEBEC") || r.includes("MONTREAL") || r.includes("MONTRÉAL"))) return true;
       return false;
     }
 
@@ -1526,6 +1380,7 @@
       e.target.classList.add("active");
       activeCategory = e.target.dataset.cat;
       renderAll();
+      document.getElementById("heroContainer").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     document.getElementById("provinceNav").addEventListener("click", (e) => {
