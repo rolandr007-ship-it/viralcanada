@@ -132,7 +132,7 @@
       margin-top: 6px;
     }
 
-    /* Feature 1 & 2: Morning Briefing + 10-Second Mode Bar */
+    /* Morning Briefing + 10-Second Mode Bar */
     .quick-actions-bar {
       max-width: 1140px;
       margin: 16px auto 0;
@@ -187,7 +187,7 @@
       color: #ffffff;
     }
 
-    /* Macro Strip (with Feature 3: Canada vs. The World Snapshot) */
+    /* Macro Strip */
     .macro-strip {
       max-width: 1140px;
       margin: 16px auto 0;
@@ -827,21 +827,21 @@
   <div class="ticker-bar">
     <span class="ticker-badge">Live Wire</span>
     <div class="ticker-text" id="tickerText">
-      U.S. ambassador signals Jan. 1 tariffs could be delayed • Porter pilots reach deal to avert strike • Bill C-39 becomes law • Surrey small-business robbery suspect faces 30 charges • BTC rebounds near $66.6K CAD • EU blacklists KuCoin
+      CSIS flags possible Iran link in Toronto shootings • Half of Canadians say ditch King Charles oath • N.S. confirms 17,000 files stolen in cyberattack • N.L. pushes ahead with Quebec energy deal • BTC steadies near $64.6K CAD
     </div>
   </div>
 
   <!-- Classic Newspaper Masthead -->
   <header class="masthead">
     <div class="edition-meta">
-      <span id="editionDate">THURSDAY, DECEMBER 17, 2026</span>
+      <span id="editionDate">FRIDAY, DECEMBER 18, 2026</span>
       <span class="streak-badge" id="streakBadge">🔥 1-Day Reader Streak</span>
-      <span id="feedStatus">EDITION #2026-12-17 • VERIFIED DISPATCH</span>
+      <span id="feedStatus">EDITION #2026-12-18 • VERIFIED DISPATCH</span>
     </div>
     <h1 class="brand-title">Viral<span>Canada</span>.ca</h1>
     <p class="brand-tagline">All the Canadian News That Matters — Read, Listen &amp; Share in Seconds</p>
 
-    <!-- Feature 1 & 2: 60-Second Morning Briefing + 10-Second Mode Toggle -->
+    <!-- 60-Second Morning Briefing + 10-Second Mode Toggle -->
     <div class="quick-actions-bar">
       <button class="briefing-btn" id="briefingBtn" onclick="toggleMorningBriefing()">
         🎙️ Play 60-Second Morning Briefing
@@ -852,7 +852,7 @@
       </div>
     </div>
 
-    <!-- Macro Strip + Feature 3: Canada vs. The World Snapshot -->
+    <!-- Macro Strip -->
     <div class="macro-strip">
       <div class="macro-pill">
         <span class="macro-label">BoC Policy Rate</span>
@@ -864,7 +864,7 @@
       </div>
       <div class="macro-pill highlight">
         <span class="macro-label">🌍 BTC / CAD</span>
-        <span class="macro-val up">~$66.6K CAD</span>
+        <span class="macro-val up">~$64.6K CAD</span>
       </div>
       <div class="macro-pill">
         <span class="macro-label">Surrey Tax Saved</span>
@@ -892,7 +892,7 @@
   <main class="container">
     <section id="heroContainer"></section>
 
-    <!-- Province Toggle + Saved List + 30-Second Archive Search -->
+    <!-- All 10 Provinces Toggle + Saved List + Search -->
     <div class="controls-bar">
       <div class="prov-strip" id="provinceNav" aria-label="Filter by Province">
         <span class="prov-label">My Region:</span>
@@ -903,6 +903,10 @@
         <button class="prov-btn" data-prov="MB">Manitoba</button>
         <button class="prov-btn" data-prov="ON">Ontario</button>
         <button class="prov-btn" data-prov="QC">Quebec</button>
+        <button class="prov-btn" data-prov="NB">N.B.</button>
+        <button class="prov-btn" data-prov="NS">N.S.</button>
+        <button class="prov-btn" data-prov="PE">P.E.I.</button>
+        <button class="prov-btn" data-prov="NL">N.L.</button>
       </div>
       <div class="right-controls">
         <button class="saved-filter-btn" id="savedFilterBtn" onclick="toggleSavedFilter()">🔖 Saved (0)</button>
@@ -990,31 +994,31 @@
 
   <script>
     const DEFAULT_EDITION = {
-      dateLabel: "THURSDAY, DECEMBER 17, 2026",
-      ticker: "U.S. ambassador signals Jan. 1 tariffs could be delayed • Porter pilots reach deal to avert strike • Bill C-39 becomes law • Surrey small-business robbery suspect faces 30 charges • BTC rebounds near $66.6K CAD • EU blacklists KuCoin",
+      dateLabel: "FRIDAY, DECEMBER 18, 2026",
+      ticker: "CSIS flags possible Iran link in Toronto shootings • Half of Canadians say ditch King Charles oath • N.S. confirms 17,000 files stolen in cyberattack • N.L. pushes ahead with Quebec energy deal • BTC steadies near $64.6K CAD",
       stories: [
         {
           id: 1,
           featured: true,
-          category: "Business & Trade",
-          province: "ALL",
-          region: "Ottawa / Washington",
+          category: "National & Politics",
+          province: "ON",
+          region: "Ottawa / Toronto",
           readTime: "3 min read",
-          source: "CityNews / The Canadian Press",
-          title: "Trump Could Delay Threatened Jan. 1 Tariffs If Canada-U.S. Trade Talks Show 'Progress': Hoekstra",
-          summary: "U.S. Ambassador Pete Hoekstra said Thursday that Washington could hold off on steep new January 1 tariffs on Canadian products if negotiators show progress—while warning Ottawa to take the threat seriously.",
-          impact: "Affects auto parts, vehicles, and cross-border prices; a delay eases immediate January cost-of-living shocks for Canadian consumers and workers.",
-          rumor: "Some viral posts claimed the 50% auto tariffs are already signed into law for Jan. 1.",
-          fact: "No executive order has been issued yet, and U.S. trade talks with Canadian negotiators took place on the G20 sidelines this week.",
-          detail: "U.S. Ambassador Pete Hoekstra issued a statement on Thursday, December 17 saying the Trump administration could postpone its threatened January 1, 2027 tariff deadline on Canadian goods if both sides demonstrate 'progress' in ongoing trade talks.",
-          agreePct: 78
+          source: "Al Jazeera / Reuters",
+          title: "CSIS Suggests Possible Iran Link to Toronto Drive-By Shootings; Carney Warns Tehran to 'Cease and Desist'",
+          summary: "Canada's spy chief Dan Rogers says recent drive-by shootings in Toronto—including one targeting the U.S. Consulate—bear the 'hallmarks of Iranian tradecraft,' though he stopped short of directly blaming Tehran.",
+          impact: "Major national security escalation that could lead to tougher diplomatic measures or sanctions targeting foreign interference networks in Canada.",
+          rumor: "Some viral posts claimed CSIS confirmed Iranian government operatives personally pulled the trigger.",
+          fact: "CSIS said the shootings resemble Iranian-linked plots seen in the U.K. and Australia, while Toronto police have already laid charges against two local suspects in related incidents.",
+          detail: "In his annual national security address, CSIS Director Dan Rogers remarked that drive-by shootings in Toronto—including at the U.S. Consulate building—'bear the hallmarks of Iranian tradecraft.'",
+          agreePct: 81
         }
       ],
       quiz: {
-        question: "Which major Canadian airline reached a deal with its pilots to avert a holiday strike?",
-        options: ["Porter Airlines", "Air Canada", "Flair Airlines", "Sunwing"],
+        question: "Which major coin led the overnight crypto rebound on Friday, December 18, climbing over 5%?",
+        options: ["Ethereum (ETH)", "Bitcoin (BTC)", "Solana (SOL)", "XRP"],
         correctIndex: 0,
-        explanation: "Correct! Porter Airlines and its pilots reached a deal to avert a holiday strike ahead of the deadline."
+        explanation: "Correct! Ethereum led the rebound early Friday, jumping over 5% to around $1,430 US while Bitcoin steadied near $64.6K CAD."
       }
     };
 
@@ -1266,12 +1270,16 @@
       if (activeProvince === "ALL") return true;
       if (story.province && (story.province === activeProvince || story.province === "ALL")) return true;
       const r = (story.region || "").toUpperCase();
-      if (activeProvince === "BC" && (r.includes("B.C.") || r.includes("SURREY") || r.includes("VANCOUVER") || r.includes("BURNABY") || r.includes("WHISTLER"))) return true;
+      if (activeProvince === "BC" && (r.includes("B.C.") || r.includes("SURREY") || r.includes("VANCOUVER") || r.includes("KELOWNA") || r.includes("COMOX"))) return true;
       if (activeProvince === "AB" && (r.includes("CALGARY") || r.includes("ALBERTA") || r.includes("EDMONTON"))) return true;
-      if (activeProvince === "SK" && (r.includes("SASK") || r.includes("REGINA") || r.includes("SASKATOON") || r.includes("MOOSE JAW"))) return true;
+      if (activeProvince === "SK" && (r.includes("SASK") || r.includes("REGINA") || r.includes("SASKATOON"))) return true;
       if (activeProvince === "MB" && (r.includes("MANITOBA") || r.includes("WINNIPEG") || r.includes("BRANDON"))) return true;
-      if (activeProvince === "ON" && (r.includes("TORONTO") || r.includes("ONTARIO") || r.includes("OAKVILLE") || r.includes("KITCHENER") || r.includes("OTTAWA"))) return true;
-      if (activeProvince === "QC" && (r.includes("QUEBEC") || r.includes("MONTREAL") || r.includes("MONTRÉAL"))) return true;
+      if (activeProvince === "ON" && (r.includes("TORONTO") || r.includes("ONTARIO") || r.includes("OTTAWA"))) return true;
+      if (activeProvince === "QC" && (r.includes("QUEBEC") || r.includes("QUÉBEC") || r.includes("MONTREAL") || r.includes("MONTRÉAL"))) return true;
+      if (activeProvince === "NB" && (r.includes("NEW BRUNSWICK") || r.includes("N.B.") || r.includes("MONCTON") || r.includes("FREDERICTON") || r.includes("SAINT JOHN"))) return true;
+      if (activeProvince === "NS" && (r.includes("NOVA SCOTIA") || r.includes("N.S.") || r.includes("HALIFAX"))) return true;
+      if (activeProvince === "PE" && (r.includes("P.E.I.") || r.includes("PRINCE EDWARD") || r.includes("CHARLOTTETOWN"))) return true;
+      if (activeProvince === "NL" && (r.includes("NEWFOUNDLAND") || r.includes("LABRADOR") || r.includes("N.L.") || r.includes("ST. JOHN"))) return true;
       return false;
     }
 
@@ -1589,6 +1597,8 @@
       if (!e.target.classList.contains("prov-btn")) return;
       activeProvince = e.target.dataset.prov;
       localStorage.setItem("vc_province", activeProvince);
+      activeCategory = "ALL";
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === "ALL"));
       showSavedOnly = false;
       updateSavedCounter();
       syncProvinceButtons();
