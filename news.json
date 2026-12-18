@@ -1,6 +1,6 @@
 {
   "dateLabel": "THURSDAY, DECEMBER 17, 2026",
-  "ticker": "U.S. ambassador signals Jan. 1 tariffs could be delayed if talks show progress • Porter pilots reach deal to avert strike • Bill C-39 becomes law • Surrey small-business robbery suspect faces 30 charges • BTC rebounds near $66.6K CAD • EU blacklists KuCoin",
+  "ticker": "U.S. ambassador signals Jan. 1 tariffs could be delayed • Porter pilots reach deal • Bill C-39 becomes law • Surrey suspect faces 30 charges • BTC rebounds near $66.6K CAD • EU blacklists KuCoin • Canucks' Pettersson exits early",
   "stories": [
     {
       "id": 1,
@@ -192,6 +192,32 @@
       "fact": "KuCoin stressed the measure is a transaction ban for EU users, not an asset freeze, and says it plans to challenge the decision in court.",
       "detail": "The Council of the European Union adopted its 22nd sanctions package against Russia on December 17, 2026, imposing a transaction ban on KuCoin Global (Peken Global Limited) effective Friday.\n\nKuCoin rejected the allegations, noting that customer assets are not frozen and that non-EU users remain unaffected, while advising European customers to withdraw funds before January 7, 2027.\n\nThe sanctions list also swept in two Canada-registered crypto platforms—Cryptomus and Heleket—alongside Uzbekistan's Asterium and Kyrgyzstan's TokenSpot.",
       "agreePct": 69
+    },
+    {
+      "id": 15,
+      "category": "Sports & Culture",
+      "province": "BC",
+      "region": "Vancouver, B.C. / NHL",
+      "readTime": "2 min read",
+      "source": "TSN / NHL.com",
+      "title": "Canucks' Elias Pettersson Exits Game Early After Head-First Collision With Teammate Paul Cotter",
+      "summary": "Vancouver Canucks forward Elias Pettersson left Wednesday night's 4-2 loss to the Anaheim Ducks early after colliding face-first with teammate Paul Cotter and did not return.",
+      "impact": "A tough injury scare for Canucks fans heading into the holiday stretch, with Vancouver hosting San Jose on Saturday and Utah on Monday before the break.",
+      "detail": "Vancouver Canucks forward Elias Pettersson left Wednesday night's game early after accelerating toward the puck and colliding head-first with teammate Paul Cotter.\n\nPettersson remained on the ice briefly before heading to the dressing room, and the team announced he would not return to the 4-2 loss against Anaheim.\n\nThe Canucks host the San Jose Sharks on Saturday night and the Utah Mammoth on Monday before entering the holiday break.",
+      "agreePct": 88
+    },
+    {
+      "id": 16,
+      "category": "Sports & Culture",
+      "province": "QC",
+      "region": "Montréal, Quebec / Culture",
+      "readTime": "2 min read",
+      "source": "CNW / Tourisme Montréal",
+      "title": "Montréal Selected to Host 'The World's 50 Best Restaurants' Awards in 2027 — A Canadian First",
+      "summary": "Tourisme Montréal announced Thursday that the city will host the prestigious 2027 World's 50 Best Restaurants gathering—marking the first time the global culinary event comes to Canada.",
+      "impact": "A major tourism and hospitality win expected to spotlight Canadian chefs, local restaurants, and Québec food culture on the world stage.",
+      "detail": "Tourisme Montréal and La Table Ronde announced on December 17, 2026 that Montréal has been chosen to host the 2027 edition of The World's 50 Best Restaurants awards.\n\nThe milestone marks a Canadian first and will bring international chefs, food writers, and hospitality leaders to Québec, spotlighting local Canadian talent and culinary tourism.",
+      "agreePct": 93
     }
   ],
   "quiz": {
