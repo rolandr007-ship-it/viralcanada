@@ -33,6 +33,15 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* 10-Second Mode hides longer decks so readers scan fast */
+    body.fast-mode .hero-summary,
+    body.fast-mode .story-deck {
+      display: none;
+    }
+    body.fast-mode .hero-headline {
+      font-size: clamp(1.45rem, 3vw, 2rem);
+    }
+
     /* Live Breaking Ticker */
     .ticker-bar {
       background: var(--ink);
@@ -123,12 +132,67 @@
       margin-top: 6px;
     }
 
-    /* Macro Strip */
+    /* Feature 1 & 2: Morning Briefing + 10-Second Mode Bar */
+    .quick-actions-bar {
+      max-width: 1140px;
+      margin: 16px auto 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    .briefing-btn {
+      background: var(--red);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(185, 28, 28, 0.25);
+      transition: 0.15s ease;
+    }
+    .briefing-btn:hover { background: #991b1b; }
+    .briefing-btn.playing { background: #1d4ed8; }
+
+    .mode-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+    .mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .mode-btn.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Macro Strip (with Feature 3: Canada vs. The World Snapshot) */
     .macro-strip {
       max-width: 1140px;
       margin: 16px auto 0;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 10px;
       text-align: left;
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -142,7 +206,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 14.5px;
+      font-size: 14px;
+    }
+    .macro-pill.highlight {
+      background: #eff6ff;
+      border-color: #93c5fd;
     }
 
     .macro-label { font-weight: 700; color: var(--muted); }
@@ -188,7 +256,7 @@
     .cat-btn:hover { border-color: var(--ink); }
     .cat-btn.active { background: var(--ink); border-color: var(--ink); color: #fff; }
 
-    /* Province & Search Controls Strip */
+    /* Province, Saved & Search Controls Strip */
     .controls-bar {
       display: flex;
       flex-wrap: wrap;
@@ -231,6 +299,32 @@
     .prov-btn:hover { border-color: var(--ink); }
     .prov-btn.active { background: var(--red); border-color: var(--red); color: #fff; }
 
+    .right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1 1 280px;
+      justify-content: flex-end;
+    }
+
+    .saved-filter-btn {
+      background: #fef9e7;
+      border: 1.5px solid #d97706;
+      color: #92400e;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .saved-filter-btn.active {
+      background: #d97706;
+      color: #fff;
+    }
+
     .search-box {
       display: flex;
       align-items: center;
@@ -238,8 +332,8 @@
       border: 1.5px solid var(--border);
       border-radius: 999px;
       padding: 5px 14px;
-      flex: 1 1 240px;
-      max-width: 320px;
+      flex: 1 1 200px;
+      max-width: 280px;
     }
 
     .search-box:focus-within { border-color: var(--ink); }
@@ -420,7 +514,7 @@
 
     .btn-group {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       flex-wrap: wrap;
     }
 
@@ -429,14 +523,14 @@
       border: 1px solid var(--border);
       color: var(--ink);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 8px 13px;
+      padding: 7px 11px;
       border-radius: 4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
 
     .action-btn:hover { background: #ebe5d8; }
@@ -444,6 +538,7 @@
     .action-btn.card-btn { background: #fff5f5; color: var(--red); border-color: #fecaca; }
     .action-btn.audio-btn { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
     .action-btn.audio-btn.speaking { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+    .action-btn.save-btn.saved { background: #fef3c7; border-color: #d97706; color: #92400e; }
 
     /* Newspaper Section Headings */
     .section-heading {
@@ -640,7 +735,6 @@
       cursor: pointer;
     }
 
-    /* Screenshot-Ready Social Graphic Card */
     .viral-graphic {
       background: linear-gradient(145deg, #111111 0%, #222222 100%);
       color: #ffffff;
@@ -747,6 +841,18 @@
     <h1 class="brand-title">Viral<span>Canada</span>.ca</h1>
     <p class="brand-tagline">All the Canadian News That Matters — Read, Listen &amp; Share in Seconds</p>
 
+    <!-- Feature 1 & 2: 60-Second Morning Briefing + 10-Second Mode Toggle -->
+    <div class="quick-actions-bar">
+      <button class="briefing-btn" id="briefingBtn" onclick="toggleMorningBriefing()">
+        🎙️ Play 60-Second Morning Briefing
+      </button>
+      <div class="mode-toggle" role="group" aria-label="Reading Mode">
+        <button class="mode-btn active" id="modeFullBtn" onclick="setFastMode(false)">Full Read</button>
+        <button class="mode-btn" id="modeFastBtn" onclick="setFastMode(true)">⚡ 10-Second Mode</button>
+      </div>
+    </div>
+
+    <!-- Macro Strip + Feature 3: Canada vs. The World Snapshot -->
     <div class="macro-strip">
       <div class="macro-pill">
         <span class="macro-label">BoC Policy Rate</span>
@@ -755,6 +861,10 @@
       <div class="macro-pill">
         <span class="macro-label">Canadian Dollar</span>
         <span class="macro-val">69.09¢ US</span>
+      </div>
+      <div class="macro-pill highlight">
+        <span class="macro-label">🌍 BTC / CAD</span>
+        <span class="macro-val up">~$66.6K CAD</span>
       </div>
       <div class="macro-pill">
         <span class="macro-label">Surrey Tax Saved</span>
@@ -782,7 +892,7 @@
   <main class="container">
     <section id="heroContainer"></section>
 
-    <!-- Province Toggle + 30-Second Archive Search -->
+    <!-- Province Toggle + Saved List + 30-Second Archive Search -->
     <div class="controls-bar">
       <div class="prov-strip" id="provinceNav" aria-label="Filter by Province">
         <span class="prov-label">My Region:</span>
@@ -794,9 +904,12 @@
         <button class="prov-btn" data-prov="ON">Ontario</button>
         <button class="prov-btn" data-prov="QC">Quebec</button>
       </div>
-      <div class="search-box">
-        <span aria-hidden="true">🔍</span>
-        <input type="search" id="archiveSearch" placeholder="Search briefs (e.g. Surrey, Sask., Winnipeg)..." aria-label="Search briefs" />
+      <div class="right-controls">
+        <button class="saved-filter-btn" id="savedFilterBtn" onclick="toggleSavedFilter()">🔖 Saved (0)</button>
+        <div class="search-box">
+          <span aria-hidden="true">🔍</span>
+          <input type="search" id="archiveSearch" placeholder="Search briefs..." aria-label="Search briefs" />
+        </div>
       </div>
     </div>
 
@@ -844,7 +957,7 @@
       </div>
     </section>
 
-    <!-- Additional News Section Below the Quiz & Crossword (Always populated!) -->
+    <!-- Additional News Section Below the Quiz & Crossword -->
     <div id="bottomNewsWrapper">
       <div class="section-heading">
         <span>More National &amp; B.C. Briefs</span>
@@ -861,7 +974,7 @@
     </div>
   </div>
 
-  <!-- AdSense-Compliant Footer with Real Standalone Links -->
+  <!-- AdSense-Compliant Footer -->
   <footer>
     <div class="footer-links">
       <a class="footer-link" href="about.html">About Us</a>
@@ -893,7 +1006,7 @@
           impact: "Affects auto parts, vehicles, and cross-border prices; a delay eases immediate January cost-of-living shocks for Canadian consumers and workers.",
           rumor: "Some viral posts claimed the 50% auto tariffs are already signed into law for Jan. 1.",
           fact: "No executive order has been issued yet, and U.S. trade talks with Canadian negotiators took place on the G20 sidelines this week.",
-          detail: "U.S. Ambassador Pete Hoekstra issued a statement on Thursday, December 17 saying the Trump administration could postpone its threatened January 1, 2027 tariff deadline on Canadian goods if both sides demonstrate 'progress' in ongoing trade talks.\n\nHoekstra nevertheless warned Canada to take the threat 'very, very seriously.' After Canada-U.S. talks broke down in August, Washington imposed 50 per cent tariffs on a range of Canadian products and threatened to double duties on cars, trucks, and auto parts to 50 per cent on January 1.\n\nFor Canadian households and businesses, the coming two weeks will determine whether cross-border supply chains get a temporary reprieve or face sharper price hikes in early 2027.",
+          detail: "U.S. Ambassador Pete Hoekstra issued a statement on Thursday, December 17 saying the Trump administration could postpone its threatened January 1, 2027 tariff deadline on Canadian goods if both sides demonstrate 'progress' in ongoing trade talks.",
           agreePct: 78
         }
       ],
@@ -908,9 +1021,89 @@
     let activeEdition = DEFAULT_EDITION;
     let activeCategory = "ALL";
     let activeProvince = localStorage.getItem("vc_province") || "ALL";
+    let showSavedOnly = false;
     let searchQuery = "";
     let currentlySpeakingId = null;
+    let isBriefingPlaying = false;
+    let savedIds = JSON.parse(localStorage.getItem("vc_saved_ids") || "[]");
     const userVotes = {};
+
+    function updateSavedCounter() {
+      const btn = document.getElementById("savedFilterBtn");
+      if (btn) {
+        btn.textContent = `🔖 Saved (${savedIds.length})`;
+        btn.classList.toggle("active", showSavedOnly);
+      }
+    }
+
+    function toggleSaveStory(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(x => x !== id);
+      } else {
+        savedIds.push(id);
+      }
+      localStorage.setItem("vc_saved_ids", JSON.stringify(savedIds));
+      updateSavedCounter();
+      renderAll();
+    }
+
+    function toggleSavedFilter() {
+      showSavedOnly = !showSavedOnly;
+      updateSavedCounter();
+      renderAll();
+      document.getElementById("gridHeading").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function setFastMode(isFast) {
+      document.body.classList.toggle("fast-mode", isFast);
+      document.getElementById("modeFullBtn").classList.toggle("active", !isFast);
+      document.getElementById("modeFastBtn").classList.toggle("active", isFast);
+      localStorage.setItem("vc_fast_mode", isFast ? "1" : "0");
+    }
+
+    function toggleMorningBriefing() {
+      const btn = document.getElementById("briefingBtn");
+      if (!("speechSynthesis" in window)) {
+        alert("Audio briefing isn't supported on this browser.");
+        return;
+      }
+
+      if (isBriefingPlaying) {
+        window.speechSynthesis.cancel();
+        isBriefingPlaying = false;
+        btn.classList.remove("playing");
+        btn.textContent = "🎙️ Play 60-Second Morning Briefing";
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      currentlySpeakingId = null;
+      document.querySelectorAll(".audio-btn").forEach(b => {
+        b.classList.remove("speaking");
+        b.textContent = "🔊 Listen";
+      });
+
+      const topStories = activeEdition.stories.slice(0, 4);
+      let script = `Welcome to Viral Canada dot C A. Here is your 60-second briefing for ${activeEdition.dateLabel}. `;
+      topStories.forEach((s, i) => {
+        script += `Story ${i + 1}: ${s.title}. What it means for you: ${getImpactText(s)} `;
+      });
+      script += "That's your briefing. Tap any story to read more, listen, or share.";
+
+      const utter = new SpeechSynthesisUtterance(script);
+      utter.lang = "en-CA";
+      utter.rate = 1.02;
+      utter.onend = () => {
+        isBriefingPlaying = false;
+        btn.classList.remove("playing");
+        btn.textContent = "🎙️ Play 60-Second Morning Briefing";
+      };
+
+      isBriefingPlaying = true;
+      btn.classList.add("playing");
+      btn.textContent = "⏹ Stop Briefing";
+      window.speechSynthesis.speak(utter);
+    }
 
     function updateReaderStreak() {
       const today = new Date().toISOString().slice(0, 10);
@@ -927,15 +1120,16 @@
         localStorage.setItem("vc_streak", String(streak));
       }
       const badge = document.getElementById("streakBadge");
-      if (badge) {
-        badge.textContent = `🔥 ${streak}-Day Reader Streak`;
-      }
+      if (badge) badge.textContent = `🔥 ${streak}-Day Reader Streak`;
     }
 
     function toggleListen(id, btn) {
       if (!("speechSynthesis" in window)) {
         alert("Audio reading isn't supported on this browser.");
         return;
+      }
+      if (isBriefingPlaying) {
+        toggleMorningBriefing();
       }
       if (currentlySpeakingId === id) {
         window.speechSynthesis.cancel();
@@ -982,9 +1176,9 @@
             document.getElementById("feedStatus").textContent = "LIVE JSON FEED • UPDATED";
           }
         }
-      } catch (e) {
-        // Uses built-in edition smoothly if news.json is absent
-      }
+      } catch (e) {}
+      if (localStorage.getItem("vc_fast_mode") === "1") setFastMode(true);
+      updateSavedCounter();
       syncProvinceButtons();
       renderAll();
     }
@@ -1041,6 +1235,7 @@
     }
 
     function renderCardHTML(story) {
+      const isSaved = savedIds.includes(story.id);
       return `
         <article class="story-card">
           <div>
@@ -1057,6 +1252,7 @@
           <div class="story-footer">
             <span>${story.source}</span>
             <div class="btn-group">
+              <button class="action-btn save-btn ${isSaved ? 'saved' : ''}" onclick="toggleSaveStory(${story.id})">${isSaved ? '★ Saved' : '🔖 Save'}</button>
               <button class="action-btn audio-btn" onclick="toggleListen(${story.id}, this)">🔊 Listen</button>
               <button class="action-btn primary" onclick="openStory(${story.id})">Read</button>
               <button class="action-btn card-btn" onclick="openShareCard(${story.id})">🪪 Card</button>
@@ -1086,6 +1282,7 @@
 
       const q = searchQuery.trim().toLowerCase();
       const filtered = activeEdition.stories.filter(s => {
+        const savedOk = !showSavedOnly || savedIds.includes(s.id);
         const catOk = activeCategory === "ALL" || s.category === activeCategory;
         const provOk = matchesProvince(s);
         const searchOk = !q ||
@@ -1093,7 +1290,7 @@
           s.summary.toLowerCase().includes(q) ||
           (s.region || "").toLowerCase().includes(q) ||
           (s.source || "").toLowerCase().includes(q);
-        return catOk && provOk && searchOk;
+        return savedOk && catOk && provOk && searchOk;
       });
 
       const heroEl = document.getElementById("heroContainer");
@@ -1102,7 +1299,7 @@
 
       if (filtered.length === 0) {
         heroEl.innerHTML = "";
-        gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">No stories matched your filter or search. Try selecting <strong>All Canada</strong> or clearing the search box.</div>`;
+        gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">${showSavedOnly ? "You haven't saved any stories yet. Tap <strong>🔖 Save</strong> on any story to bookmark it for later." : "No stories matched your filter or search. Try selecting <strong>All Canada</strong> or clearing the search box."}</div>`;
         bottomWrapper.style.display = "block";
         document.getElementById("bottomStoriesGrid").innerHTML = activeEdition.stories.slice(-4).map(renderCardHTML).join("");
         return;
@@ -1112,6 +1309,7 @@
       const remainingStories = filtered.filter(s => s.id !== heroStory.id);
       const topGridStories = remainingStories.slice(0, 6);
       const bottomGridStories = remainingStories.slice(6);
+      const isHeroSaved = savedIds.includes(heroStory.id);
 
       heroEl.innerHTML = `
         <article class="hero-card">
@@ -1127,6 +1325,7 @@
           <div class="story-footer">
             <span>Source: <strong>${heroStory.source}</strong> • ${heroStory.readTime}</span>
             <div class="btn-group">
+              <button class="action-btn save-btn ${isHeroSaved ? 'saved' : ''}" onclick="toggleSaveStory(${heroStory.id})">${isHeroSaved ? '★ Saved' : '🔖 Save'}</button>
               <button class="action-btn audio-btn" onclick="toggleListen(${heroStory.id}, this)">🔊 Listen</button>
               <button class="action-btn primary" onclick="openStory(${heroStory.id})">Read Brief</button>
               <button class="action-btn card-btn" onclick="openShareCard(${heroStory.id})">🪪 Share Card</button>
@@ -1135,7 +1334,9 @@
         </article>
       `;
 
-      document.getElementById("gridHeading").textContent = q
+      document.getElementById("gridHeading").textContent = showSavedOnly
+        ? `Your Saved Reading List (${filtered.length})`
+        : q
         ? `Search Results for "${searchQuery}" (${filtered.length})`
         : (activeCategory === "ALL" ? "Today's Curated Dispatches" : activeCategory + " Dispatches");
 
@@ -1182,7 +1383,6 @@
       [18, "A", 12, 0, "BANFF",   "Iconic Rockies national park in Alberta"],
       [19, "A", 12, 6, "KK",      "Double initial abbreviation"],
       [20, "A", 4, 12, "AV",      "Street abbreviation often seen on signs"],
-
       [2,  "D", 0,  1, "TORONTO", "Canada's largest city by population"],
       [3,  "D", 0,  3, "ANALAND", "Northern land wordplay"],
       [5,  "D", 0,  7, "MONTREAL","Quebec's largest city on the St. Lawrence"],
@@ -1379,6 +1579,8 @@
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
       e.target.classList.add("active");
       activeCategory = e.target.dataset.cat;
+      showSavedOnly = false;
+      updateSavedCounter();
       renderAll();
       document.getElementById("heroContainer").scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -1387,6 +1589,8 @@
       if (!e.target.classList.contains("prov-btn")) return;
       activeProvince = e.target.dataset.prov;
       localStorage.setItem("vc_province", activeProvince);
+      showSavedOnly = false;
+      updateSavedCounter();
       syncProvinceButtons();
       renderAll();
       const target = document.getElementById("gridHeading");
