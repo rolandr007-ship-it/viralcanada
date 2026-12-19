@@ -27,12 +27,12 @@
     .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     a { color: inherit; text-decoration: none; }
 
-    /* Top Bar with Live Edition Date */
+    /* Top Bar with Visible Edition Date */
     .topbar {
       background: var(--dark);
-      color: #e2e8f0;
-      font-size: 12.5px;
-      padding: 8px 16px;
+      color: #ffffff;
+      font-size: 13px;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -47,12 +47,16 @@
       border-radius: 50%;
       margin-right: 6px;
     }
+    #editionDate {
+      font-weight: 700;
+      color: #f8fafc;
+    }
 
     /* Masthead */
     .masthead {
       background: var(--surface);
       border-bottom: 3px solid var(--ink);
-      padding: 20px 16px 14px;
+      padding: 20px 16px 16px;
       text-align: center;
     }
     .brand {
@@ -105,47 +109,10 @@
     }
     .macro-val.up { color: var(--green); }
 
-    /* Region / Province Filter Bar */
-    .nav-wrap {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-    }
-    .nav-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .nav-inner::-webkit-scrollbar { display: none; }
-    .region-btn {
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      color: var(--ink);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 7px 13px;
-      border-radius: 999px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .region-btn:hover { background: #e2e8f0; }
-    .region-btn.active {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
-    }
-
     /* Main Content */
     .container {
       max-width: 1180px;
-      margin: 22px auto 50px;
+      margin: 24px auto 50px;
       padding: 0 16px;
     }
     .controls {
@@ -164,7 +131,7 @@
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       font-size: 14px;
-      min-width: 220px;
+      min-width: 240px;
       background: #fff;
     }
 
@@ -263,7 +230,7 @@
 <body>
 
   <div class="topbar sans">
-    <div><span class="live-dot"></span><strong>NATIONAL EDITION</strong> • Updated Daily</div>
+    <div><span class="live-dot"></span><strong>NATIONAL EDITION</strong> • All 10 Provinces &amp; Markets</div>
     <div id="editionDate">Saturday, December 19, 2026</div>
   </div>
 
@@ -296,27 +263,10 @@
     </div>
   </header>
 
-  <nav class="nav-wrap sans">
-    <div class="nav-inner" id="regionBar">
-      <button class="region-btn active" data-region="ALL">All Canada</button>
-      <button class="region-btn" data-region="BC">BC</button>
-      <button class="region-btn" data-region="AB">AB</button>
-      <button class="region-btn" data-region="SK">SK</button>
-      <button class="region-btn" data-region="MB">MB</button>
-      <button class="region-btn" data-region="ON">ON</button>
-      <button class="region-btn" data-region="QC">QC</button>
-      <button class="region-btn" data-region="NB">NB</button>
-      <button class="region-btn" data-region="NS">NS</button>
-      <button class="region-btn" data-region="PE">PE</button>
-      <button class="region-btn" data-region="NL">NL</button>
-      <button class="region-btn" data-region="CRYPTO">Crypto &amp; Markets</button>
-    </div>
-  </nav>
-
   <main class="container">
     <div class="controls sans">
-      <h2 id="sectionTitle">Latest Canadian Headlines</h2>
-      <input type="search" id="searchInput" class="search-box" placeholder="Search stories, cities, topics..." />
+      <h2>Today's Verified Edition (National, All 10 Provinces &amp; Crypto)</h2>
+      <input type="search" id="searchInput" class="search-box" placeholder="Search city, province, topic..." />
     </div>
 
     <section class="grid" id="storiesGrid">
@@ -337,53 +287,29 @@
 
   <script>
     let allStories = [];
-    let activeRegion = "ALL";
-
-    function normalizeRegion(story) {
-      return String(story.region || story.province || story.prov || "ALL").toUpperCase();
-    }
 
     function renderStories() {
       const grid = document.getElementById("storiesGrid");
       const query = document.getElementById("searchInput").value.trim().toLowerCase();
 
       const filtered = allStories.filter(story => {
-        const reg = normalizeRegion(story);
-        const cat = String(story.category || "").toLowerCase();
-
-        let regionMatch = true;
-        if (activeRegion === "ALL") {
-          regionMatch = true;
-        } else if (activeRegion === "CRYPTO") {
-          regionMatch = cat.includes("crypto") || cat.includes("market");
-        } else {
-          regionMatch = reg === activeRegion;
-        }
-
-        const textMatch = !query || (
+        if (!query) return true;
+        return (
           String(story.title || "").toLowerCase().includes(query) ||
           String(story.summary || "").toLowerCase().includes(query) ||
+          String(story.region || story.province || "").toLowerCase().includes(query) ||
           String(story.category || "").toLowerCase().includes(query) ||
           String(story.source || "").toLowerCase().includes(query)
         );
-
-        return regionMatch && textMatch;
       });
 
-      const titleMap = {
-        ALL: "Latest Canadian Headlines",
-        CRYPTO: "Crypto & Markets Briefs"
-      };
-      document.getElementById("sectionTitle").textContent =
-        titleMap[activeRegion] || `${activeRegion} Regional News`;
-
       if (!filtered.length) {
-        grid.innerHTML = `<div class="empty-state sans">No stories found for this filter yet. Try another province or clear your search.</div>`;
+        grid.innerHTML = `<div class="empty-state sans">No stories match your search. Clear the search box to see the full edition.</div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(story => {
-        const reg = normalizeRegion(story);
+        const reg = String(story.region || story.province || "ALL").toUpperCase();
         const cat = story.category || "News";
         const isCrypto = cat.toLowerCase().includes("crypto") || cat.toLowerCase().includes("market");
         const badgeClass = isCrypto ? "badge crypto" : "badge";
@@ -415,13 +341,11 @@
         const res = await fetch("news.json?v=" + Date.now());
         const data = await res.json();
 
-        // Set live edition date at top
         const dateLabel = data.editionLabel || data.editionDate || data.updated || data.date;
         if (dateLabel) {
           document.getElementById("editionDate").textContent = dateLabel;
         }
 
-        // Support both { stories: [...] } and plain [...] arrays
         allStories = Array.isArray(data) ? data : (data.stories || []);
         document.getElementById("storyCount").textContent = `${allStories.length} Verified`;
 
@@ -432,16 +356,7 @@
       }
     }
 
-    document.getElementById("regionBar").addEventListener("click", e => {
-      if (!e.target.classList.contains("region-btn")) return;
-      document.querySelectorAll(".region-btn").forEach(btn => btn.classList.remove("active"));
-      e.target.classList.add("active");
-      activeRegion = e.target.dataset.region;
-      renderStories();
-    });
-
     document.getElementById("searchInput").addEventListener("input", renderStories);
-
     loadNews();
   </script>
 </body>
