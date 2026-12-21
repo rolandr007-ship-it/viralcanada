@@ -1,6 +1,6 @@
 {
   "dateLabel": "MONDAY, DECEMBER 21, 2026",
-  "ticker": "Feds assure Canadians money is safe after cyberattack warnings • Non-U.S. exports soar 30% • Surrey father charged in son's death • BTC slides to ~$66.1K CAD (~$45.5K USD) ahead of $9.8B options expiry • All 10 provinces covered",
+  "ticker": "Feds assure Canadians money is safe after cyberattack warnings • Non-U.S. exports soar 30% • Surrey father charged in son's death • East Van loud bangs explained • BTC ~$45.5K-$45.9K USD (~$66K CAD) • All 10 provinces covered",
   "stories": [
     {
       "id": 1,
@@ -111,7 +111,7 @@
     },
     {
       "id": 9,
-      "category": "B.C. & Local",
+      "category": "National & Politics",
       "province": "AB",
       "region": "Calgary / Alberta",
       "readTime": "2 min read",
@@ -189,7 +189,7 @@
     },
     {
       "id": 15,
-      "category": "B.C. & Local",
+      "category": "National & Politics",
       "province": "NB",
       "region": "Bathurst, New Brunswick",
       "readTime": "2 min read",
@@ -202,7 +202,7 @@
     },
     {
       "id": 16,
-      "category": "B.C. & Local",
+      "category": "National & Politics",
       "province": "NS",
       "region": "Halifax, Nova Scotia",
       "readTime": "2 min read",
@@ -245,13 +245,13 @@
       "province": "ALL",
       "region": "Crypto & Markets",
       "readTime": "2 min read",
-      "source": "CoinMarketCap / Currency Feed",
-      "title": "Bitcoin Drops to ~$66.1K CAD (~$45.5K USD) After $902M Weekly ETF Outflows",
-      "summary": "Bitcoin slipped 1.88% over 24 hours to $45,533 USD (~$66,059 CAD), extending its 30-day decline to nearly 20% after U.S. spot Bitcoin ETFs recorded $902.4M in net weekly outflows.",
+      "source": "CoinMarketCap / FXStreet",
+      "title": "Bitcoin Slips Below $46K USD (~$66K CAD) After $914M Weekly ETF Outflows",
+      "summary": "Bitcoin slipped toward $45,500–$45,920 USD (~$65.6K–$66.2K CAD at USD/CAD 1.4416) on Monday after U.S. spot Bitcoin ETFs recorded over $900M in net weekly outflows.",
       "impact": "Stronger U.S. dollar pressure and year-end caution keep BTC volatility elevated for Canadian investors.",
       "rumor": "Some social posts claimed spot Bitcoin ETFs saw massive net inflows last week.",
-      "fact": "ETF tracking confirmed $902.4 million in net outflows for the week ending December 18, 2026.",
-      "detail": "Bitcoin market capitalization stands at $916.12 billion, representing 54.1% of the total crypto market.",
+      "fact": "ETF tracking confirmed over $900 million in net outflows during the week ending December 18, 2026.",
+      "detail": "BTC sits well below both its 50-day and 200-day EMAs, with initial support near $42,470–$40,832 USD.",
       "agreePct": 73
     },
     {
@@ -273,11 +273,11 @@
       "province": "ALL",
       "region": "Crypto & Markets",
       "readTime": "2 min read",
-      "source": "CoinMarketCap",
-      "title": "Altcoins Retreat: ETH Near $1,504 USD, BNB at $445 USD While Gold-Backed Tokens Hold Steady",
-      "summary": "Ethereum fell 2.74% to $1,503.86 USD and BNB slipped 1.08% to $444.53 USD, while gold-backed Tether Gold ($3,636 USD) and PAX Gold ($3,629 USD) stayed firm.",
-      "impact": "Shows investors leaning into defensive, gold-linked hedges during the late-December crypto pullback.",
-      "detail": "Tether Gold and PAX Gold are both up over 3.5% over the past 30 days.",
+      "source": "FXStreet / CoinMarketCap",
+      "title": "Altcoins Retreat: ETH Tests $1,500 USD & XRP Trades Near $0.77 USD",
+      "summary": "Ethereum faces fresh selling near $1,500 USD and XRP sits around $0.766 USD as major altcoins track Bitcoin's Monday pullback.",
+      "impact": "Shows traders leaning defensive during the late-December crypto consolidation.",
+      "detail": "Gold-backed tokens continue to hold relatively steady compared to risk assets.",
       "agreePct": 71
     },
     {
@@ -292,9 +292,8 @@
       "impact": "Adds another cross-border diplomatic wrinkle along the Great Lakes corridor.",
       "detail": "Canadian municipal leaders along the shoreline are closely watching the legal challenge.",
       "agreePct": 80
-    }
-  ],
-      {
+    },
+    {
       "id": 23,
       "category": "B.C. & Local",
       "province": "BC",
@@ -345,7 +344,8 @@
       "impact": "Part of ongoing Metro Vancouver enforcement efforts aimed at repeat shoplifting of clothing, cosmetics, food, and tools.",
       "detail": "Police say these were the eighth and ninth sweeps carried out under the initiative in 2026, with one individual referred to restorative justice.",
       "agreePct": 89
-    }, 
+    }
+  ],
   "quiz": {
     "question": "How much in Bitcoin options is set to expire on Deribit on Christmas Day 2026?",
     "options": [
