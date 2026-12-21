@@ -294,6 +294,58 @@
       "agreePct": 80
     }
   ],
+      {
+      "id": 23,
+      "category": "B.C. & Local",
+      "province": "BC",
+      "region": "East Vancouver, B.C.",
+      "readTime": "2 min read",
+      "source": "CBC News Vancouver",
+      "title": "Police Training Behind Loud Bangs Heard Across East Vancouver",
+      "summary": "Loud booms heard Sunday across Mount Pleasant, Grandview-Woodland, and Strathcona prompted widespread social media speculation before Vancouver Fire Rescue Services confirmed the noise came from a VPD training exercise near VCC–Clark station.",
+      "impact": "No threat to the public, though residents are raising questions about whether advance notice should be given before loud police drills.",
+      "detail": "Crews investigated reports in the 2000-block of Glen Drive across from the VCC–Clark SkyTrain station and determined the sounds came from routine emergency-response training.",
+      "agreePct": 82
+    },
+    {
+      "id": 24,
+      "category": "B.C. & Local",
+      "province": "BC",
+      "region": "Vancouver City Hall",
+      "readTime": "2 min read",
+      "source": "City of Vancouver",
+      "title": "City of Vancouver & Whitecaps FC Extend New Stadium MOU Through 2027",
+      "summary": "The City of Vancouver and Vancouver Whitecaps FC extended their memorandum of understanding through 2027 to continue evaluating potential sites for a new stadium and entertainment district.",
+      "impact": "Keeps long-term stadium talks alive downtown and across the city following the club's championship run.",
+      "detail": "Separately, Vancouver City Council voted unanimously to defer its final decision on the proposed 2027 Operating and Capital Budget until January 2027.",
+      "agreePct": 87
+    },
+    {
+      "id": 25,
+      "category": "Sports & Culture",
+      "province": "BC",
+      "region": "Yaletown & Granville Island",
+      "readTime": "1 min read",
+      "source": "Vancouver Is Awesome",
+      "title": "33rd Annual Winter Solstice Lantern Festival Returns to Vancouver Tonight",
+      "summary": "Vancouver marks the longest night of the year Monday evening (Dec. 21) with the 33rd annual Winter Solstice Lantern Festival at the Roundhouse in Yaletown and on Granville Island.",
+      "impact": "Free community arts, music, and lantern displays kick off at 6:00 PM; check online for advance tickets to the Labyrinth of Light.",
+      "detail": "The annual tradition brings together local performers, lantern makers, and families across multiple Vancouver neighbourhoods.",
+      "agreePct": 93
+    },
+    {
+      "id": 26,
+      "category": "B.C. & Local",
+      "province": "BC",
+      "region": "Richmond / Metro Vancouver",
+      "readTime": "2 min read",
+      "source": "CityNews Vancouver",
+      "title": "Richmond RCMP Retail Theft Sweep Leads to 21 Arrests",
+      "summary": "Richmond RCMP arrested 21 people and recovered roughly $2,700 worth of stolen merchandise during targeted retail theft operations under Project Boost and Bust.",
+      "impact": "Part of ongoing Metro Vancouver enforcement efforts aimed at repeat shoplifting of clothing, cosmetics, food, and tools.",
+      "detail": "Police say these were the eighth and ninth sweeps carried out under the initiative in 2026, with one individual referred to restorative justice.",
+      "agreePct": 89
+    }
   "quiz": {
     "question": "How much in Bitcoin options is set to expire on Deribit on Christmas Day 2026?",
     "options": [
