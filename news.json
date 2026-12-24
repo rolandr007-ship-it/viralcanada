@@ -1,6 +1,6 @@
 {
   "dateLabel": "THURSDAY, DECEMBER 24, 2026",
-  "ticker": "Ray-Ban maker EssilorLuxottica to buy Canada's New Look Vision • Surrey hikes illegal dumping fines up to $50K • Surrey converts former police trailer into winter shelter • BTC climbs to ~$68.4K CAD (~$47.7K USD) • All 10 provinces covered",
+  "ticker": "Ray-Ban maker EssilorLuxottica to buy Canada's New Look Vision • Surrey hikes illegal dumping fines up to $50K • Surrey converts former police trailer into winter shelter • BTC climbs above $48K USD (~$68.9K CAD) • Viral Music, Video & Shopping added • All 10 provinces covered",
   "stories": [
     {
       "id": 1,
@@ -206,7 +206,7 @@
       "readTime": "2 min read",
       "source": "ViralCanada Desk",
       "title": "Nova Scotia Holiday Travellers Check Ferry & Highway Advisories for Dec. 24",
-      "summary": "Travelers across Halifax and Cape Breton are checking coastal weather updates and early-closing store hours ahead of Christmas Day.",
+      "summary": "Travellers across Halifax and Cape Breton are checking coastal weather updates and early-closing store hours ahead of Christmas Day.",
       "impact": "Checking schedules ahead of time helps avoid delays on late-afternoon trips.",
       "detail": "Community food banks thanked Nova Scotians for strong December donation drives.",
       "agreePct": 87
@@ -243,14 +243,14 @@
       "province": "ALL",
       "region": "Crypto & Markets",
       "readTime": "2 min read",
-      "source": "Market Data / Robinhood",
-      "title": "Bitcoin Climbs to ~$68.4K CAD (~$47.7K USD) Heading Into Christmas Eve",
-      "summary": "Bitcoin gained 1.23% since UTC midnight Thursday to trade around $68,383 CAD (~$47,600–$47,800 USD) as crypto markets firmed up entering the holiday session.",
-      "impact": "Gives Canadian crypto holders a modest lift ahead of thin Christmas Day trading liquidity.",
+      "source": "FXStreet / Market Data",
+      "title": "Bitcoin Rebounds Above $48K USD (~$68.9K CAD) as Large Holders Step Back In",
+      "summary": "Bitcoin climbed over 2% Thursday to trade back above $48,000 USD (~$68.9K CAD), testing resistance near $48,865 USD after roughly 50,000 BTC left exchanges and mild institutional ETF inflows returned.",
+      "impact": "Gives Canadian crypto holders a welcome Christmas Eve bounce after early-week volatility.",
       "rumor": "Some posts claimed Bitcoin crashed back below $44K USD overnight.",
-      "fact": "Live spot data confirms BTC rose 1.23% early Dec. 24 to $68,383 CAD (~$47.7K USD).",
-      "detail": "BTC touched a session high of $68,723 CAD early Thursday before settling near $68,383 CAD.",
-      "agreePct": 79
+      "fact": "Live Thursday market data confirms BTC is back above $48,000 USD (~$68.9K CAD) with Ethereum up nearly 3% around $1,570 USD.",
+      "detail": "Traders are watching whether renewed buying from large holders can push BTC toward the $50,000 USD psychological level.",
+      "agreePct": 81
     },
     {
       "id": 20,
@@ -258,12 +258,12 @@
       "province": "ALL",
       "region": "Crypto & Markets",
       "readTime": "2 min read",
-      "source": "Robinhood Prediction Markets",
-      "title": "Traders Price BTC Above $47,600 USD Entering Early Dec. 24 Session",
-      "summary": "Prediction markets early Thursday showed traders placing a 62% probability on Bitcoin holding above $47,600 USD and 50% odds on clearing $47,700 USD.",
-      "impact": "Highlights short-term resilience despite year-end caution and lighter order books.",
-      "detail": "Derivatives desks continue watching tomorrow's major Christmas Day options expiry.",
-      "agreePct": 76
+      "source": "FXStreet",
+      "title": "Ethereum Climbs Nearly 3% to ~$1,570 USD as Christmas Eve Crypto Sentiment Improves",
+      "summary": "Major altcoins joined Bitcoin's Thursday rebound, with Ethereum gaining nearly 3% to trade around $1,570 USD amid mixed ETF flows and thinner holiday order books.",
+      "impact": "Analysts note reduced exchange selling pressure heading into the December 25 derivatives expiry.",
+      "detail": "Traders continue monitoring key support and resistance levels across BTC, ETH, and XRP.",
+      "agreePct": 77
     },
     {
       "id": 21,
@@ -290,6 +290,45 @@
       "impact": "Our daily broadsheet, Reader Pulse polls, and Canadian quiz remain live all holiday weekend.",
       "detail": "Check provincial travel advisories before heading out on the highways tonight.",
       "agreePct": 98
+    },
+    {
+      "id": 23,
+      "category": "Viral Music",
+      "province": "ALL",
+      "region": "Canada / Music Charts",
+      "readTime": "1 min read",
+      "source": "Billboard Canada",
+      "title": "Holiday Classics Dominate Billboard Hot 100 as Mariah Carey, Wham! & Michael Bublé Lead Streams",
+      "summary": "Mariah Carey's 'All I Want For Christmas Is You' holds #1 for the week of Dec. 26, ahead of Bobby Helms' 'Jingle Bell Rock' and Wham!'s 'Last Christmas,' while B.C.'s Michael Bublé lands at #14 with 'It's Beginning To Look A Lot Like Christmas' and #4 on the Billboard 200 albums chart.",
+      "impact": "Canadian listeners are driving massive holiday streaming numbers—while Olivia Rodrigo's 'you seem pretty sad for a girl so in love' holds #1 on the Billboard 200.",
+      "detail": "Tate McRae's 'Housewife' and Ella Langley's 'Choosin' Texas' remain among the strongest non-holiday tracks circulating on December playlists.",
+      "agreePct": 91
+    },
+    {
+      "id": 24,
+      "category": "Viral Video",
+      "province": "ALL",
+      "region": "Canada / Social Clips",
+      "readTime": "1 min read",
+      "source": "Global News / CTV News",
+      "title": "Viral Holiday Clips: Winter Storms Slam Travel & Pacific Storm Batters Vancouver Island",
+      "summary": "Top-watched Canadian video clips this week feature dramatic footage of winter storms slamming multiple provinces ahead of Christmas and a powerful Pacific storm snarling Vancouver Island holiday travel—drawing hundreds of thousands of views in 24 hours.",
+      "impact": "Real-time commuter and coastal storm clips are driving high shares across X, TikTok, and YouTube heading into Boxing Week.",
+      "detail": "Global National's Dec. 22 winter storm recap alone topped 185,000 views within a day as Canadians checked road and ferry conditions.",
+      "agreePct": 88
+    },
+    {
+      "id": 25,
+      "category": "Viral Shopping",
+      "province": "ALL",
+      "region": "Canada / Costco & Deals",
+      "readTime": "2 min read",
+      "source": "Canadian Deal Feeds / YouTube",
+      "title": "Viral Shopping: Costco Canada December Clearance Hits 60%–85% Off on Seasonal Finds",
+      "summary": "Shoppers across Canada are sharing viral aisle-walkthrough clips highlighting steep late-December Costco markdowns—from 60%–85% clearance price drops on items like Method body wash two-packs, cat hoodies, and Pyrex cups to holiday kitchenware deals.",
+      "impact": "Look for price tags ending in .97 for local warehouse clearance markdowns before Boxing Week crowds clear the remaining stock.",
+      "detail": "Trending December pantry and gift picks also include the GreenPan 6.5qt saute pot, Olipop winter variety packs, and Ghirardelli chocolate snowmen assortments.",
+      "agreePct": 92
     }
   ],
   "quiz": {
